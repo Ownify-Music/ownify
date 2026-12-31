@@ -1,7 +1,7 @@
 /**
  * The language of the first screen. The server knows the user's language
  * (`GET /tma/me`); until it answers, the last one it named is shown, or the
- * one of Telegram.
+ * one of Telegram or of the browser.
  */
 import { LANGUAGES } from './catalogs';
 import { SOURCE_LOCALE } from './translator';
@@ -31,7 +31,7 @@ export function rememberLocale(locale: string): void {
   try {
     localStorage.setItem(STORAGE_KEY, locale);
   } catch {
-    // storage unavailable: the next start begins with Telegram's language
+    // storage unavailable: the next start begins with that of the surroundings
   }
 }
 
@@ -43,8 +43,11 @@ function rememberedLocale(): string | null {
   }
 }
 
-export function firstLocale(telegramLanguage: string | null): string {
-  return (
-    matchLocale(rememberedLocale()) ?? matchLocale(telegramLanguage) ?? SOURCE_LOCALE
-  );
+/** `languages`: what the surroundings ask for, the most wanted first. */
+export function firstLocale(languages: readonly string[]): string {
+  for (const tag of [rememberedLocale(), ...languages]) {
+    const locale = matchLocale(tag);
+    if (locale) return locale;
+  }
+  return SOURCE_LOCALE;
 }

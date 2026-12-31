@@ -8,7 +8,7 @@ import Chip from '../../components/Chip';
 import Cover from '../../components/Cover';
 import ListRow, { ListCard } from '../../components/ListRow';
 import { Skeleton } from '../../components/Skeleton';
-import { openExternal } from '../../hooks/openExternal';
+import { openExternal } from '../../surroundings/openExternal';
 import { useT } from '../../i18n/useT';
 import { useArtistAbout } from './hooks';
 

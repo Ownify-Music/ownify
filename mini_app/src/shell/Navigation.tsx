@@ -50,7 +50,9 @@ function Item({
       className={`${ITEM} ${active ? ACTIVE : INACTIVE} ${className}`}
     >
       <Icon icon={item.icon} />
-      <span className="max-w-full truncate">{t(item.label)}</span>
+      <span className="max-w-full min-w-0 truncate @expanded:text-start @expanded:leading-tight @expanded:whitespace-normal">
+        {t(item.label)}
+      </span>
       {item.to === '/queue' && waiting > 0 ? <Badge count={waiting} /> : null}
     </Link>
   );

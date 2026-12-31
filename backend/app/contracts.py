@@ -1,4 +1,4 @@
-"""The bot ↔ backend contract as generated files.
+"""The contracts of the backend's API as generated files.
 
 ``python -m app.contracts`` writes ``contracts/internal-api.json``: the
 OpenAPI document of exactly the core's internal routes the bot calls
@@ -8,6 +8,10 @@ operations (``add_bot_operations``) gets its fragment
 ``extensions/<name>/contracts/internal-api.json``: its operations and the
 schemas they reference that the core document lacks or declares otherwise.
 The checks of both services merge the core file with every fragment found.
+``client-api.json`` is the same for programs outside: the routes below
+``/api/v1/tma`` they may use (:data:`CLIENT_OPERATIONS`,
+``add_client_operations``) and, as ``x-events``, what ``GET /tma/events``
+tells. ``scripts/check_client_api.py`` compares it with the last release.
 ``problems.json`` lists the problem codes with their params, the core's and
 each extension's in its own file; ``scripts/check_catalogs.py`` compares the
 texts with it. ``remote-extension.json`` is the protocol between the core and
@@ -27,6 +31,7 @@ import json
 import re
 import sys
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -34,13 +39,16 @@ from fastapi import FastAPI
 
 from app.api.v1.request_detail import declare_view_fields
 from app.api.v1.router import router as v1_router
+from app.core.event_stream import EVENTS
 from app.core.problems import core_problem_codes
 from app.extensions import ExtensionRegistry, load_extensions
 from app.extensions.folders import extensions_root, module_names
+from app.extensions.registry import ContractOperation
 from app.remote.protocol import contract_document
 
 CONTRACTS_DIR = Path(__file__).resolve().parents[1] / "contracts"
 INTERNAL_API_FILE = "internal-api.json"
+CLIENT_API_FILE = "client-api.json"
 PROBLEMS_FILE = "problems.json"
 REMOTE_FILE = "remote-extension.json"
 
@@ -73,6 +81,9 @@ BOT_OPERATIONS: tuple[tuple[str, str], ...] = (
     ("post", "/api/v1/invitations"),
     ("delete", "/api/v1/invitations/{invitation_id}"),
     ("post", "/api/v1/invitations/accept"),
+    ("post", "/api/v1/devices/codes"),
+    ("get", "/api/v1/devices"),
+    ("delete", "/api/v1/devices/{device_id}"),
     ("post", "/api/v1/library/scan"),
     ("get", "/api/v1/artists"),
     ("get", "/api/v1/stats"),
@@ -82,15 +93,71 @@ BOT_OPERATIONS: tuple[tuple[str, str], ...] = (
     ("post", "/api/v1/remote-extensions/{name}/actions/{action}"),
 )
 
+# Every core (method, path) a program outside may rely on.
+CLIENT_OPERATIONS: tuple[tuple[str, str], ...] = (
+    ("post", "/api/v1/tma/sign-in"),
+    ("post", "/api/v1/tma/sign-out"),
+    ("get", "/api/v1/tma/me"),
+    ("get", "/api/v1/tma/extensions"),
+    ("get", "/api/v1/tma/devices"),
+    ("delete", "/api/v1/tma/devices/{device_id}"),
+    ("get", "/api/v1/tma/events"),
+    ("get", "/api/v1/tma/search-library"),
+    ("get", "/api/v1/tma/albums/{album_id}"),
+    ("get", "/api/v1/tma/cover-art"),
+    ("get", "/api/v1/tma/queue"),
+    ("get", "/api/v1/tma/history"),
+    ("get", "/api/v1/tma/requests/{request_id}"),
+    ("post", "/api/v1/tma/requests/{request_id}/retry"),
+    ("post", "/api/v1/tma/requests/{request_id}/retranslate"),
+    ("post", "/api/v1/tma/library/scan"),
+    ("get", "/api/v1/tma/library/scan"),
+    ("get", "/api/v1/tma/stats"),
+)
+
 _REF = re.compile(r'"\$ref": "#/components/schemas/([^"]+)"')
 
 
-def _openapi(registry: ExtensionRegistry, owner: str | None = None) -> dict[str, Any]:
+@dataclass(frozen=True)
+class _Contract:
+    """One file: whose routes it holds."""
+
+    file: str
+    title: str
+    # the core's own
+    operations: tuple[tuple[str, str], ...]
+    # the list of the registry with the extensions'
+    contributed: str
+    extra: Mapping[str, Any]
+
+    def of(self, registry: ExtensionRegistry) -> list[ContractOperation]:
+        return getattr(registry, self.contributed)
+
+
+BOT = _Contract(
+    INTERNAL_API_FILE,
+    "Ownify internal API (bot contract)",
+    BOT_OPERATIONS,
+    "bot_operations",
+    {},
+)
+CLIENTS = _Contract(
+    CLIENT_API_FILE,
+    "Ownify API for clients",
+    CLIENT_OPERATIONS,
+    "client_operations",
+    {"x-events": EVENTS},
+)
+
+
+def _openapi(
+    registry: ExtensionRegistry, title: str, owner: str | None = None
+) -> dict[str, Any]:
     """The API document with the extensions' routes and request view fields.
 
     With ``owner`` only that extension's request views declare their fields.
     """
-    app = FastAPI(title="Ownify internal API (bot contract)", version="1")
+    app = FastAPI(title=title, version="1")
     app.include_router(v1_router)
     for item in registry.routers:
         app.include_router(item.router, prefix=item.prefix)
@@ -126,7 +193,7 @@ def _document(
     for method, path in operations:
         operation = full["paths"].get(path, {}).get(method)
         if operation is None:
-            raise LookupError(f"the bot's operation {method.upper()} {path} is gone")
+            raise LookupError(f"{method.upper()} {path} of a contract is gone")
         paths.setdefault(path, {})[method] = operation
     schemas = full.get("components", {}).get("schemas", {})
     used = _referenced(paths, schemas)
@@ -138,34 +205,33 @@ def _document(
     }
 
 
-def internal_api_document() -> dict[str, Any]:
-    """The OpenAPI document of the core's bot operations, without extensions."""
-    return _document(_openapi(ExtensionRegistry()), BOT_OPERATIONS)
+def core_document(contract: _Contract) -> dict[str, Any]:
+    """The OpenAPI document of the core's operations, without extensions."""
+    full = _openapi(ExtensionRegistry(), contract.title)
+    return {**_document(full, contract.operations), **contract.extra}
 
 
 def fragment_documents(
-    registry: ExtensionRegistry | None = None,
+    registry: ExtensionRegistry | None = None, contract: _Contract = BOT
 ) -> dict[str, dict[str, Any]]:
-    """Extension name → its fragment of the bot's contract.
+    """Extension name → its fragment of a contract.
 
-    A fragment holds the extension's operations and every schema of the bot's
+    A fragment holds the extension's operations and every schema of the
     contract it adds or changes: the ones its operations reference and the
     core responses its request views add fields to.
     """
     if registry is None:
         # every installed module writes its fragment, enabled or not
         registry = load_extensions(enabled=module_names(extensions_root(), "backend"))
-    core_document = internal_api_document()
-    core = core_document["components"]["schemas"]
-    owners = [op.owner for op in registry.bot_operations]
+    core = core_document(contract)["components"]["schemas"]
+    operations_of = contract.of(registry)
+    owners = [op.owner for op in operations_of]
     owners += [view.owner for view in registry.request_views]
     owners += [item.owner for item in registry.user_settings]
     fragments: dict[str, dict[str, Any]] = {}
     for owner in dict.fromkeys(owners):
-        full = _openapi(registry, owner)
-        operations = [
-            (op.method, op.path) for op in registry.bot_operations if op.owner == owner
-        ]
+        full = _openapi(registry, contract.title, owner)
+        operations = [(op.method, op.path) for op in operations_of if op.owner == owner]
         document = _document(full, operations)
         schemas = full.get("components", {}).get("schemas", {})
         changed = {name for name in core if schemas.get(name) != core[name]}
@@ -176,7 +242,8 @@ def fragment_documents(
             for name in sorted(used)
             if core.get(name) != schemas[name]
         }
-        fragments[owner] = document
+        if document["paths"] or document["components"]["schemas"]:
+            fragments[owner] = document
     return fragments
 
 
@@ -191,12 +258,14 @@ def documents(registry: ExtensionRegistry | None = None) -> dict[Path, dict[str,
         # every installed module writes its files, enabled or not
         registry = load_extensions(enabled=module_names(extensions_root(), "backend"))
     result = {
-        CONTRACTS_DIR / INTERNAL_API_FILE: internal_api_document(),
+        CONTRACTS_DIR / BOT.file: core_document(BOT),
+        CONTRACTS_DIR / CLIENTS.file: core_document(CLIENTS),
         CONTRACTS_DIR / PROBLEMS_FILE: problems_document(core_problem_codes()),
         CONTRACTS_DIR / REMOTE_FILE: contract_document(),
     }
-    for owner, document in fragment_documents(registry).items():
-        result[extensions_root() / owner / "contracts" / INTERNAL_API_FILE] = document
+    for contract in (BOT, CLIENTS):
+        for owner, document in fragment_documents(registry, contract).items():
+            result[extensions_root() / owner / "contracts" / contract.file] = document
     for owner, codes in registry.problem_codes.items():
         folder = extensions_root() / owner / "contracts"
         result[folder / PROBLEMS_FILE] = problems_document(codes)
@@ -209,7 +278,7 @@ def render(document: dict[str, Any]) -> str:
 
 
 def main() -> int:
-    """Write the core's contract and every extension's fragment."""
+    """Write the core's contracts and every extension's fragments."""
     if not CONTRACTS_DIR.is_dir():
         print(f"{CONTRACTS_DIR} does not exist: mount the repository's contracts/")
         return 1

@@ -31,6 +31,11 @@ from app.core.messages import (
 from app.core.problems import problem_text
 from app.core.texts import Html, plain, t
 from app.extensions.registry import BotRegistry, ExtensionError
+from app.features.devices.messages import (
+    msg_guessed,
+    msg_signed_in,
+    signed_in_keyboard,
+)
 from app.features.silence.messages import render_silence_found, silence_keyboard
 from app.internal_api.kinds import Keyboard, NotificationKind
 
@@ -491,6 +496,10 @@ def core_kinds(
         "service_recovered": NotificationKind(
             render_service_recovered, standalone=True
         ),
+        "device_signed_in": NotificationKind(
+            msg_signed_in, keyboard=signed_in_keyboard, standalone=True
+        ),
+        "device_codes_guessed": NotificationKind(msg_guessed, standalone=True),
         "extension_job_finished": NotificationKind(
             render_extension_job_finished,
             keyboard=_one_button(

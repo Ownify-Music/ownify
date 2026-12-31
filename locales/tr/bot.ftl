@@ -30,6 +30,7 @@ help-text =
     /coverage — kitaplığın ne kadarının şarkı sözü var
     /cost — dil modelinin maliyeti
     /settings — çeviri, dil ve tema ayarlarınız
+    /devices — oturum açtığınız tarayıcılar ve programlar
 
     🎶 Müzik eklemek için dosyaları kitaplık klasörüne koyun, sonra /scan gönderin (veya sonraki taramayı bekleyin).
 
@@ -387,3 +388,21 @@ silence-working = Kırpılıyor…
 silence-trimmed = Tamam, kesilen sessizlik: { $length }
 silence-failed = Kırpılamadı: { $titles }
 silence-left = Sessizlik kalıyor. Bir daha sorulmayacak.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Telegram dışında açık oturumlar
+# Answer in a group
+devices-private = 🔐 Cihazlar yalnızca benimle özel sohbette gösterilir.
+# Above the code
+device-code-title = Yeni cihaz için kod
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Adres: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Buradaki kod artık çalışmıyor. Yenisi: /devices
+device-signed-in = Yeni bir cihazda oturum açıldı
+# Signs the new device out
+device-not-me-button = Bu ben değildim
+# To an administrator. $count is at least 100
+device-codes-guessed = Birisi giriş kodlarını deniyor: birkaç dakikada { $count } yanlış kod. Kod böyle tahmin edilemez, ancak sürerse sunucunuza kimin eriştiğine bakın.

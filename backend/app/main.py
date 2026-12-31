@@ -21,11 +21,13 @@ from app.checks.watch import CheckWatch
 from app.config import get_settings
 from app.core.audit_log import audit_log
 from app.core.backup_care import TASK as CARE_TASK
+from app.core.event_stream import closed_on_signal
 from app.core.notification_gate import MORNING_TASK, MorningPost
 from app.core.problems import register_problem_handlers
 from app.core_services import CoreServices
 from app.db.base import SessionFactory, engine
 from app.db.migrations import run_startup_migrations
+from app.db.request_changes import on_request_change
 from app.extensions import ExtensionRegistry, load_extensions
 from app.extensions.runtime import (
     dormant_migrations,
@@ -153,9 +155,13 @@ async def lifespan(app: FastAPI):
     handlers = [_bound(handler, app.state) for handler in extensions.recovery_handlers]
     await core.task_manager.spawn("recovery:startup", core.recovery.run(handlers))
     await _start_tasks(core, check_watch)
+    stop_telling = on_request_change(core.events.request_changed)
 
-    yield
+    with closed_on_signal(core.events):
+        yield
 
+    stop_telling()
+    core.events.close()
     await core.task_manager.shutdown()
     await core.similar_tracks.stop()
     await core.artist_service.stop()
@@ -231,7 +237,7 @@ def create_app(extensions: ExtensionRegistry | None = None) -> FastAPI:
     """
     if extensions is None:
         extensions = load_extensions()
-    app = FastAPI(title="Ownify Backend", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="Ownify Backend", version="1.1.0", lifespan=lifespan)
     app.state.extensions = extensions
     app.state.request_statuses = request_statuses(extensions)
     app.state.waiting_statuses = waiting_statuses(extensions)

@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import secrets
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, NamedTuple
@@ -91,6 +91,7 @@ class People:
         self._session_factory = session_factory
         self._rows: dict[int, ServerUser] = {}
         self._bot_username: str | None = None
+        self.on_removed: Callable[[int], None] | None = None
 
     async def load(self) -> None:
         """Read the people of the database."""
@@ -178,6 +179,11 @@ class People:
         if not self.person(telegram_user_id).removable:
             raise NotRemovableError(telegram_user_id)
         await self._save(telegram_user_id, {"joined_at": None})
+        async with self._sessions() as session:
+            # another invitation must not bring old sessions back
+            await repository.delete_devices_of(session, telegram_user_id)
+        if self.on_removed is not None:
+            self.on_removed(telegram_user_id)
         logger.info("user %s has no access any more", telegram_user_id)
 
     @property

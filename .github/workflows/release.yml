@@ -38,6 +38,8 @@ jobs:
           fetch-depth: 0
       - name: The tag has a dated section in both CHANGELOGs
         run: python3 scripts/changelog_section.py "$GITHUB_REF_NAME"
+      - name: What it promises to clients is kept for the next one
+        run: python3 scripts/check_client_api.py --released
       - name: It tells how to upgrade, where that takes more than new images
         run: |
           before="$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_REF_NAME^" || true)"

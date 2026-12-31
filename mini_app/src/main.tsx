@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { ExtensionsProvider } from './providers/ExtensionsProvider';
 import { LocaleProvider } from './providers/LocaleProvider';
-import { TelegramProvider } from './providers/TelegramProvider';
+import { SurroundingsProvider } from './providers/SurroundingsProvider';
 import { router } from './router';
 import './styles.css';
 
@@ -21,7 +21,7 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <TelegramProvider>
+    <SurroundingsProvider>
       <QueryClientProvider client={queryClient}>
         <LocaleProvider>
           <ExtensionsProvider>
@@ -29,6 +29,6 @@ createRoot(document.getElementById('root')!).render(
           </ExtensionsProvider>
         </LocaleProvider>
       </QueryClientProvider>
-    </TelegramProvider>
+    </SurroundingsProvider>
   </StrictMode>,
 );

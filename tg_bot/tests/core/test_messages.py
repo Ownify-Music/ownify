@@ -204,6 +204,8 @@ class TestRendererDispatch:
             "llm_budget",
             "service_degraded",
             "service_recovered",
+            "device_signed_in",
+            "device_codes_guessed",
             "extension_job_finished",
         }
 

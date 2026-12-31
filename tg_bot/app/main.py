@@ -26,6 +26,7 @@ from app.core.backend_client import BackendClient
 from app.core.factory import create_bot, create_dispatcher
 from app.core.middlewares.locale import LocaleCache
 from app.core.remote_extensions import RemoteContainers
+from app.core.shown_codes import ShownCodes
 from app.core.telegram_profile import TelegramProfile
 from app.extensions import BotRegistry
 from app.internal_api.server import create_internal_server
@@ -95,9 +96,17 @@ def _build_server(
     locales: LocaleCache,
     remotes: RemoteContainers,
     access: AccessList,
+    shown_codes: ShownCodes,
 ) -> uvicorn.Server:
     app = create_internal_server(
-        bot, settings, backend_client, extensions, locales, remotes, access
+        bot,
+        settings,
+        backend_client,
+        extensions,
+        locales,
+        remotes,
+        access,
+        shown_codes,
     )
     config = uvicorn.Config(
         app,
@@ -190,6 +199,7 @@ async def main() -> None:
             dispatcher["locales"],
             dispatcher["remotes"],
             dispatcher["access"],
+            dispatcher["shown_codes"],
         )
         logger.info(
             "starting internal server on 0.0.0.0:%d", settings.tg_bot_internal_port

@@ -143,6 +143,9 @@ def test_contract_and_health_names_are_unique() -> None:
     assert registry.bot_operations[0].owner == "demo"
     with pytest.raises(ExtensionError, match="GET /api/v1/demo is added twice"):
         registry.add_bot_operations([("get", "/api/v1/demo")])
+    # the same route may be in both contracts
+    registry.add_client_operations([("get", "/api/v1/demo")])
+    assert registry.client_operations[0].owner == "demo"
     with pytest.raises(ExtensionError, match="'thing' is added twice"):
         registry.add_health("thing", _ok)
 

@@ -89,6 +89,8 @@ class ActionService:
         self._clock = clock
         # a double tap must find the job of the first one
         self._starting = asyncio.Lock()
+        # ``(person, job id, state)``
+        self.on_changed: Callable[[int, str, str], None] | None = None
 
     # --- starting -----------------------------------------------------------
 
@@ -123,6 +125,7 @@ class ActionService:
             )
         if not is_new:
             return job
+        self._told(job)
         call = ActionCall(
             job_id=job.id,
             locale=await self._locale_of(telegram_user_id),
@@ -268,9 +271,18 @@ class ActionService:
 
     async def _update(self, job_id: str, values: Mapping[str, Any]) -> bool:
         async with self._session_factory() as session:
-            return await repository.update_running_extension_job(
+            if not await repository.update_running_extension_job(
                 session, job_id, values
-            )
+            ):
+                return False
+            job = await repository.get_extension_job(session, job_id)
+        if job is not None:
+            self._told(job)
+        return True
+
+    def _told(self, job: ExtensionJob) -> None:
+        if self.on_changed is not None:
+            self.on_changed(job.telegram_user_id, job.id, job.state)
 
     async def _finish(self, job_id: str, result: Result) -> bool:
         return await self._end(

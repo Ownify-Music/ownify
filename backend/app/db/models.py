@@ -471,6 +471,39 @@ class ServerUser(Base):
     updated_at: Mapped[str] = mapped_column(String, default=_utc_now)
 
 
+class Device(Base):
+    """Where somebody is signed in outside Telegram; one session each."""
+
+    __tablename__ = "devices"
+    __table_args__ = (
+        UniqueConstraint("token_hash", name="uq_devices_token_hash"),
+        Index("ix_devices_telegram_user_id", "telegram_user_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    telegram_user_id: Mapped[int] = mapped_column(TELEGRAM_ID)
+    name: Mapped[str] = mapped_column(String(64))
+    # browser | program | android
+    kind: Mapped[str] = mapped_column(String(16))
+    # SHA-256 of the token
+    token_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[str] = mapped_column(String)
+    # to the hour
+    last_seen_at: Mapped[str] = mapped_column(String)
+    last_address: Mapped[str | None] = mapped_column(String(64), default=None)
+
+
+class DeviceCode(Base):
+    """A code that signs one device in; gone once it was used."""
+
+    __tablename__ = "device_codes"
+
+    # SHA-256 of the code
+    code_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    telegram_user_id: Mapped[int] = mapped_column(TELEGRAM_ID)
+    expires_at: Mapped[str] = mapped_column(String)
+
+
 class LlmUsage(Base):
     """What the language model did for one person on one day (in ``TZ``)."""
 

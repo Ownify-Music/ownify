@@ -10,7 +10,8 @@ contributions through ``src/extensions/index.ts`` and ``types.ts`` but never
 imports an extension folder; an extension imports neither a feature nor
 another extension, and of the app itself only what is made for it: ``ui``
 (components, texts, formats), ``api/``, ``hooks/``, ``i18n/`` and
-``extensions/types``. The script lists every import of a ``.ts`` / ``.tsx``
+``extensions/types``. The SDK of Telegram is imported by ``surroundings/``
+alone, because the app also runs without Telegram. The script lists every import of a ``.ts`` / ``.tsx``
 file that breaks a rule, one ``file:line: message`` per problem, and exits
 with ``1`` when there is one. Standard library only, run from the
 repository root: ``python scripts/check_feature_imports.py``.
@@ -29,6 +30,9 @@ FEATURES = "mini_app/src/features"
 EXTENSIONS = "mini_app/src/extensions"
 # module folders; their Mini App parts are copied under EXTENSIONS by the build
 MODULES = "extensions"
+# the only folder that knows Telegram's SDK, and the names of its packages
+SURROUNDINGS = "mini_app/src/surroundings/"
+TELEGRAM_SDK = ("@tma.js/", "@telegram-apps/")
 _SPECIFIERS = re.compile(
     r"""(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)['"]([^'"]+)['"]""",
     re.MULTILINE,
@@ -104,8 +108,14 @@ def _crossing(owner: tuple[str, str], target: str, spec: str) -> str | None:
     return None
 
 
+def _telegram(rel_path: str, spec: str) -> str | None:
+    if rel_path.startswith(SURROUNDINGS):
+        return None
+    return f"imports '{spec}'; only surroundings/ knows the SDK of Telegram"
+
+
 def check_file(rel_path: str, text: str) -> list[Problem]:
-    """Imports of ``rel_path`` that cross a feature or extension boundary."""
+    """Imports of ``rel_path`` that cross a boundary."""
     feature = feature_of(rel_path)
     extension = extension_of(rel_path)
     if feature is not None:
@@ -113,15 +123,18 @@ def check_file(rel_path: str, text: str) -> list[Problem]:
     elif extension is not None:
         owner = ("extension", extension)
     else:
-        return []
+        owner = None
     problems = []
     folder = posixpath.dirname(rel_path)
     for match in _SPECIFIERS.finditer(text):
         spec = match.group(1)
-        if not spec.startswith("."):
+        if spec.startswith(TELEGRAM_SDK):
+            message = _telegram(rel_path, spec)
+        elif spec.startswith(".") and owner is not None:
+            target = posixpath.normpath(posixpath.join(folder, spec))
+            message = _crossing(owner, target, spec)
+        else:
             continue
-        target = posixpath.normpath(posixpath.join(folder, spec))
-        message = _crossing(owner, target, spec)
         if message is not None:
             line = text.count("\n", 0, match.start(1)) + 1
             problems.append(Problem(rel_path, line, message))
@@ -136,12 +149,10 @@ def _sources(root: Path) -> list[tuple[str, Path]]:
     copies already there are skipped.
     """
     files: list[tuple[str, Path]] = []
-    features = root / FEATURES
-    if features.is_dir():
-        files += [(p.relative_to(root).as_posix(), p) for p in features.rglob("*")]
     copies = root / EXTENSIONS
-    if copies.is_dir():
-        files += [(p.relative_to(root).as_posix(), p) for p in copies.glob("*.ts*")]
+    for path in (root / APP).rglob("*"):
+        if copies not in path.parents or path.parent == copies:
+            files.append((path.relative_to(root).as_posix(), path))
     modules = root / MODULES
     if modules.is_dir():
         for part in sorted(modules.glob("*/mini_app")):

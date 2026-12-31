@@ -1,5 +1,6 @@
 /** What the backend answers (its `/api/v1/tma` contract), by what it is about. */
 export type * from './deletion';
+export type * from './devices';
 export type * from './glossary';
 export type * from './inbox';
 export type * from './library';

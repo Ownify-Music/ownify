@@ -30,6 +30,7 @@ help-text =
     /coverage — quelle part de la bibliothèque a des paroles
     /cost — ce que coûte le modèle de langage
     /settings — vos paramètres de traduction, de langue et de thème
+    /devices — navigateurs et programmes où vous êtes connecté
 
     🎶 Pour ajouter de la musique, placez-la dans le dossier de la bibliothèque, puis envoyez /scan (ou attendez le prochain scan).
 
@@ -397,3 +398,21 @@ silence-working = Découpe en cours…
 silence-trimmed = C’est fait : { $length } de silence en moins
 silence-failed = Impossible de couper : { $titles }
 silence-left = Le silence reste. La question ne sera plus posée.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Où vous êtes connecté hors de Telegram
+# Answer in a group
+devices-private = 🔐 Les appareils ne s’affichent que dans une conversation privée avec moi.
+# Above the code
+device-code-title = Code pour un nouvel appareil
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Adresse : { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Le code affiché ici ne fonctionne plus. Un nouveau : /devices
+device-signed-in = Connexion sur un nouvel appareil
+# Signs the new device out
+device-not-me-button = Ce n’était pas moi
+# To an administrator. $count is at least 100
+device-codes-guessed = Quelqu’un essaie des codes de connexion : { $count } codes faux en quelques minutes. Impossible d’en deviner un ainsi, mais si cela continue, regardez qui interroge votre serveur.

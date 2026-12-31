@@ -45,6 +45,7 @@ COMMANDS = {
     "retranslate": "retranslate-command",
     "lyrics": "lyrics-command",
     "retrylyrics": "retrylyrics-command",
+    "devices": "devices-command",
     "settings": "settings-command",
 }
 

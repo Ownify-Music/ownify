@@ -1,6 +1,7 @@
 import type {
   CheckView,
   ChecksView,
+  Device,
   GlossaryHint,
   GlossaryTerm,
   Invitation,
@@ -160,3 +161,19 @@ export const invitations: Invitation[] = [
   { id: 2, created_at: ago(20), expires_at: ago(-148), created_by: 'Alexandrina' },
   { id: 1, created_at: ago(90), expires_at: ago(-78), created_by: null },
 ];
+
+export const devices: Device[] = [
+  { name: 'Firefox on Linux', kind: 'browser' as const, last_address: '192.0.2.17' },
+  {
+    name: 'Terminal of the computer in the living room',
+    kind: 'program' as const,
+    last_address: '2001:db8:85a3:8d3:1319:8a2e:370:7348',
+  },
+  { name: 'Phone', kind: 'android' as const, last_address: null },
+].map((device, index) => ({
+  ...device,
+  id: `d-${index}`,
+  created_at: ago(24 * 40),
+  last_seen_at: ago(1 + 24 * 9 * index),
+  current: index === 0,
+}));

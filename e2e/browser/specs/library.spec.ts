@@ -5,7 +5,7 @@ const ALBUM = process.env.ALBUM ?? '';
 
 test('an album is found, opened and shows its translation', async ({ page }) => {
   const problems = await launch(page);
-  await page.getByRole('link', { name: 'Search' }).click();
+  await page.getByRole('link', { name: 'Search', exact: true }).click();
   await page.getByRole('search').getByRole('textbox').fill(ALBUM);
   await page.getByRole('link', { name: new RegExp(ALBUM) }).first().click();
   await expect(page.getByRole('heading', { name: ALBUM })).toBeVisible();
@@ -31,6 +31,8 @@ test('a setting is kept', async ({ page }) => {
 
 test('without launch data nothing is shown', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Telegram')).toBeVisible();
+  // nor can anybody sign in where the way is not encrypted
+  await expect(page.getByText('https://')).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveCount(0);
   await expect(page.getByText(ALBUM)).toHaveCount(0);
 });

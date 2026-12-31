@@ -7,8 +7,6 @@ error-unreachable = Ownify không phản hồi. Hãy thử lại.
 error-session-expired = Phiên đã hết hạn. Hãy mở lại ứng dụng từ Telegram.
 error-unexpected = Đã xảy ra lỗi. Hãy thử lại.
 
-error-open-in-telegram = Hãy mở ứng dụng này từ Telegram
-
 ## Nhãn trên ảnh bìa
 
 cover-hi-res = Hi-Res
@@ -489,3 +487,32 @@ sing-position = Vị trí trong bài
 sing-version = Giọng ca sĩ
 sing-without-voice = Không giọng hát
 sing-with-voice = Có giọng hát
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = Thiết bị này
+# What a device is; also its name when nothing else is known
+device-kind-browser = Trình duyệt
+device-kind-program = Chương trình
+device-kind-android = Ứng dụng Android
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = Để thêm thiết bị, hãy gửi /devices cho bot Ownify trong Telegram.
+# $name: "Firefox on Linux"
+device-added = Đã đăng nhập: { $name }
+# $time: "9:41"
+device-code-left = Còn hiệu lực { $time }
+device-code-expired = Mã này đã hết hạn.
+device-code-new-button = Mã mới
+device-code-copy-button = Sao chép mã
+device-code-copied = Đã sao chép mã
+sign-in-title = Đăng nhập vào Ownify
+# Where the code comes from
+sign-in-hint = Gửi /devices cho bot Ownify trong Telegram và chọn “Thêm thiết bị”: bot sẽ hiện mã.
+# Above the field for the code
+sign-in-code = Mã
+# Above the field for the name
+sign-in-device = Tên thiết bị này
+# "Firefox on Linux"
+sign-in-device-name = { $browser } trên { $system }
+sign-in-button = Đăng nhập

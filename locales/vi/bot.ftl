@@ -30,6 +30,7 @@ help-text =
     /coverage — bao nhiêu phần thư viện có lời
     /cost — chi phí của mô hình ngôn ngữ
     /settings — cài đặt bản dịch, ngôn ngữ và giao diện
+    /devices — trình duyệt và chương trình bạn đã đăng nhập
 
     🎶 Để thêm nhạc, hãy đặt nhạc vào thư mục thư viện rồi gửi /scan (hoặc đợi lần quét tiếp theo).
 
@@ -355,3 +356,21 @@ silence-working = Đang cắt…
 silence-trimmed = Xong. Khoảng lặng đã bớt { $length }
 silence-failed = Không thể cắt: { $titles }
 silence-left = Khoảng lặng được giữ nguyên. Sẽ không hỏi lại nữa.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Thiết bị đã đăng nhập ngoài Telegram
+# Answer in a group
+devices-private = 🔐 Thiết bị chỉ hiển thị trong cuộc trò chuyện riêng với tôi.
+# Above the code
+device-code-title = Mã cho thiết bị mới
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Địa chỉ: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Mã ở đây không còn dùng được. Lấy mã mới: /devices
+device-signed-in = Đăng nhập trên thiết bị mới
+# Signs the new device out
+device-not-me-button = Không phải tôi
+# To an administrator. $count is at least 100
+device-codes-guessed = Có người đang thử mã đăng nhập: { $count } mã sai trong vài phút. Không thể đoán ra mã như vậy, nhưng nếu tiếp diễn, hãy xem ai đang truy cập máy chủ.

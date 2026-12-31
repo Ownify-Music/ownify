@@ -7,8 +7,6 @@ error-unreachable = Ownify 没有响应，请重试。
 error-session-expired = 会话已过期，请从 Telegram 重新打开应用。
 error-unexpected = 出了点问题，请重试。
 
-error-open-in-telegram = 请从 Telegram 打开此应用
-
 ## 封面上的标签（最多两个短词）
 
 cover-hi-res = Hi-Res
@@ -489,3 +487,32 @@ sing-position = 播放位置
 sing-version = 歌手的声音
 sing-without-voice = 无人声
 sing-with-voice = 有人声
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = 此设备
+# What a device is; also its name when nothing else is known
+device-kind-browser = 浏览器
+device-kind-program = 程序
+device-kind-android = Android 应用
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = 要添加设备，请在 Telegram 中向 Ownify 机器人发送 /devices。
+# $name: "Firefox on Linux"
+device-added = 已登录：{ $name }
+# $time: "9:41"
+device-code-left = 剩余有效时间 { $time }
+device-code-expired = 此代码已过期。
+device-code-new-button = 新代码
+device-code-copy-button = 复制代码
+device-code-copied = 代码已复制
+sign-in-title = 登录 Ownify
+# Where the code comes from
+sign-in-hint = 在 Telegram 中向 Ownify 机器人发送 /devices，然后选择“添加设备”，即可看到代码。
+# Above the field for the code
+sign-in-code = 代码
+# Above the field for the name
+sign-in-device = 此设备的名称
+# "Firefox on Linux"
+sign-in-device-name = { $browser }（{ $system }）
+sign-in-button = 登录

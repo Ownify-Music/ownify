@@ -7,7 +7,8 @@ import hmac
 import json
 import secrets
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import contextmanager
 from typing import Any
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
@@ -45,6 +46,12 @@ def call(
             error.code, error.read().decode("utf-8", "replace")
         ) from None
     return json.loads(raw) if raw else None
+
+
+def page(url: str) -> str:
+    """The HTML behind an address."""
+    with _open(url, timeout=60) as answer:
+        return answer.read().decode("utf-8", "replace")
 
 
 def eventually[T](
@@ -199,6 +206,24 @@ class MiniApp:
 
     def call(self, method: str, path: str, body: Any = None) -> Any:
         return call(method, self._url + path, body, self._headers)
+
+    @contextmanager
+    def events(self, seconds: float = 40) -> Iterator[Iterator[tuple[str, Any]]]:
+        """What the server tells while this is open."""
+        request = Request(f"{self._url}/events", headers=self._headers)
+        with _open(request, timeout=seconds) as answer:
+            answer.readline()  # the stream is open now
+            yield _events(answer)
+
+
+def _events(lines: Iterable[bytes]) -> Iterator[tuple[str, Any]]:
+    name = ""
+    for line in lines:
+        field, _, value = line.decode().strip().partition(": ")
+        if field == "event":
+            name = value
+        elif field == "data":
+            yield name, json.loads(value)
 
 
 def launch_data(user_id: int, language: str = "en", *, token: str = BOT_TOKEN) -> str:

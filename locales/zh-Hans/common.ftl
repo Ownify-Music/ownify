@@ -161,3 +161,32 @@ silence-at-start = 开头静音：{ $length }
 silence-at-end = 结尾静音：{ $length }
 silence-trim-button = 剪掉
 silence-leave-button = 保留
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = 设备
+# Under the title
+devices-hint = 你在 Telegram 之外登录的位置
+# Instead of the list
+devices-none = 你没有在 Telegram 之外登录。
+# $date: "Jan 10, 2026"
+device-last-used = 上次使用：{ $date }
+# Shows a code that is typed on the new device
+device-add-button = 添加设备
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = 退出登录
+# $name: "Firefox on Linux"
+device-end-question = 要在此设备上退出登录吗：{ $name }？
+# Under the code
+device-code-hint = 在新设备上打开 Ownify 并输入此代码。代码只能使用一次，10 分钟内有效。请勿告诉任何人：它可以打开你的账号。
+# Signing in on a device
+problem-code_invalid = 代码错误、已使用或已过期。请获取新代码。
+problem-too_many_devices = 设备数量已达上限。请先退出其中一台。
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = 浏览器只能通过 HTTPS 登录。请用以 https:// 开头的地址打开 Ownify
+problem-telegram_only = 此功能只能在 Telegram 中使用
+problem-device_not_found = 此设备已退出登录
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = 此操作并非来自 Ownify 的页面。请刷新页面后重试。
+# $name: "Firefox on Linux"
+device-ended = 已退出登录：{ $name }

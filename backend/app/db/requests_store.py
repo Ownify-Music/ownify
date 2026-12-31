@@ -17,6 +17,7 @@ from sqlalchemy.orm import aliased, selectinload
 
 from app.core.journal import record
 from app.db.models import Request, Track, _utc_now
+from app.db.request_changes import tell_change
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +57,7 @@ async def create_request(
     await session.commit()
     await session.refresh(request)
     record("status", request_id=request.id, status=status)
+    tell_change(session, request)
     return request
 
 
@@ -260,7 +262,10 @@ async def update_request_status(
     if commit:
         await session.commit()
     record("status", request_id=request_id, status=status)
-    return await session.get(Request, request_id, populate_existing=True)
+    request = await session.get(Request, request_id, populate_existing=True)
+    if request is not None:
+        tell_change(session, request, committed=commit)
+    return request
 
 
 async def update_request_resolution(

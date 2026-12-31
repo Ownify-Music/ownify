@@ -14,13 +14,16 @@ import httpx
 from fastapi import Depends, Header, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.access.devices import Devices
 from app.access.limits import Limits, RequestLimitError
 from app.access.people import People
+from app.api.sessions import client_address, token_of
 from app.artists.profile import ArtistService
 from app.artists.similar_tracks import SimilarTracksService
 from app.audio.audio_service import AudioService
 from app.config import get_settings
 from app.core.errors import RateLimitExceededError, TmaAuthError
+from app.core.event_stream import EventHub
 from app.core.navidrome_client import NavidromeClient
 from app.core.problems import Problem, ProblemError, rate_limit_problem
 from app.core.rate_limiter import RateLimiter
@@ -191,40 +194,78 @@ async def verify_tma_user(
         default=None, alias="X-Telegram-Init-Data"
     ),
 ) -> TmaUser:
-    """Validate the initData header and return the allowlisted TMA user.
+    """Whose call this is: Telegram's word, or the session of a device.
 
-    Steps: header presence → HMAC-SHA256 signature (or the dev-mode mock
-    hash bypass) → ``auth_date`` freshness → allowlist. Raises HTTP 401 for
-    any validation failure and HTTP 403 when the user is not allowlisted.
+    The first of the ``X-Telegram-Init-Data`` header, ``Authorization`` and the
+    session cookie counts; one that is not valid is refused (``401``) whatever
+    else the call brings. ``request.state.device_id`` names the device of a
+    session. Everybody is asked for access again (``403``).
     """
-    settings = get_settings()
-    if x_telegram_init_data is None:
-        raise ProblemError(
-            status.HTTP_401_UNAUTHORIZED, Problem.AUTH_INVALID, "Missing initData"
-        )
-
-    pairs = parse_qs(x_telegram_init_data, keep_blank_values=True)
-    header_hash = pairs.get("hash", [None])[0]
-
-    if settings.tma_dev_mode and header_hash == MOCK_INITDATA_HASH:
-        user = _dev_mode_user(request, pairs)
+    request.state.device_id = None
+    if x_telegram_init_data is not None:
+        user = _user_of_init_data(request, x_telegram_init_data)
     else:
-        try:
-            user = validate_init_data(
-                x_telegram_init_data,
-                settings.telegram_bot_token,
-                settings.tma_initdata_max_age_seconds,
-            )
-        except TmaAuthError as error:
-            raise ProblemError(
-                status.HTTP_401_UNAUTHORIZED,
-                Problem.AUTH_INVALID,
-                f"Invalid Telegram initData: {error.message}",
-            ) from None
-
+        user = await _user_of_session(request)
     if not get_people(request).allowed(user.id):
         raise ProblemError(
             status.HTTP_403_FORBIDDEN, Problem.USER_NOT_ALLOWED, "User not allowed"
+        )
+    return user
+
+
+def _user_of_init_data(request: Request, init_data: str) -> TmaUser:
+    """HMAC-SHA256 signature (or the mock hash of the dev mode), then its age."""
+    settings = get_settings()
+    pairs = parse_qs(init_data, keep_blank_values=True)
+    if settings.tma_dev_mode and pairs.get("hash", [None])[0] == MOCK_INITDATA_HASH:
+        return _dev_mode_user(request, pairs)
+    try:
+        return validate_init_data(
+            init_data,
+            settings.telegram_bot_token,
+            settings.tma_initdata_max_age_seconds,
+        )
+    except TmaAuthError as error:
+        raise ProblemError(
+            status.HTTP_401_UNAUTHORIZED,
+            Problem.AUTH_INVALID,
+            f"Invalid Telegram initData: {error.message}",
+        ) from None
+
+
+async def _user_of_session(request: Request) -> TmaUser:
+    """The person a device was signed in for, named as Telegram last did."""
+    token = token_of(request)
+    if token is None:
+        raise ProblemError(
+            status.HTTP_401_UNAUTHORIZED, Problem.AUTH_INVALID, "Not signed in"
+        )
+    session = await get_devices(request).session_of(token, client_address(request))
+    if session is None:
+        raise ProblemError(
+            status.HTTP_401_UNAUTHORIZED, Problem.AUTH_INVALID, "The session has ended"
+        )
+    request.state.device_id = session.device_id
+    people = get_people(request)
+    if not people.allowed(session.telegram_user_id):
+        return TmaUser(id=session.telegram_user_id, first_name="")
+    person = people.person(session.telegram_user_id)
+    return TmaUser(
+        id=person.telegram_user_id,
+        first_name=person.name or person.username or "",
+        username=person.username,
+    )
+
+
+async def verify_telegram_user(
+    request: Request, user: TmaUser = Depends(verify_tma_user)
+) -> TmaUser:
+    """The validated user, who must be in Telegram now."""
+    if request.state.device_id is not None:
+        raise ProblemError(
+            status.HTTP_403_FORBIDDEN,
+            Problem.TELEGRAM_ONLY,
+            "Only possible in Telegram",
         )
     return user
 
@@ -278,6 +319,16 @@ def get_task_manager(request: Request) -> TaskManager | None:
 def get_request_pipeline(request: Request) -> RequestPipeline | None:
     """Return the wired request pipeline, or ``None`` when not wired yet."""
     return getattr(request.app.state, "request_pipeline", None)
+
+
+def get_devices(request: Request) -> Devices:
+    """Return the devices signed in outside Telegram (503 when not wired)."""
+    return _ready(request, "devices", "Devices are not ready")
+
+
+def get_event_hub(request: Request) -> EventHub:
+    """Return the open event streams (503 when not wired)."""
+    return _ready(request, "event_hub", "Events are not ready")
 
 
 def get_action_service(request: Request) -> ActionService:

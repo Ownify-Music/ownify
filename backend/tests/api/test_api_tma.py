@@ -81,7 +81,7 @@ async def test_artists_without_header_returns_401(env: Env) -> None:
     response = await env.client.get("/api/v1/tma/artists")
 
     assert response.status_code == 401
-    assert response.json() == {"detail": "Missing initData"}
+    assert response.json() == {"detail": "Not signed in"}
 
 
 @pytest.mark.asyncio

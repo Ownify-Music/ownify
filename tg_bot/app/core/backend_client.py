@@ -328,6 +328,31 @@ class BackendClient:
             params={"telegram_user_id": telegram_user_id},
         )
 
+    async def create_device_code(self, telegram_user_id: int) -> dict[str, Any]:
+        """POST /api/v1/devices/codes — ``code``, ``expires_at``."""
+        return await self.call(
+            "POST",
+            "/api/v1/devices/codes",
+            json={"telegram_user_id": telegram_user_id},
+        )
+
+    async def get_devices(self, telegram_user_id: int) -> list[dict[str, Any]]:
+        """GET /api/v1/devices — where the person is signed in."""
+        answer = await self.call(
+            "GET",
+            "/api/v1/devices",
+            params={"telegram_user_id": telegram_user_id},
+        )
+        return list(answer["items"])
+
+    async def end_device(self, device_id: str, telegram_user_id: int) -> None:
+        """DELETE /api/v1/devices/{id}; ``404`` when it is signed out."""
+        await self.call(
+            "DELETE",
+            f"/api/v1/devices/{path_segment(device_id)}",
+            params={"telegram_user_id": telegram_user_id},
+        )
+
     async def get_server_settings(self, telegram_user_id: int) -> dict[str, Any]:
         """GET /api/v1/server-settings — ``values``, ``defaults``, ``customized``."""
         return await self.call(

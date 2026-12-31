@@ -191,3 +191,32 @@ silence-at-start = Тиша на початку: { $length }
 silence-at-end = Тиша в кінці: { $length }
 silence-trim-button = Обрізати
 silence-leave-button = Залишити
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = Пристрої
+# Under the title
+devices-hint = Де ви увійшли, крім Telegram
+# Instead of the list
+devices-none = Крім Telegram, ви ніде не увійшли.
+# $date: "Jan 10, 2026"
+device-last-used = Востаннє: { $date }
+# Shows a code that is typed on the new device
+device-add-button = Додати пристрій
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = Вийти
+# $name: "Firefox on Linux"
+device-end-question = Вийти на цьому пристрої: { $name }?
+# Under the code
+device-code-hint = Відкрийте Ownify на новому пристрої та введіть там цей код. Він спрацює один раз, протягом 10 хвилин. Нікому його не передавайте: він відкриває ваш доступ.
+# Signing in on a device
+problem-code_invalid = Код неправильний, уже використаний або застарів. Отримайте новий.
+problem-too_many_devices = Пристроїв уже стільки, скільки можливо. Спершу вийдіть на одному з них.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = Увійти в браузері можна лише через HTTPS. Відкрийте Ownify за адресою, що починається з https://
+problem-telegram_only = Це працює лише в Telegram
+problem-device_not_found = На цьому пристрої вихід уже виконано
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Це надійшло не зі сторінки Ownify. Оновіть сторінку та спробуйте ще раз.
+# $name: "Firefox on Linux"
+device-ended = Вихід виконано: { $name }

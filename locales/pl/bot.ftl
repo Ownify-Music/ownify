@@ -30,6 +30,7 @@ help-text =
     /coverage — jaka część biblioteki ma teksty
     /cost — ile kosztuje model językowy
     /settings — ustawienia tłumaczenia, języka i motywu
+    /devices — przeglądarki i programy, w których jesteś zalogowany
 
     🎶 Aby dodać muzykę, umieść ją w folderze biblioteki i wyślij /scan (albo poczekaj na następne skanowanie).
 
@@ -406,3 +407,21 @@ silence-working = Przycinanie…
 silence-trimmed = Gotowe: ciszy mniej o { $length }
 silence-failed = Nie udało się przyciąć: { $titles }
 silence-left = Cisza zostaje. To pytanie już się nie pojawi.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Gdzie jesteś zalogowany poza Telegramem
+# Answer in a group
+devices-private = 🔐 Urządzenia pokazuję tylko w czacie prywatnym.
+# Above the code
+device-code-title = Kod dla nowego urządzenia
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Adres: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Kod, który tu był, już nie działa. Nowy: /devices
+device-signed-in = Logowanie na nowym urządzeniu
+# Signs the new device out
+device-not-me-button = To nie ja
+# To an administrator. $count is at least 100
+device-codes-guessed = Ktoś próbuje kodów logowania: { $count } błędnych w kilka minut. Tak nie da się żadnego odgadnąć, ale jeśli to potrwa, sprawdź, kto łączy się z serwerem.

@@ -293,13 +293,17 @@ class Settings(BaseSettings):
     )
 
     # ─── TMA auth ────────────────────────────────────────────────────────────
-    # Dev mode: accept the @telegram-apps SDK's well-known mock initData hash
+    # Dev mode: accept the Telegram SDK's well-known mock initData hash
     # for browser development. NEVER enable in production (WARNING at startup).
     tma_dev_mode: bool = Field(default=False, alias="TMA_DEV_MODE")
     # Max age of the initData auth_date before rejection (24 h default).
     tma_initdata_max_age_seconds: int = Field(
         default=86400, alias="TMA_INITDATA_MAX_AGE_SECONDS"
     )
+
+    # A device signed in outside Telegram that is not used for so many days is
+    # signed out; 0 = never.
+    device_idle_days: int = Field(default=90, ge=0, alias="DEVICE_IDLE_DAYS")
 
     @field_validator("weekly_album_day", mode="before")
     @classmethod

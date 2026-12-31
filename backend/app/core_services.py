@@ -11,6 +11,7 @@ from typing import Any
 from starlette.datastructures import State
 
 from app.access.admins import AdminNotice
+from app.access.devices import Devices
 from app.access.limits import Limits
 from app.access.people import People
 from app.artists.profile import ArtistService
@@ -23,6 +24,7 @@ from app.audio.replaygain import ReplayGainTagger
 from app.config import Settings
 from app.core.backup import BackupService
 from app.core.backup_care import BackupCare
+from app.core.event_stream import EventHub
 from app.core.http_client import JournaledClient
 from app.core.musicbrainz_client import MusicBrainzClient
 from app.core.navidrome_client import NavidromeClient
@@ -162,6 +164,7 @@ class CoreServices:
         self._library()
         self._files()
         self._import()
+        self._events()
 
     async def _people(self) -> None:
         """Who may use the server, its settings, and what they spend."""
@@ -171,6 +174,7 @@ class CoreServices:
         # before anything is built from the settings
         server_settings = _server_settings(self.state, self.settings)
         await server_settings.load()
+        self.server_settings = server_settings
         self.state.server_settings = server_settings
 
         self.ledger = Ledger(self.settings, SessionFactory)
@@ -227,6 +231,14 @@ class CoreServices:
 
         self.task_manager = TaskManager()
         self.rate_limiter = RateLimiter(self.settings)
+        self.devices = Devices(
+            SessionFactory,
+            self.people,
+            self.settings.device_idle_days,
+            self.notifier,
+            self.task_manager,
+        )
+        self.state.devices = self.devices
 
         self.remote_client = RemoteClient(self.http_client)
         self.remote_directory = RemoteDirectory(
@@ -504,3 +516,16 @@ class CoreServices:
             SessionFactory,
         )
         self.state.backup_care = self.backup_care
+
+    def _events(self) -> None:
+        """Tell the open pages and programs what changes."""
+        hub = EventHub(self.people, self.state.waiting_statuses)
+        self.notifier.on_message = hub.message_sent
+        self.rescan.on_scanned = hub.library_changed
+        self.user_settings_service.on_changed = hub.settings_changed
+        self.server_settings.on_changed = hub.settings_changed
+        self.remote_actions.on_changed = hub.job_changed
+        self.people.on_removed = hub.end_person
+        self.devices.on_ended = hub.end_device
+        self.events = hub
+        self.state.event_hub = hub

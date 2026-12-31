@@ -7,8 +7,6 @@ error-unreachable = Ownify no responde. Inténtalo de nuevo.
 error-session-expired = La sesión ha caducado. Vuelve a abrir la app desde Telegram.
 error-unexpected = Algo ha salido mal. Inténtalo de nuevo.
 
-error-open-in-telegram = Abre esta app desde Telegram
-
 ## Etiquetas en las portadas (dos palabras cortas como máximo)
 
 cover-hi-res = Hi-Res
@@ -520,3 +518,32 @@ sing-position = Posición en la pista
 sing-version = Voz del cantante
 sing-without-voice = Sin voz
 sing-with-voice = Con voz
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = Este dispositivo
+# What a device is; also its name when nothing else is known
+device-kind-browser = Navegador
+device-kind-program = Programa
+device-kind-android = Aplicación de Android
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = Para añadir un dispositivo, envía /devices al bot de Ownify en Telegram.
+# $name: "Firefox on Linux"
+device-added = Sesión iniciada: { $name }
+# $time: "9:41"
+device-code-left = Válido durante { $time }
+device-code-expired = Este código ha caducado.
+device-code-new-button = Código nuevo
+device-code-copy-button = Copiar código
+device-code-copied = Código copiado
+sign-in-title = Iniciar sesión en Ownify
+# Where the code comes from
+sign-in-hint = Envía /devices al bot de Ownify en Telegram y elige «Añadir dispositivo»: te mostrará un código.
+# Above the field for the code
+sign-in-code = Código
+# Above the field for the name
+sign-in-device = Nombre de este dispositivo
+# "Firefox on Linux"
+sign-in-device-name = { $browser } en { $system }
+sign-in-button = Iniciar sesión

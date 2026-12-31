@@ -7,8 +7,6 @@ error-unreachable = Ownify が応答しません。もう一度お試しくだ�
 error-session-expired = セッションの有効期限が切れました。Telegram からアプリを開き直してください。
 error-unexpected = 問題が発生しました。もう一度お試しください。
 
-error-open-in-telegram = このアプリは Telegram から開いてください
-
 ## ジャケットのタグ（短い言葉で2語まで）
 
 cover-hi-res = ハイレゾ
@@ -489,3 +487,32 @@ sing-position = 再生位置
 sing-version = 歌手の声
 sing-without-voice = ボーカルなし
 sing-with-voice = ボーカルあり
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = このデバイス
+# What a device is; also its name when nothing else is known
+device-kind-browser = ブラウザー
+device-kind-program = プログラム
+device-kind-android = Androidアプリ
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = デバイスを追加するには、TelegramでOwnifyのボットに /devices を送信してください。
+# $name: "Firefox on Linux"
+device-added = サインインしました: { $name }
+# $time: "9:41"
+device-code-left = 残り { $time }
+device-code-expired = コードの有効期限が切れました。
+device-code-new-button = 新しいコード
+device-code-copy-button = コードをコピー
+device-code-copied = コードをコピーしました
+sign-in-title = Ownifyにサインイン
+# Where the code comes from
+sign-in-hint = TelegramでOwnifyのボットに /devices を送り、「デバイスを追加」を選ぶと、コードが表示されます。
+# Above the field for the code
+sign-in-code = コード
+# Above the field for the name
+sign-in-device = このデバイスの名前
+# "Firefox on Linux"
+sign-in-device-name = { $browser }（{ $system }）
+sign-in-button = サインイン

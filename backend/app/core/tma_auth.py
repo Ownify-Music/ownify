@@ -25,7 +25,7 @@ REASON_INVALID_SIGNATURE = "invalid_signature"
 REASON_EXPIRED = "expired"
 REASON_BAD_USER_JSON = "bad_user_json"
 
-# The @telegram-apps SDK's well-known mock hash — accepted ONLY when
+# The Telegram SDK's well-known mock hash — accepted ONLY when
 # TMA_DEV_MODE is enabled (browser development loop).
 MOCK_INITDATA_HASH = "89d6079ad6762351f38c6dbbc41bb53048019256a9443988af7a48bcad16ba31"
 

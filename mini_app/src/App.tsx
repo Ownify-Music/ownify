@@ -1,18 +1,20 @@
 import { CloudOff, LockKeyhole, Send } from 'lucide-react';
-import { useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from './api/client';
 import Button from './components/Button';
 import FullState from './components/FullState';
 import { Skeleton } from './components/Skeleton';
 import { extensionNav, extensionStatuses } from './extensions';
+import SignInPage from './features/sign-in/SignInPage';
 import { useAppliedTheme } from './hooks/useAppliedTheme';
-import { BackLinkContext, useTelegramBackButton } from './hooks/useBack';
+import { BackLinkContext, useBackButton, useMouseHistory } from './hooks/useBack';
 import { useMe } from './hooks/useMe';
 import { useQueue } from './hooks/useQueue';
 import { useT } from './i18n/useT';
 import { LibraryScanProvider } from './providers/LibraryScanProvider';
-import { useTelegramContext } from './providers/TelegramProvider';
+import { LiveUpdatesProvider } from './providers/LiveUpdatesProvider';
+import { useSurroundings } from './providers/SurroundingsProvider';
 import { ToastProvider } from './providers/ToastProvider';
 import DevBadge from './shell/DevBadge';
 import Navigation from './shell/Navigation';
@@ -46,7 +48,7 @@ function useWaiting(): number {
 function Shell({ loading }: { loading: boolean }) {
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
-  const { ownBackButton } = useTelegramContext();
+  const { ownBackButton } = useSurroundings();
   const waiting = useWaiting();
   const area = useRef<HTMLElement>(null);
   useScrollMemory(area);
@@ -62,7 +64,14 @@ function Shell({ loading }: { loading: boolean }) {
     else navigate(-1);
   }, [navigate, opened, parent]);
   const goBack = parent === null ? null : leave;
-  useTelegramBackButton(goBack);
+  useBackButton(goBack);
+  useMouseHistory(
+    // a page of the navigation that opened the visit has nothing before it
+    () => {
+      if (!opened || parent) leave();
+    },
+    () => navigate(1),
+  );
   const backLink = useMemo(
     () => (ownBackButton ? null : goBack),
     [ownBackButton, goBack],
@@ -94,22 +103,38 @@ function Shell({ loading }: { loading: boolean }) {
 
 export default function App() {
   const t = useT();
-  const { authError } = useTelegramContext();
+  const { kind, authError } = useSurroundings();
+  const [asSomebodyElse, setAsSomebodyElse] = useState(false);
   const me = useMe();
   // the user's theme (light / dark / as on the device) once the settings arrive
   useAppliedTheme();
 
+  if (kind === 'browser' && (authError === 'unauthorized' || asSomebodyElse)) {
+    return (
+      <Frame>
+        <SignInPage />
+      </Frame>
+    );
+  }
   if (authError === 'forbidden') {
     return (
       <Frame>
-        <FullState icon={LockKeyhole} title={t('problem-user_not_allowed')} />
+        <FullState
+          icon={LockKeyhole}
+          title={t('problem-user_not_allowed')}
+          action={
+            kind === 'browser' ? (
+              <Button onClick={() => setAsSomebodyElse(true)}>{t('sign-in-button')}</Button>
+            ) : null
+          }
+        />
       </Frame>
     );
   }
   if (authError === 'unauthorized') {
     return (
       <Frame>
-        <FullState icon={Send} title={t('error-open-in-telegram')} />
+        <FullState icon={Send} title={t('error-session-expired')} />
       </Frame>
     );
   }
@@ -130,8 +155,10 @@ export default function App() {
     );
   }
   return (
-    <Frame>
-      <Shell loading={me.isPending} />
-    </Frame>
+    <LiveUpdatesProvider>
+      <Frame>
+        <Shell loading={me.isPending} />
+      </Frame>
+    </LiveUpdatesProvider>
   );
 }

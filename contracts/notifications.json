@@ -3,6 +3,52 @@
   "title": "Ownify notification payloads (POST /internal/notify)",
   "description": "One JSON Schema per notification type for the `payload` of the envelope {type, request_id, telegram_user_id, payload}; `locale` is the language of the recipient and `silent` sends without a sound. Written by hand: change it together with TgNotifier (backend) and the renderers (tg_bot). A module's fragment (`extensions/<name>/contracts/notifications.json`) adds its types and fields; the checks merge them. The backend validates every payload it sends; the bot rejects fixtures with fields the contract does not have.",
   "notifications": {
+    "device_codes_guessed": {
+      "description": "So many wrong sign-in codes were tried in a short time: to the first administrator. request_id is device_codes_guessed.",
+      "type": "object",
+      "properties": {
+        "attempts": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "attempts"
+      ],
+      "additionalProperties": false
+    },
+    "device_signed_in": {
+      "description": "Somebody signed a new device in with a code of this person. No request belongs to it: request_id is device:<device_id>. Sent at any hour, without a sound in the quiet ones.",
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "browser",
+            "program",
+            "android"
+          ]
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "device_id",
+        "name",
+        "kind",
+        "address"
+      ],
+      "additionalProperties": false
+    },
     "disk_low": {
       "description": "Little space is left on the disk of the library: once to the owner of the server, again only after there was room. No request belongs to it: request_id is storage:disk.",
       "type": "object",

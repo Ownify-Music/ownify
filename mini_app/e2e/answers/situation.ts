@@ -21,6 +21,8 @@ export interface Situation {
   deletion?: 'refused';
   /** The user is no administrator. */
   guest?: true;
+  /** Nobody is signed in. */
+  signedOut?: true;
   /** Little space is left on the disk. */
   diskLow?: true;
   /** The import of own files: under way, or never started. */

@@ -30,6 +30,7 @@ help-text =
     /coverage — लाइब्रेरी के कितने हिस्से के लिरिक्स हैं
     /cost — भाषा मॉडल का ख़र्च
     /settings — अनुवाद, भाषा और थीम की सेटिंग
+    /devices — जिन ब्राउज़र और प्रोग्राम में आपने साइन इन किया है
 
     🎶 संगीत जोड़ने के लिए उसे लाइब्रेरी फ़ोल्डर में रखें, फिर /scan भेजें (या अगले स्कैन का इंतज़ार करें)।
 
@@ -388,3 +389,21 @@ silence-working = काटा जा रहा है…
 silence-trimmed = हो गया। हटाई गई ख़ामोशी: { $length }
 silence-failed = नहीं काटा जा सका: { $titles }
 silence-left = ख़ामोशी बनी रहेगी। इसके बारे में फिर नहीं पूछा जाएगा।
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Telegram के बाहर साइन इन वाले डिवाइस
+# Answer in a group
+devices-private = 🔐 डिवाइस केवल मेरे साथ निजी चैट में दिखाए जाते हैं।
+# Above the code
+device-code-title = नए डिवाइस के लिए कोड
+# Of the server, or of the new device: "192.0.2.1"
+device-address = पता: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 यहाँ का कोड अब काम नहीं करता। नया कोड: /devices
+device-signed-in = नए डिवाइस पर साइन इन हुआ
+# Signs the new device out
+device-not-me-button = यह मैं नहीं था
+# To an administrator. $count is at least 100
+device-codes-guessed = कोई साइन-इन कोड आज़मा रहा है: कुछ मिनटों में { $count } ग़लत कोड। ऐसे कोड का अंदाज़ा नहीं लगता, पर यह जारी रहे तो देखें कि आपके सर्वर से कौन जुड़ रहा है।

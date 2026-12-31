@@ -161,3 +161,32 @@ silence-at-start = 冒頭の無音：{ $length }
 silence-at-end = 末尾の無音：{ $length }
 silence-trim-button = 切り取る
 silence-leave-button = 残す
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = デバイス
+# Under the title
+devices-hint = Telegram以外でサインインしている場所
+# Instead of the list
+devices-none = Telegram以外ではサインインしていません。
+# $date: "Jan 10, 2026"
+device-last-used = 最終使用: { $date }
+# Shows a code that is typed on the new device
+device-add-button = デバイスを追加
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = サインアウト
+# $name: "Firefox on Linux"
+device-end-question = このデバイスからサインアウトしますか：{ $name }
+# Under the code
+device-code-hint = 新しいデバイスでOwnifyを開き、このコードを入力してください。10分以内に1回だけ使えます。アカウントに入れるコードなので、誰にも教えないでください。
+# Signing in on a device
+problem-code_invalid = コードが間違っているか、使用済みか、期限切れです。新しいコードを取得してください。
+problem-too_many_devices = デバイスの数が上限です。先にどれかをサインアウトしてください。
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = ブラウザーではHTTPSでのみサインインできます。https:// で始まるアドレスでOwnifyを開いてください
+problem-telegram_only = これはTelegramでのみ使えます
+problem-device_not_found = このデバイスはすでにサインアウトしています
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Ownifyのページからの操作ではありません。ページを再読み込みしてもう一度お試しください。
+# $name: "Firefox on Linux"
+device-ended = サインアウトしました: { $name }

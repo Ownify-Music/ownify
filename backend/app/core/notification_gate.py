@@ -5,7 +5,8 @@ settings: the kinds of messages they switched off and their quiet hours. A
 change of a request's card makes no sound and passes at any hour; failures
 and questions cannot be switched off. In the quiet hours a question comes
 without a sound, and any other new message is held: the last one of each
-request. :class:`MorningPost` sends what was held as one ``night_summary``.
+request. A sign-in on a new device is told like a question.
+:class:`MorningPost` sends what was held as one ``night_summary``.
 """
 
 from __future__ import annotations
@@ -79,6 +80,10 @@ CORE_PREFERENCES = (
 )
 
 
+# messages about the safety of the person: not switched off, never held
+CORE_QUESTIONS = frozenset({"device_signed_in", "device_codes_guessed"})
+
+
 def is_quiet(hours: str, hour: int) -> bool:
     """Whether ``hour`` is within ``hours``: ``23-08``, or ``off``."""
     if hours == QUIET_OFF:
@@ -116,7 +121,7 @@ class NotificationGate:
             for preference in (*CORE_PREFERENCES, *preferences)
             for name in preference.types
         }
-        self._questions = frozenset(questions)
+        self._questions = CORE_QUESTIONS | frozenset(questions)
         self._clock = clock
 
     async def way(

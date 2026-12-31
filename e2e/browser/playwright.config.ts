@@ -14,6 +14,7 @@ export default defineConfig({
   outputDir: '/tmp/results',
   use: {
     baseURL: 'http://gateway',
+    browserName: process.env.ON === 'firefox' ? 'firefox' : 'chromium',
     viewport: { width: 390, height: 800 },
     actionTimeout: 8_000,
   },

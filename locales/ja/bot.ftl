@@ -30,6 +30,7 @@ help-text =
     /coverage — ライブラリのうち歌詞がある割合
     /cost — 言語モデルの費用
     /settings — 翻訳、言語、テーマの設定
+    /devices — サインイン中のブラウザーとプログラム
 
     🎶 音楽を追加するには、ライブラリのフォルダに入れて /scan を送ってください（次のスキャンを待ってもかまいません）。
 
@@ -355,3 +356,21 @@ silence-working = 切り取り中…
 silence-trimmed = 完了：無音を{ $length }短縮しました
 silence-failed = 切り取れませんでした：{ $titles }
 silence-left = 無音はそのまま残します。今後この確認はしません。
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Telegram以外でサインイン中のデバイス
+# Answer in a group
+devices-private = 🔐 デバイスはボットとの個別チャットでのみ表示します。
+# Above the code
+device-code-title = 新しいデバイス用のコード
+# Of the server, or of the new device: "192.0.2.1"
+device-address = アドレス: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 ここにあったコードはもう使えません。新しいコード: /devices
+device-signed-in = 新しいデバイスでサインインしました
+# Signs the new device out
+device-not-me-button = 心当たりがない
+# To an administrator. $count is at least 100
+device-codes-guessed = サインインコードを試している人がいます。数分間に{ $count }回間違えました。これで当たることはありませんが、続くようならサーバーへのアクセス元を確認してください。

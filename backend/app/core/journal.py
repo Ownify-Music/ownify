@@ -14,7 +14,8 @@ Events and their fields (a field nobody knows is left out):
   ``cost_usd``, ``duration_ms``; one that failed has ``error`` instead;
 - ``lyrics_search``: ``provider``, ``result`` (found, nothing, failed);
 - ``lyrics_run``: ``tracks``, ``duration_ms``;
-- ``provider_result``: ``provider``, ``result``, ``quality``.
+- ``provider_result``: ``provider``, ``result``, ``quality``;
+- ``device``: ``what`` (signed_in, ended, codes_guessed), ``kind``.
 
 Which request, track and person the work is for is known to the running task
 (:func:`working_on`), so no event has to be told.

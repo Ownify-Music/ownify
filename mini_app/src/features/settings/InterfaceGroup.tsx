@@ -1,11 +1,15 @@
 import type { EffectiveSettings, SettingsPatch, Theme } from '../../api/types';
+import Button from '../../components/Button';
+import { MoreLink } from '../../components/Card';
 import PickerButton from '../../components/PickerButton';
 import type { PickerOption } from '../../components/PickerSheet';
-import SettingRow, { SettingsGroup } from '../../components/SettingRow';
+import SettingRow, { InfoRow, SettingsGroup } from '../../components/SettingRow';
 import { SegmentedControl } from '../../components/Tabs';
+import { useSignOut } from '../../hooks/useSignOut';
 import { LANGUAGES } from '../../i18n/catalogs';
 import { useFormat } from '../../i18n/format';
 import { useT } from '../../i18n/useT';
+import { useSurroundings } from '../../providers/SurroundingsProvider';
 
 const THEMES: Theme[] = ['system', 'light', 'dark'];
 const AS_IN_TELEGRAM = 'telegram';
@@ -20,6 +24,8 @@ export default function InterfaceGroup({
 }) {
   const t = useT();
   const format = useFormat();
+  const { kind } = useSurroundings();
+  const signOut = useSignOut();
   const { interface_language: locale, theme } = settings.values;
   const chosen = settings.customized.includes('interface_language');
   const options: PickerOption[] = [
@@ -64,6 +70,16 @@ export default function InterfaceGroup({
           onChange={(value) => save({ theme: value })}
         />
       </SettingRow>
+      <InfoRow label={t('devices-title')} description={t('devices-hint')}>
+        <MoreLink to="/settings/devices">{t('open')}</MoreLink>
+      </InfoRow>
+      {kind === 'browser' ? (
+        <InfoRow label={t('device-this-chip')}>
+          <Button size="sm" loading={signOut.isPending} onClick={() => signOut.mutate()}>
+            {t('device-end-button')}
+          </Button>
+        </InfoRow>
+      ) : null}
     </SettingsGroup>
   );
 }

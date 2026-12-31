@@ -15,6 +15,7 @@ import QueuePage from './features/queue/QueuePage';
 import EveryonePage from './features/queue/EveryonePage';
 import HistoryPage from './features/queue/HistoryPage';
 import NotFoundPage from './components/NotFoundPage';
+import DevicesPage from './features/settings/DevicesPage';
 import GlossaryPage from './features/settings/GlossaryPage';
 import PeoplePage from './features/settings/PeoplePage';
 import ServerSettingsPage from './features/settings/ServerSettingsPage';
@@ -51,6 +52,7 @@ export const router = createBrowserRouter([
       { path: 'queue/history', element: <HistoryPage /> },
       { path: 'queue/:requestId?', element: <QueuePage /> },
       { path: 'settings', element: <SettingsPage /> },
+      { path: 'settings/devices', element: <DevicesPage /> },
       { path: 'settings/glossary', element: <GlossaryPage /> },
       { path: 'settings/people', element: <PeoplePage /> },
       { path: 'settings/server', element: <ServerSettingsPage /> },

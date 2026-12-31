@@ -76,10 +76,16 @@ async def test_extensions_lists_the_enabled_ones(env: Env) -> None:
     none = await env.client.get("/api/v1/tma/extensions", headers=headers)
     env.app.state.extensions = ExtensionRegistry()
     env.app.state.extensions.begin("karaoke")
+    env.app.state.extensions.add_client_operations(
+        [("get", "/api/v1/tma/songs/{song_id}")]
+    )
     one = await env.client.get("/api/v1/tma/extensions", headers=headers)
 
-    assert none.json() == {"enabled": []}
-    assert one.json() == {"enabled": ["karaoke"]}
+    assert none.json() == {"enabled": [], "operations": []}
+    assert one.json() == {
+        "enabled": ["karaoke"],
+        "operations": ["GET /tma/songs/{song_id}"],
+    }
     assert (await env.client.get("/api/v1/tma/extensions")).status_code == 401
 
 
@@ -88,7 +94,7 @@ async def test_me_without_header_returns_401(env: Env) -> None:
     response = await env.client.get("/api/v1/tma/me")
 
     assert response.status_code == 401
-    assert response.json() == {"detail": "Missing initData"}
+    assert response.json() == {"detail": "Not signed in"}
 
 
 @pytest.mark.asyncio

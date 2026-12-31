@@ -39,7 +39,7 @@ export { default as TextField } from '../components/TextField';
 export { default as Tabs, SegmentedControl, type Option } from '../components/Tabs';
 export { default as TrackRow, TrackList } from '../components/TrackRow';
 export { default as Slot } from '../components/Slot';
-export { openExternal } from '../hooks/openExternal';
+export { openExternal } from '../surroundings/openExternal';
 export { useExtensionJob } from '../hooks/useExtensionJob';
 export { useLibraryLookup } from '../hooks/useLibraryLookup';
 export { useSelection } from '../hooks/useSelection';

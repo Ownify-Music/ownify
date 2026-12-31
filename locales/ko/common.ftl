@@ -161,3 +161,32 @@ silence-at-start = 처음의 무음: { $length }
 silence-at-end = 끝의 무음: { $length }
 silence-trim-button = 자르기
 silence-leave-button = 그대로 두기
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = 기기
+# Under the title
+devices-hint = 텔레그램 밖에서 로그인한 곳이에요
+# Instead of the list
+devices-none = 텔레그램 밖에서 로그인한 곳이 없어요.
+# $date: "Jan 10, 2026"
+device-last-used = 마지막 사용: { $date }
+# Shows a code that is typed on the new device
+device-add-button = 기기 추가
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = 로그아웃
+# $name: "Firefox on Linux"
+device-end-question = 이 기기에서 로그아웃할까요? { $name }
+# Under the code
+device-code-hint = 새 기기에서 Ownify를 열고 이 코드를 입력하세요. 10분 안에 한 번만 쓸 수 있어요. 계정이 열리는 코드이니 아무에게도 알려 주지 마세요.
+# Signing in on a device
+problem-code_invalid = 코드가 틀렸거나 이미 썼거나 오래됐어요. 새 코드를 받으세요.
+problem-too_many_devices = 기기 수가 최대예요. 먼저 한 기기에서 로그아웃하세요.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = 브라우저에서는 HTTPS로만 로그인할 수 있어요. https:// 로 시작하는 주소로 Ownify를 여세요
+problem-telegram_only = 텔레그램에서만 쓸 수 있어요
+problem-device_not_found = 이미 로그아웃한 기기예요
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Ownify 페이지에서 온 것이 아니에요. 페이지를 새로 고친 뒤 다시 시도하세요.
+# $name: "Firefox on Linux"
+device-ended = 로그아웃했어요: { $name }

@@ -1,5 +1,5 @@
-import { miniApp } from '@telegram-apps/sdk-react';
 import type { Theme } from '../api/types';
+import { paintChrome } from '../surroundings/chrome';
 
 export type AppliedTheme = 'light' | 'dark';
 
@@ -17,7 +17,7 @@ export function resolveTheme(theme: Theme, deviceIsDark: boolean): AppliedTheme 
 /**
  * Paint the first screen: in the theme of the last visit, so a chosen one
  * does not flash while the settings load, else as on the device. From then
- * on `system` follows the device. Call once, after the Telegram SDK started.
+ * on `system` follows the device. Call once, after the surroundings have started.
  */
 export function startTheme(): void {
   chosen = rememberedTheme();
@@ -49,22 +49,8 @@ function paint(): void {
   const root = document.documentElement;
   root.dataset.theme = resolveTheme(chosen, window.matchMedia(DARK_DEVICE).matches);
   const tokens = getComputedStyle(root);
-  paintTelegramChrome(
+  paintChrome(
     tokens.getPropertyValue('--surface').trim(),
     tokens.getPropertyValue('--bg').trim(),
   );
-}
-
-/** The header and the background Telegram draws around the app. */
-function paintTelegramChrome(header: string, background: string): void {
-  try {
-    if (header && miniApp.setHeaderColor.isAvailable()) {
-      miniApp.setHeaderColor(header as `#${string}`);
-    }
-    if (background && miniApp.setBackgroundColor.isAvailable()) {
-      miniApp.setBackgroundColor(background as `#${string}`);
-    }
-  } catch {
-    // outside Telegram or an old client: the page itself is still painted
-  }
 }

@@ -30,6 +30,7 @@ help-text =
     /coverage — seberapa banyak pustaka yang punya lirik
     /cost — biaya model bahasa
     /settings — setelan terjemahan, bahasa, dan tema
+    /devices — peramban dan program tempat Anda masuk
 
     🎶 Untuk menambah musik, taruh di folder pustaka, lalu kirim /scan (atau tunggu pemindaian berikutnya).
 
@@ -379,3 +380,21 @@ silence-working = Memotong…
 silence-trimmed = Selesai. Hening berkurang { $length }
 silence-failed = Tidak bisa dipotong: { $titles }
 silence-left = Bagian hening tetap ada. Ini tidak akan ditanyakan lagi.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Perangkat yang masuk di luar Telegram
+# Answer in a group
+devices-private = 🔐 Perangkat hanya ditampilkan di obrolan pribadi dengan saya.
+# Above the code
+device-code-title = Kode untuk perangkat baru
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Alamat: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Kode yang tadi ada di sini tidak berlaku lagi. Kode baru: /devices
+device-signed-in = Masuk di perangkat baru
+# Signs the new device out
+device-not-me-button = Itu bukan saya
+# To an administrator. $count is at least 100
+device-codes-guessed = Seseorang mencoba kode masuk: { $count } kode salah dalam beberapa menit. Kode tidak bisa ditebak seperti ini, tetapi jika terus terjadi, periksa siapa yang mengakses server Anda.

@@ -181,3 +181,32 @@ silence-at-start = शुरुआत में ख़ामोशी: { $length
 silence-at-end = आख़िर में ख़ामोशी: { $length }
 silence-trim-button = काटें
 silence-leave-button = रहने दें
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = डिवाइस
+# Under the title
+devices-hint = Telegram के बाहर आपने जहाँ साइन इन किया है
+# Instead of the list
+devices-none = Telegram के बाहर आपने कहीं साइन इन नहीं किया है।
+# $date: "Jan 10, 2026"
+device-last-used = पिछला उपयोग: { $date }
+# Shows a code that is typed on the new device
+device-add-button = डिवाइस जोड़ें
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = साइन आउट करें
+# $name: "Firefox on Linux"
+device-end-question = इस डिवाइस से साइन आउट करें: { $name }?
+# Under the code
+device-code-hint = नए डिवाइस पर Ownify खोलें और वहाँ यह कोड लिखें। यह 10 मिनट के अंदर एक बार काम करता है। इसे किसी को न दें: इससे आपका खाता खुलता है।
+# Signing in on a device
+problem-code_invalid = यह कोड ग़लत है, इस्तेमाल हो चुका है या पुराना है। नया कोड लें।
+problem-too_many_devices = डिवाइसों की सीमा पूरी हो गई है। पहले किसी एक से साइन आउट करें।
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = ब्राउज़र में केवल HTTPS से साइन इन हो सकता है। Ownify को https:// से शुरू होने वाले पते से खोलें
+problem-telegram_only = यह केवल Telegram में काम करता है
+problem-device_not_found = इस डिवाइस से पहले ही साइन आउट हो चुका है
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = यह Ownify के पेज से नहीं आया। पेज फिर से लोड करके दोबारा कोशिश करें।
+# $name: "Firefox on Linux"
+device-ended = साइन आउट हुआ: { $name }

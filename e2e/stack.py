@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -145,6 +146,11 @@ class Stack:
     def kill(self, *services: str) -> None:
         """What a power cut does."""
         self.compose("kill", *services, capture=True)
+        # on a busy machine it returns before they are gone, and a start
+        # would then leave alone what still seems to run
+        running = ("ps", "--status", "running", "-q")
+        while self.compose(*running, *services, capture=True).strip():
+            time.sleep(0.2)
 
     def resume(self, *services: str) -> None:
         self.compose("up", "-d", "--no-build", "--wait", *services, capture=True)

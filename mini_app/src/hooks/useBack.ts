@@ -1,5 +1,5 @@
-import { backButton } from '@telegram-apps/sdk-react';
 import { createContext, useContext, useEffect, useRef, useSyncExternalStore } from 'react';
+import { hasBackButton, showBackButton } from '../surroundings/backButton';
 
 /** What closes first on "back": the sheets on the screen, newest last. */
 const overlays: (() => void)[] = [];
@@ -34,44 +34,67 @@ function subscribe(listener: () => void): () => void {
 const REPEAT_MS = 500;
 
 /**
- * Telegram's own back button, the only owner of it: closes the newest sheet,
+ * The back button drawn around the app, the only owner of it: closes the newest sheet,
  * else calls `goBack` (`null` on a page of the navigation).
  */
-export function useTelegramBackButton(goBack: (() => void) | null): void {
+export function useBackButton(goBack: (() => void) | null): void {
   const sheets = useSyncExternalStore(subscribe, () => overlays.length);
   const latest = useRef(goBack);
   latest.current = goBack;
   const visible = goBack !== null || sheets > 0;
 
   useEffect(() => {
-    if (!visible || !backButton.isSupported()) return;
-    try {
-      backButton.show();
-    } catch {
-      return;
-    }
+    if (!visible || !hasBackButton()) return;
     let last = 0;
-    const off = backButton.onClick(() => {
+    return showBackButton(() => {
       if (Date.now() - last < REPEAT_MS) return;
       last = Date.now();
       const closeSheet = overlays.at(-1);
       if (closeSheet) closeSheet();
       else latest.current?.();
     });
-    return () => {
-      off?.();
-      try {
-        backButton.hide();
-      } catch {
-        // the client went away
-      }
-    };
   }, [visible]);
 }
 
+const MOUSE_BACK = 3;
+const MOUSE_FORWARD = 4;
+
 /**
- * The back link of a page's header: a function outside Telegram, `null` where
- * Telegram draws the button or there is nowhere to go back to.
+ * The side buttons of a mouse. "Back" closes the newest sheet, else calls
+ * `goBack`; "forward" does nothing under a sheet. The browser must not go a
+ * step of its own besides.
+ */
+export function useMouseHistory(goBack: () => void, goForward: () => void): void {
+  const latest = useRef({ goBack, goForward });
+  latest.current = { goBack, goForward };
+
+  useEffect(() => {
+    const isSideButton = (event: MouseEvent) =>
+      event.button === MOUSE_BACK || event.button === MOUSE_FORWARD;
+    const prevent = (event: MouseEvent) => {
+      if (isSideButton(event)) event.preventDefault();
+    };
+    const release = (event: MouseEvent) => {
+      if (!isSideButton(event)) return;
+      event.preventDefault();
+      const closeSheet = overlays.at(-1);
+      if (event.button === MOUSE_BACK) (closeSheet ?? latest.current.goBack)();
+      else if (!closeSheet) latest.current.goForward();
+    };
+    window.addEventListener('mousedown', prevent);
+    window.addEventListener('mouseup', release);
+    window.addEventListener('auxclick', prevent);
+    return () => {
+      window.removeEventListener('mousedown', prevent);
+      window.removeEventListener('mouseup', release);
+      window.removeEventListener('auxclick', prevent);
+    };
+  }, []);
+}
+
+/**
+ * The back link of a page's header: a function where nothing around the app
+ * draws the button, `null` where it is drawn or there is nowhere to go back to.
  */
 export const BackLinkContext = createContext<(() => void) | null>(null);
 

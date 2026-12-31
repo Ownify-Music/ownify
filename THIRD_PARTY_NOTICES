@@ -137,15 +137,13 @@ typing_extensions, uvicorn, uvloop, watchfiles, websockets.
 @fontsource-variable/inter 5.x (font Inter),
   @fontsource-variable/inter-tight 5.x (Inter Tight)  OFL-1.1
 @tanstack/query-core, @tanstack/react-query 5.x      MIT
-@telegram-apps/sdk-react 3.x, @telegram-apps/sdk,
-  bridge, navigation, signals, toolkit,
-  transformers, types                                 MIT
+@tma.js/sdk 4.x, @tma.js/bridge, @tma.js/init-data   MIT
 lucide-react 1.x (Lucide icons, partly from
   Feather)                                            ISC, MIT
 react 18.3.1, react-dom 18.3.1, scheduler 0.23.2     MIT
 react-router 7.x, react-router-dom 7.x               MIT
-better-promises, cookie, error-kid, js-tokens,
-  loose-envify, mitt, set-cookie-parser, valibot      MIT
+cookie, error-kid, js-tokens, loose-envify,
+  set-cookie-parser, valibot                         MIT
 Tailwind CSS 4.x (generated styles)                  MIT
 
 Build tools (not shipped): Vite (MIT), TypeScript (Apache-2.0), Node.js.

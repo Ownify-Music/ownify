@@ -1,6 +1,6 @@
-import { mockTelegramEnv, init } from '@telegram-apps/sdk-react';
+import { mockTelegramEnv, init } from '@tma.js/sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { keepOpenOnSwipes } from './swipes';
+import { keepOpenOnSwipes } from './telegram';
 
 const sent: [string, unknown][] = [];
 
@@ -12,8 +12,8 @@ function client(version: string) {
       tgWebAppVersion: version,
       tgWebAppThemeParams: '{}',
     }),
-    onEvent: ([name, payload]) => {
-      sent.push([name, payload]);
+    onMethod: ({ name, params }) => {
+      sent.push([name, params]);
     },
   });
   init();

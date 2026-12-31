@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import Button from '../../components/Button';
 import { InfoRow, SettingsGroup } from '../../components/SettingRow';
 import Slot from '../../components/Slot';
-import { openExternal } from '../../hooks/openExternal';
+import { openExternal } from '../../surroundings/openExternal';
 import { useMe } from '../../hooks/useMe';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useEnabledExtensions } from '../../providers/ExtensionsProvider';

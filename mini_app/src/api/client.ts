@@ -55,6 +55,8 @@ const BASE_PATH = '/api/v1/tma';
 // The only 403 that means "this Telegram user may not use Ownify"; any other
 // (somebody else's request) is shown by the page.
 const USER_NOT_ALLOWED = 'user_not_allowed';
+// the only 401 that is about what was typed, not about who asks
+const WRONG_CODE = 'code_invalid';
 
 async function readRefusal(response: Response): Promise<Refusal> {
   // not JSON: the answer of a proxy
@@ -76,6 +78,8 @@ async function readRefusal(response: Response): Promise<Refusal> {
 
 async function call(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
+  // no other site can add it: a call with the cookie of a browser needs it
+  headers.set('X-Ownify-App', '1');
   if (initDataRaw) {
     headers.set('X-Telegram-Init-Data', initDataRaw);
   }
@@ -87,12 +91,12 @@ async function call(path: string, init: RequestInit = {}): Promise<Response> {
     throw new ApiError(0, 'error-unreachable');
   }
 
-  if (response.status === 401) {
-    notifyAuthError(401);
-    throw new ApiError(401, 'error-session-expired');
-  }
   if (!response.ok) {
     const refusal = await readRefusal(response);
+    if (response.status === 401 && refusal.code !== WRONG_CODE) {
+      notifyAuthError(401);
+      throw new ApiError(401, 'error-session-expired');
+    }
     if (refusal.code === USER_NOT_ALLOWED) {
       notifyAuthError(403);
     }
@@ -113,6 +117,11 @@ export async function tmaFetch<T>(path: string, init?: RequestInit): Promise<T> 
 /** A file: an element of the page could not send who asks for it. */
 export async function tmaBlob(path: string): Promise<Blob> {
   return (await call(path)).blob();
+}
+
+/** An answer that goes on; `signal` ends it. */
+export function tmaStream(path: string, signal: AbortSignal): Promise<Response> {
+  return call(path, { signal, headers: { Accept: 'text/event-stream' } });
 }
 
 export function tmaGet<T>(path: string): Promise<T> {

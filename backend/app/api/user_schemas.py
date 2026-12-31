@@ -33,9 +33,15 @@ class TmaLibraryStats(BaseModel):
 
 
 class TmaExtensionsResponse(BaseModel):
-    """Response of ``GET /api/v1/tma/extensions``: the extensions that run."""
+    """Response of ``GET /api/v1/tma/extensions``: the extensions that run.
+
+    ``operations`` are the routes they add for programs (``"POST
+    /tma/requests"``): a client asks what this server can do and needs to know
+    no extension by its name.
+    """
 
     enabled: list[str]
+    operations: list[str] = []
 
 
 class TmaMeResponse(BaseModel):

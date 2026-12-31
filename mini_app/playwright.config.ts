@@ -20,7 +20,7 @@ export default defineConfig({
   workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : undefined,
   timeout: 90_000,
   reporter: [['list']],
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: { baseURL: `http://localhost:${PORT}`, actionTimeout: 15_000 },
   webServer: {
     command: [
       'node scripts/collect-extensions.mjs',

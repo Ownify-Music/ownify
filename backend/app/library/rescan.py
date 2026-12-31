@@ -22,6 +22,8 @@ from app.core.navidrome_client import NavidromeClient
 logger = logging.getLogger(__name__)
 
 POLL_SECONDS = 5.0
+# how long a scan that was just asked for may take to begin
+BEGIN_SECONDS = 2.0
 # a player that does not answer must not hold up the shutdown
 STOP_SECONDS = 5.0
 # a scan that takes longer is not waited for: the next one catches up
@@ -46,6 +48,9 @@ class LibraryRescan:
         self._sleep = sleep
         self._asked_at: float | None = None
         self._due: asyncio.Task[None] | None = None
+        self._followed: asyncio.Task[None] | None = None
+        # the library may have changed: a scan is over
+        self.on_scanned: Callable[[], None] | None = None
 
     async def soon(self) -> None:
         """Have the library scanned within the window."""
@@ -64,10 +69,13 @@ class LibraryRescan:
         if await self._scanning():
             self._later(self._window)
             return True
-        return await self._navidrome.start_scan()
+        return await self._start()
 
     async def stop(self) -> None:
         """Ask for the scan that is still due before the backend goes."""
+        if self._followed is not None:
+            self._followed.cancel()
+            self._followed = None
         if self._due is not None:
             self._forget_due()
             with contextlib.suppress(TimeoutError):
@@ -97,7 +105,28 @@ class LibraryRescan:
         # what changes from here on needs a scan of its own
         self._due = None
         self._asked_at = self._clock()
-        await self._navidrome.start_scan()
+        await self._start()
+
+    async def _start(self) -> bool:
+        started = await self._navidrome.start_scan()
+        if self.on_scanned is None:
+            return started
+        if not started:
+            # nobody says when the player finds the change
+            self.on_scanned()
+        elif self._followed is None:
+            self._followed = asyncio.create_task(self._follow(self.on_scanned))
+        return started
+
+    async def _follow(self, told: Callable[[], None]) -> None:
+        """Tell when the scan, and what follows it directly, is over."""
+        await self._sleep(BEGIN_SECONDS)
+        for _ in range(int(LONGEST_SCAN_SECONDS / POLL_SECONDS)):
+            if not await self._scanning():
+                break
+            await self._sleep(POLL_SECONDS)
+        self._followed = None
+        told()
 
     async def _scanning(self) -> bool:
         if not self._navidrome.scan_trigger_enabled:

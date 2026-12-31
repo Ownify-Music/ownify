@@ -8,6 +8,8 @@ from app.api.v1 import (
     caches,
     checks,
     deletion,
+    devices,
+    events,
     everyones_queue,
     extension,
     files,
@@ -57,6 +59,10 @@ router.include_router(everyones_queue.router)
 # access, invitations and people: internal token, and initData below /tma
 router.include_router(people.internal)
 router.include_router(people.tma)
+# /devices (internal token) and /tma/devices, /tma/sign-in, /tma/sign-out
+router.include_router(devices.internal)
+router.include_router(devices.tma)
+router.include_router(events.router)
 router.include_router(shared.router)
 router.include_router(storage.router)
 # /settings (internal token) and /tma/settings (initData).

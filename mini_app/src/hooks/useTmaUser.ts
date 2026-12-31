@@ -1,6 +1,9 @@
-import { useTelegramContext } from '../providers/TelegramProvider';
+import { useSurroundings } from '../providers/SurroundingsProvider';
+import { useMe } from './useMe';
 
-/** The Telegram user the app was opened by, known before the server answers. */
+/** Who uses the app: in Telegram known before the server answers. */
 export function useTmaUser() {
-  return useTelegramContext().user;
+  const { user } = useSurroundings();
+  const me = useMe();
+  return user ?? me.data?.user ?? null;
 }

@@ -9,7 +9,9 @@ name: Screens
 
 on:
   push:
+    paths-ignore: ["clients/**", "design/**", "site/**"]
   pull_request:
+    paths-ignore: ["clients/**", "design/**", "site/**"]
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -56,6 +58,13 @@ jobs:
         env:
           E2E_LOCALES: ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && 'all' || 'en,de,ru,ar' }}
           E2E_WIDTHS: ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && '375' || '375,820,1280' }}
+      - name: Open every screen as outside Telegram
+        run: npm run e2e -- screens.spec.ts
+        env:
+          E2E_SURROUNDINGS: browser
+          E2E_LOCALES: en,ar
+          E2E_THEMES: light
+          E2E_WIDTHS: "1280"
       - name: Keep the pictures
         if: always()
         uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3

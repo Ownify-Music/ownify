@@ -30,6 +30,7 @@ help-text =
     /coverage — 보관함에서 가사가 있는 비율
     /cost — 언어 모델 비용
     /settings — 번역, 언어, 테마 설정
+    /devices — 로그인한 브라우저와 프로그램
 
     🎶 음악을 추가하려면 보관함 폴더에 넣고 /scan을 보내 주세요(다음 스캔을 기다려도 돼요).
 
@@ -355,3 +356,21 @@ silence-working = 자르는 중…
 silence-trimmed = 완료했어요. 줄어든 무음: { $length }
 silence-failed = 자르지 못했어요: { $titles }
 silence-left = 무음을 그대로 둘게요. 다시 묻지 않아요.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = 텔레그램 밖에서 로그인한 기기
+# Answer in a group
+devices-private = 🔐 기기는 봇과의 개인 채팅에서만 보여 줘요.
+# Above the code
+device-code-title = 새 기기용 코드
+# Of the server, or of the new device: "192.0.2.1"
+device-address = 주소: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 여기 있던 코드는 더 이상 쓸 수 없어요. 새 코드: /devices
+device-signed-in = 새 기기에서 로그인했어요
+# Signs the new device out
+device-not-me-button = 제가 아니에요
+# To an administrator. $count is at least 100
+device-codes-guessed = 누군가 로그인 코드를 시도하고 있어요. 몇 분 사이에 { $count }번 틀렸어요. 이렇게는 맞힐 수 없지만, 계속되면 누가 서버에 접속하는지 확인하세요.

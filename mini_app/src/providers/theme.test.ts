@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const setHeaderColor = Object.assign(vi.fn(), { isAvailable: () => true });
-const setBackgroundColor = Object.assign(vi.fn(), { isAvailable: () => true });
-vi.mock('@telegram-apps/sdk-react', () => ({
-  miniApp: { setHeaderColor, setBackgroundColor },
+const setHeaderColor = Object.assign(vi.fn(), { supports: () => true });
+const setBgColor = Object.assign(vi.fn(), { isSupported: () => true });
+vi.mock('@tma.js/sdk', () => ({
+  miniApp: { setHeaderColor, setBgColor },
 }));
 
 const COLOURS: Record<string, Record<string, string>> = {
@@ -34,7 +34,7 @@ beforeEach(() => {
   stored = new Map();
   device = { matches: false, onChange: () => undefined };
   vi.clearAllMocks();
-  vi.stubGlobal('document', { documentElement: { dataset } });
+  vi.stubGlobal('document', { documentElement: { dataset }, querySelector: () => null });
   vi.stubGlobal('window', {
     matchMedia: () => ({
       get matches() {
@@ -95,6 +95,6 @@ describe('the theme', () => {
     applyTheme('dark');
 
     expect(setHeaderColor.mock.calls).toEqual([['#ffffff'], ['#18191c']]);
-    expect(setBackgroundColor.mock.calls).toEqual([['#f5f5f3'], ['#111214']]);
+    expect(setBgColor.mock.calls).toEqual([['#f5f5f3'], ['#111214']]);
   });
 });

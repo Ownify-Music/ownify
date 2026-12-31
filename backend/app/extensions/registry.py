@@ -153,7 +153,9 @@ class MigrationContribution:
 
 
 @dataclass(frozen=True)
-class BotOperation:
+class ContractOperation:
+    """A route another service or program relies on."""
+
     owner: str
     method: str
     path: str
@@ -200,7 +202,8 @@ class ExtensionRegistry:
         self.lyrics_sources: list[Any] = []
         self.problem_codes: dict[str, dict[str, tuple[str, ...]]] = {}
         self.notification_schemas: list[Path] = []
-        self.bot_operations: list[BotOperation] = []
+        self.bot_operations: list[ContractOperation] = []
+        self.client_operations: list[ContractOperation] = []
         self.notification_fields: list[NotificationFieldsContribution] = []
         self.notification_preferences: list[NotificationPreference] = []
         self.question_notifications: set[str] = set()
@@ -473,17 +476,29 @@ class ExtensionRegistry:
 
         They make the extension's fragment of the bot's contract.
         """
+        self._add_operations("bot", self.bot_operations, operations)
+
+    def add_client_operations(self, operations: Iterable[tuple[str, str]]) -> None:
+        """Routes below ``/api/v1/tma`` that programs may use: ``(method, path)``.
+
+        They make the extension's ``contracts/client-api.json``. Within one
+        major version of Ownify what it holds only grows.
+        """
+        self._add_operations("client", self.client_operations, operations)
+
+    def _add_operations(
+        self,
+        whose: str,
+        known: list[ContractOperation],
+        operations: Iterable[tuple[str, str]],
+    ) -> None:
         for method, path in operations:
-            if any(
-                (op.method, op.path) == (method.lower(), path)
-                for op in self.bot_operations
-            ):
+            operation = ContractOperation(self._current, method.lower(), path)
+            if any((op.method, op.path) == (method.lower(), path) for op in known):
                 raise ExtensionError(
-                    f"bot operation {method.upper()} {path} is added twice"
+                    f"{whose} operation {method.upper()} {path} is added twice"
                 )
-            self.bot_operations.append(
-                BotOperation(self._current, method.lower(), path)
-            )
+            known.append(operation)
 
     # --- operations ------------------------------------------------------
 

@@ -7,8 +7,6 @@ error-unreachable = Ownify tidak merespons. Coba lagi.
 error-session-expired = Sesi berakhir. Buka lagi aplikasi dari Telegram.
 error-unexpected = Terjadi kesalahan. Coba lagi.
 
-error-open-in-telegram = Buka aplikasi ini dari Telegram
-
 ## Label pada sampul (paling banyak dua kata pendek)
 
 cover-hi-res = Hi-Res
@@ -510,3 +508,32 @@ sing-position = Posisi dalam trek
 sing-version = Suara penyanyi
 sing-without-voice = Tanpa vokal
 sing-with-voice = Dengan vokal
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = Perangkat ini
+# What a device is; also its name when nothing else is known
+device-kind-browser = Peramban
+device-kind-program = Program
+device-kind-android = Aplikasi Android
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = Untuk menambah perangkat, kirim /devices ke bot Ownify di Telegram.
+# $name: "Firefox on Linux"
+device-added = Sudah masuk: { $name }
+# $time: "9:41"
+device-code-left = Berlaku { $time } lagi
+device-code-expired = Kode ini sudah kedaluwarsa.
+device-code-new-button = Kode baru
+device-code-copy-button = Salin kode
+device-code-copied = Kode disalin
+sign-in-title = Masuk ke Ownify
+# Where the code comes from
+sign-in-hint = Kirim /devices ke bot Ownify di Telegram, lalu pilih “Tambah perangkat”: bot akan menampilkan kode.
+# Above the field for the code
+sign-in-code = Kode
+# Above the field for the name
+sign-in-device = Nama perangkat ini
+# "Firefox on Linux"
+sign-in-device-name = { $browser } di { $system }
+sign-in-button = Masuk

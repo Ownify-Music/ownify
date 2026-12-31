@@ -30,6 +30,7 @@ help-text =
     /coverage — яка частина бібліотеки має тексти
     /cost — скільки коштує мовна модель
     /settings — параметри перекладу, мови й теми
+    /devices — браузери та програми, де ви увійшли
 
     🎶 Щоб додати музику, покладіть її в папку бібліотеки й надішліть /scan (або дочекайтеся наступного сканування).
 
@@ -406,3 +407,21 @@ silence-working = Обрізаємо…
 silence-trimmed = Готово: тиші менше на { $length }
 silence-failed = Не вдалося обрізати: { $titles }
 silence-left = Тиша залишається. Більше про це не питатимемо.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Де ви увійшли, крім Telegram
+# Answer in a group
+devices-private = 🔐 Пристрої показую лише в особистому чаті.
+# Above the code
+device-code-title = Код для нового пристрою
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Адреса: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Код, який був тут, більше не діє. Новий: /devices
+device-signed-in = Вхід на новому пристрої
+# Signs the new device out
+device-not-me-button = Це був не я
+# To an administrator. $count is at least 100
+device-codes-guessed = Хтось підбирає коди входу: { $count } неправильних за кілька хвилин. Вгадати код так не можна, але якщо це триватиме, подивіться, хто звертається до сервера.

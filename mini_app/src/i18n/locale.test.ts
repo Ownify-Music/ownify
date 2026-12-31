@@ -31,22 +31,22 @@ describe('matchLocale', () => {
 });
 
 describe('firstLocale', () => {
-  it('follows Telegram, or is English', () => {
+  it('follows the surroundings, or is English', () => {
     stubStorage();
-    expect(firstLocale('ru-RU')).toBe('ru');
-    expect(firstLocale('sv')).toBe('en');
-    expect(firstLocale(null)).toBe('en');
+    expect(firstLocale(['ru-RU'])).toBe('ru');
+    expect(firstLocale(['sv', 'pt-PT', 'ru'])).toBe('pt-BR');
+    expect(firstLocale([])).toBe('en');
   });
 
   it('prefers the language the server named last', () => {
     stubStorage();
     rememberLocale('en');
-    expect(firstLocale('ru')).toBe('en');
+    expect(firstLocale(['ru'])).toBe('en');
   });
 
   it('works without a storage', () => {
     vi.stubGlobal('localStorage', undefined);
     rememberLocale('en');
-    expect(firstLocale('ru')).toBe('ru');
+    expect(firstLocale(['ru'])).toBe('ru');
   });
 });

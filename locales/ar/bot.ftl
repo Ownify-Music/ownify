@@ -30,6 +30,7 @@ help-text =
     /coverage — كم من المكتبة لديه كلمات
     /cost — تكلفة النموذج اللغوي
     /settings — إعدادات الترجمة واللغة والمظهر
+    /devices — المتصفحات والبرامج التي سجّلت الدخول فيها
 
     🎶 لإضافة موسيقى، ضعها في مجلد المكتبة ثم أرسل /scan (أو انتظر الفحص التالي).
 
@@ -424,3 +425,21 @@ silence-working = جارٍ القص…
 silence-trimmed = تم. الصمت المحذوف: { $length }
 silence-failed = تعذّر القص: { $titles }
 silence-left = سيبقى الصمت، ولن يتكرر هذا السؤال.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = أجهزتك المسجّلة خارج Telegram
+# Answer in a group
+devices-private = 🔐 لا تظهر الأجهزة إلا في محادثة خاصة معي.
+# Above the code
+device-code-title = رمز لجهاز جديد
+# Of the server, or of the new device: "192.0.2.1"
+device-address = العنوان: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 لم يعد الرمز الذي كان هنا صالحًا. رمز جديد: /devices
+device-signed-in = تسجيل دخول من جهاز جديد
+# Signs the new device out
+device-not-me-button = لم يكن هذا أنا
+# To an administrator. $count is at least 100
+device-codes-guessed = يحاول أحدهم تجربة رموز الدخول: { $count } محاولة خاطئة خلال دقائق. لا يمكن تخمين الرمز هكذا، لكن إن استمر ذلك فتحقق ممّن يتصل بخادمك.

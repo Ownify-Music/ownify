@@ -181,3 +181,32 @@ silence-at-start = Baştaki sessizlik: { $length }
 silence-at-end = Sondaki sessizlik: { $length }
 silence-trim-button = Kırp
 silence-leave-button = Bırak
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = Cihazlar
+# Under the title
+devices-hint = Telegram dışında oturum açtığınız yerler
+# Instead of the list
+devices-none = Telegram dışında hiçbir yerde oturum açık değil.
+# $date: "Jan 10, 2026"
+device-last-used = Son kullanım: { $date }
+# Shows a code that is typed on the new device
+device-add-button = Cihaz ekle
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = Oturumu kapat
+# $name: "Firefox on Linux"
+device-end-question = Bu cihazdaki oturum kapatılsın mı: { $name }?
+# Under the code
+device-code-hint = Yeni cihazda Ownify’ı açın ve bu kodu oraya yazın. Kod 10 dakika içinde bir kez çalışır. Kimseye vermeyin: hesabınızı açar.
+# Signing in on a device
+problem-code_invalid = Bu kod yanlış, kullanılmış ya da süresi dolmuş. Yeni bir kod isteyin.
+problem-too_many_devices = Cihaz sayısı üst sınıra ulaştı. Önce birinde oturumu kapatın.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = Tarayıcıda yalnızca HTTPS üzerinden oturum açılır. Ownify’ı https:// ile başlayan adresinden açın
+problem-telegram_only = Bu yalnızca Telegram’da çalışır
+problem-device_not_found = Bu cihazda oturum zaten kapalı
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Bu, bir Ownify sayfasından gelmedi. Sayfayı yenileyip tekrar deneyin.
+# $name: "Firefox on Linux"
+device-ended = Oturum kapatıldı: { $name }

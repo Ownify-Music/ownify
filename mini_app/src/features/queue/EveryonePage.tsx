@@ -13,6 +13,7 @@ import QueryError from '../../components/QueryError';
 import { RowsSkeleton } from '../../components/Skeleton';
 import StatusChip from '../../components/StatusChip';
 import { useFormat } from '../../i18n/format';
+import { usePollInterval } from '../../hooks/useLive';
 import { useT } from '../../i18n/useT';
 import { QUEUE_POLL_MS } from './hooks';
 import QueueViews from './QueueViews';
@@ -48,10 +49,11 @@ function EveryonesRow({ item }: { item: EveryonesRequest }) {
 /** What is under way for everybody who uses the server. */
 export default function EveryonePage() {
   const t = useT();
+  const refetchInterval = usePollInterval(QUEUE_POLL_MS);
   const queue = useQuery({
     queryKey: ['queue', 'everyone'],
     queryFn: () => tmaGet<EveryonesQueue>('/queue/everyone'),
-    refetchInterval: QUEUE_POLL_MS,
+    refetchInterval,
   });
   return (
     <Page title={t('nav-queue')}>

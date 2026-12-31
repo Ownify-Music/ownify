@@ -57,6 +57,10 @@ Put your albums into one folder. Ownify finds synced lyrics for every track, tra
 - **17 interface languages,** Arabic from right to left included.
 - **For the people you invite.** One-time links, limits per person, quiet hours. Strangers get no answer.
 
+## Clients
+
+- **[ownify-ctl](https://github.com/Ownify-Music/ownify-ctl)** — Linux: commands, a terminal interface and a window of its own.
+
 ## And Also
 
 | | |
@@ -151,7 +155,8 @@ Everything in detail. The step-by-step guide is [`SETUP.md`](SETUP.md).
 - **17 interface languages** — English, Russian, Ukrainian, Spanish, German, French, Portuguese (Brazil), Italian, Turkish, Polish, Japanese, Chinese (Simplified), Korean, Arabic (right to left), Hindi, Indonesian and Vietnamese. The bot and the Mini App follow the language of your Telegram until you choose another one in the settings. All but English and Russian are machine-translated and marked as such; corrections are welcome in `locales/<language>/`.
 - **Personal settings** — `/settings` in the bot and the Mini App's settings page edit the same values: interface language, theme, automatic or manual translation, lyrics language, lyrics mode, CJK romanization. A value you never set follows the server default.
 - **Messages when you want them** — everybody chooses which messages the bot sends, and quiet hours: questions then arrive silently, and the rest in one message in the morning.
-- **Closed to strangers** — only the ids in `TELEGRAM_ALLOWED_USER_IDS`, the administrators and the people they invited get an answer; the Mini App checks Telegram's signed `initData` on every call.
+- **In any browser too** — send `/devices` to the bot for a code, type it in a browser or a program, and sign any of them out again. An open page shows at once what happens on the server.
+- **Closed to strangers** — only the ids in `TELEGRAM_ALLOWED_USER_IDS`, the administrators and the people they invited get an answer; every call of the Mini App carries Telegram's signed `initData` or the session of a device you signed in.
 
 </details>
 
@@ -323,6 +328,7 @@ Variables live in three files, each with a commented example: the root [`.env.ex
 | `NAVIDROME_SCAN_WINDOW_SECONDS` | at most one rescan within this window, in seconds (default `60`; `0` = one each time) |
 | `BACKUP_ENABLED` / `BACKUP_TIME_UTC` / `BACKUP_RETENTION_COUNT` | daily backups (default on, `00:00`, `14` archives) |
 | `RECOVERY_ENABLED` | resume interrupted runs on start (default `true`) |
+| `DEVICE_IDLE_DAYS` | days after which an unused browser or program is signed out (default `90`; `0` = never) |
 | `TMA_DEV_MODE` | Mini App development in a browser only; never in production |
 
 </details>
@@ -364,6 +370,7 @@ Variables live in three files, each with a commented example: the root [`.env.ex
 | `/doctor` | What works and what is not set up; only for administrators |
 | `/queue` | What is under way for everybody on the server |
 | `/invite` | A one-time link for another person; only for administrators |
+| `/devices` | Browsers and programs you are signed in with; a code for a new one |
 | `/clearcache` | Empty what the server remembers of lyrics and translations; only for administrators |
 | `/status [id]` | State of a request (album run); no argument = the latest |
 | `/history [query]` | Your requests, newest first; with a query, those whose artist, album or track matches |

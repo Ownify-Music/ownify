@@ -165,3 +165,32 @@ silence-at-start = Khoảng lặng ở đầu: { $length }
 silence-at-end = Khoảng lặng ở cuối: { $length }
 silence-trim-button = Cắt
 silence-leave-button = Giữ nguyên
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = Thiết bị
+# Under the title
+devices-hint = Nơi bạn đã đăng nhập ngoài Telegram
+# Instead of the list
+devices-none = Bạn chưa đăng nhập ở đâu ngoài Telegram.
+# $date: "Jan 10, 2026"
+device-last-used = Dùng lần cuối: { $date }
+# Shows a code that is typed on the new device
+device-add-button = Thêm thiết bị
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = Đăng xuất
+# $name: "Firefox on Linux"
+device-end-question = Đăng xuất khỏi thiết bị này: { $name }?
+# Under the code
+device-code-hint = Mở Ownify trên thiết bị mới và nhập mã này ở đó. Mã dùng được một lần, trong 10 phút. Đừng đưa cho ai: mã này mở tài khoản của bạn.
+# Signing in on a device
+problem-code_invalid = Mã này sai, đã dùng hoặc đã hết hạn. Hãy lấy mã mới.
+problem-too_many_devices = Đã đạt số thiết bị tối đa. Hãy đăng xuất khỏi một thiết bị trước.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = Trên trình duyệt chỉ đăng nhập được qua HTTPS. Hãy mở Ownify bằng địa chỉ bắt đầu bằng https://
+problem-telegram_only = Chỉ dùng được trong Telegram
+problem-device_not_found = Thiết bị này đã đăng xuất rồi
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Yêu cầu này không đến từ trang của Ownify. Hãy tải lại trang rồi thử lại.
+# $name: "Firefox on Linux"
+device-ended = Đã đăng xuất: { $name }

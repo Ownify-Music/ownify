@@ -2,15 +2,15 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useMe } from '../hooks/useMe';
 import { I18nProvider } from '../i18n/I18nProvider';
 import { firstLocale, rememberLocale } from '../i18n/locale';
-import { useTelegramContext } from './TelegramProvider';
+import { useSurroundings } from './SurroundingsProvider';
 
 /**
  * Texts in the user's language: a first guess at once, then the language the
  * server answers.
  */
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const { languageCode } = useTelegramContext();
-  const [first] = useState(() => firstLocale(languageCode));
+  const { languages } = useSurroundings();
+  const [first] = useState(() => firstLocale(languages));
   const named = useMe().data?.locale;
 
   useEffect(() => {

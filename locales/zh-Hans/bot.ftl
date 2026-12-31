@@ -30,6 +30,7 @@ help-text =
     /coverage — 音乐库中有多少歌曲有歌词
     /cost — 语言模型的费用
     /settings — 翻译、语言和主题设置
+    /devices — 已登录的浏览器和程序
 
     🎶 想添加音乐，把它放进音乐库文件夹，然后发送 /scan（或等待下次扫描）。
 
@@ -355,3 +356,21 @@ silence-working = 正在剪辑…
 silence-trimmed = 已完成，静音减少 { $length }
 silence-failed = 无法剪辑：{ $titles }
 silence-left = 静音已保留，以后不再询问。
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = 在 Telegram 之外登录的设备
+# Answer in a group
+devices-private = 🔐 设备只在与我的私聊中显示。
+# Above the code
+device-code-title = 新设备的代码
+# Of the server, or of the new device: "192.0.2.1"
+device-address = 地址：{ $address }
+# Replaces the message with the code
+device-code-gone = 🔑 这里的代码已失效。获取新代码：/devices
+device-signed-in = 在新设备上登录
+# Signs the new device out
+device-not-me-button = 不是我本人
+# To an administrator. $count is at least 100
+device-codes-guessed = 有人在尝试登录代码：几分钟内错误 { $count } 次。这样猜不中代码，但如果持续发生，请查看是谁在访问服务器。

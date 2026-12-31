@@ -7,8 +7,6 @@ error-unreachable = Ownify가 응답하지 않아요. 다시 시도해 주세요
 error-session-expired = 세션이 만료됐어요. Telegram에서 앱을 다시 열어 주세요.
 error-unexpected = 문제가 발생했어요. 다시 시도해 주세요.
 
-error-open-in-telegram = Telegram에서 이 앱을 열어 주세요
-
 ## 커버의 태그(짧은 단어 두 개까지)
 
 cover-hi-res = Hi-Res
@@ -489,3 +487,32 @@ sing-position = 재생 위치
 sing-version = 가수의 목소리
 sing-without-voice = 보컬 없이
 sing-with-voice = 보컬 포함
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = 이 기기
+# What a device is; also its name when nothing else is known
+device-kind-browser = 브라우저
+device-kind-program = 프로그램
+device-kind-android = Android 앱
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = 기기를 추가하려면 텔레그램에서 Ownify 봇에게 /devices 를 보내세요.
+# $name: "Firefox on Linux"
+device-added = 로그인했어요: { $name }
+# $time: "9:41"
+device-code-left = 남은 시간 { $time }
+device-code-expired = 코드가 만료됐어요.
+device-code-new-button = 새 코드
+device-code-copy-button = 코드 복사
+device-code-copied = 코드를 복사했어요
+sign-in-title = Ownify 로그인
+# Where the code comes from
+sign-in-hint = 텔레그램에서 Ownify 봇에게 /devices 를 보내고 ‘기기 추가’를 누르면 코드가 나와요.
+# Above the field for the code
+sign-in-code = 코드
+# Above the field for the name
+sign-in-device = 이 기기의 이름
+# "Firefox on Linux"
+sign-in-device-name = { $browser }({ $system })
+sign-in-button = 로그인

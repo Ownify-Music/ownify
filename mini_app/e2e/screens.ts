@@ -9,6 +9,8 @@ export interface Screen {
   situation?: Partial<Situation>;
   /** Steps after the page is there: open a sheet, type a search. */
   prepare?: (page: Page) => Promise<void>;
+  /** It exists only there; the others follow the pass. */
+  surroundings?: 'telegram' | 'browser';
   /** The picture shows something being loaded. */
   loading?: boolean;
 }
@@ -343,7 +345,7 @@ export const CORE_SCREENS: Screen[] = [
     name: 'people-remove',
     path: '/settings/people',
     prepare: async (page) => {
-      await page.locator('main button').nth(3).click();
+      await page.locator('main button:not(:has(svg))').nth(2).click();
       await page.getByRole('dialog').waitFor();
     },
   },
@@ -351,8 +353,50 @@ export const CORE_SCREENS: Screen[] = [
     name: 'people-limits',
     path: '/settings/people',
     prepare: async (page) => {
-      await page.locator('main button').nth(2).click();
+      await page.locator('main button:not(:has(svg))').nth(1).click();
       await page.getByRole('dialog').waitFor();
+    },
+  },
+  { name: 'devices', path: '/settings/devices' },
+  { name: 'devices-browser', path: '/settings/devices', surroundings: 'browser' },
+  {
+    name: 'devices-code',
+    path: '/settings/devices',
+    surroundings: 'telegram',
+    prepare: async (page) => {
+      await page.locator('main button:has(svg.lucide-plus)').click();
+      await page.locator('dialog button:has(svg.lucide-copy)').waitFor();
+    },
+  },
+  {
+    name: 'devices-end',
+    path: '/settings/devices',
+    prepare: async (page) => {
+      await page.locator('main button').last().click();
+      await page.getByRole('dialog').waitFor();
+    },
+  },
+  {
+    name: 'settings-browser',
+    path: '/settings',
+    surroundings: 'browser',
+  },
+  {
+    name: 'sign-in',
+    path: '/library',
+    surroundings: 'browser',
+    situation: { signedOut: true },
+    prepare: (page) => page.locator('form input').waitFor(),
+  },
+  {
+    name: 'sign-in-refused',
+    path: '/library',
+    surroundings: 'browser',
+    situation: { signedOut: true },
+    prepare: async (page) => {
+      await page.locator('form input').fill('abcd-efgh');
+      await page.locator('form button').click();
+      await page.getByRole('alert').waitFor();
     },
   },
   { name: 'settings-server', path: '/settings/server' },

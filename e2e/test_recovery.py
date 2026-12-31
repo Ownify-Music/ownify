@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from e2e.case import StackCase
-from e2e.clients import RefusedError, call, eventually
+from e2e.clients import RefusedError, call, eventually, page
 
 
 class PowerCut(StackCase):
@@ -34,7 +34,9 @@ class PowerCut(StackCase):
         def doors() -> bool:
             try:
                 call("GET", f"{gateway}/navidrome/rest/ping.view?f=json")
-                return bool(self.mini_app().call("GET", "/me"))
+                return bool(
+                    self.mini_app().call("GET", "/me")
+                ) and '<div id="root">' in page(f"{gateway}/")
             except (OSError, RefusedError):
                 return False
 

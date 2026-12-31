@@ -124,3 +124,42 @@ test('the limits of a person can be asked for again', async ({ page }) => {
   await again.click();
   await expect(sheet.getByRole('combobox').first()).toBeVisible();
 });
+
+test('a browser signs in with a code and stays on its page', async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem('ownify_dev_surroundings', 'browser'),
+  );
+  const answers = coreAnswers(PLAIN);
+  await serve(page, Object.fromEntries(Object.keys(answers).map((path) => [path, 401])));
+  await page.goto('/settings/devices');
+  await page.getByLabel('Code').fill('abcd efgh');
+
+  let sent: unknown;
+  let ownPage: string | undefined;
+  await serve(page, answers);
+  await page.route('**/sign-in', async (route) => {
+    sent = route.request().postDataJSON();
+    ownPage = route.request().headers()['x-ownify-app'];
+    await route.fulfill({ status: 204 });
+  });
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByText('Firefox on Linux')).toBeVisible();
+  await expect(page).toHaveURL(/\/settings\/devices$/);
+  expect(sent).toMatchObject({ code: 'abcd efgh', kind: 'browser' });
+  expect((sent as { name: string }).name).toContain('Chrome');
+  expect(ownPage).toBe('1');
+  await expect(page.getByRole('button', { name: 'Add a device' })).toHaveCount(0);
+});
+
+test('the sheet with a code goes away once the code is used', async ({ page }) => {
+  const answers = coreAnswers(PLAIN);
+  const { items } = answers['/devices'] as { items: { id: string; name: string }[] };
+  answers['/devices'] = { items: items.slice(1) };
+  await serve(page, answers);
+  await page.goto('/settings/devices');
+  await page.getByRole('button', { name: 'Add a device' }).click();
+  await expect(page.getByText('K7MW-Q4RD')).toBeVisible();
+  answers['/devices'] = { items };
+  await expect(page.getByText('Signed in: Firefox on Linux')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});

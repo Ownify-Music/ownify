@@ -74,3 +74,7 @@ class Browser(StackCase):
         self.backend.ends(self.request_of("Seen On Screen")["request_id"])
         eventually(lambda: self.navidrome.album("Seen On Screen"), "the album")
         self.browse("specs/library", album="Seen On Screen")
+
+    def test_a_page_shows_what_happens_meanwhile(self) -> None:
+        self.new_album("While Looking", "Told At Once")
+        self.browse("specs/live", album="Told At Once")

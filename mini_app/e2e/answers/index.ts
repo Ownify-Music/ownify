@@ -4,6 +4,7 @@
  * answers with its own (`extensions/<name>/tests/mini_app/screens.ts`).
  */
 import type {
+  DeviceCode,
   EffectiveSettings,
   Invitation,
   NewInvitation,
@@ -31,6 +32,7 @@ import {
   people,
   serverSettings,
   usage,
+  devices,
 } from './settings';
 import type { Answers, Situation } from './situation';
 import {
@@ -105,6 +107,11 @@ export function coreAnswers(situation: Situation): Answers {
     '/history': { items: none ? [] : history, total: none ? 0 : history.length },
     '/albums': down ?? { items: none ? [] : albums.slice(0, 29), offset: 0, size: 30 },
     '/people': { items: people },
+    '/devices': { items: devices },
+    '/devices/codes': {
+      code: 'K7MW-Q4RD',
+      expires_at: new Date(Date.now() + 581_000).toISOString(),
+    } satisfies DeviceCode,
     '/server-settings': { values: serverSettings, defaults: serverSettings, customized: [] },
     '/usage': situation.guest ? { ...usage, server: null } : usage,
     '/checks': checks(situation.library === 'empty'),

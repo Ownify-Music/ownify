@@ -191,3 +191,32 @@ silence-at-start = Cisza na początku: { $length }
 silence-at-end = Cisza na końcu: { $length }
 silence-trim-button = Przytnij
 silence-leave-button = Zostaw
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = Urządzenia
+# Under the title
+devices-hint = Gdzie jesteś zalogowany poza Telegramem
+# Instead of the list
+devices-none = Poza Telegramem nie jesteś nigdzie zalogowany.
+# $date: "Jan 10, 2026"
+device-last-used = Ostatnio używane: { $date }
+# Shows a code that is typed on the new device
+device-add-button = Dodaj urządzenie
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = Wyloguj
+# $name: "Firefox on Linux"
+device-end-question = Wylogować to urządzenie: { $name }?
+# Under the code
+device-code-hint = Otwórz Ownify na nowym urządzeniu i wpisz tam ten kod. Działa raz, przez 10 minut. Nie podawaj go nikomu: otwiera twoje konto.
+# Signing in on a device
+problem-code_invalid = Ten kod jest błędny, zużyty albo za stary. Poproś o nowy.
+problem-too_many_devices = Więcej urządzeń się nie zmieści. Najpierw wyloguj jedno z nich.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = W przeglądarce można się zalogować tylko przez HTTPS. Otwórz Ownify pod adresem zaczynającym się od https://
+problem-telegram_only = To działa tylko w Telegramie
+problem-device_not_found = To urządzenie jest już wylogowane
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = To nie przyszło ze strony Ownify. Odśwież stronę i spróbuj ponownie.
+# $name: "Firefox on Linux"
+device-ended = Wylogowano: { $name }

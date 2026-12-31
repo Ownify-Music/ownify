@@ -1,7 +1,11 @@
 import type { Page, Route } from '@playwright/test';
 import type { Answers } from './answers';
 
-const REFUSALS: Record<number, string> = { 403: 'admin_only', 502: 'navidrome_unavailable' };
+const REFUSALS: Record<number, string> = {
+  401: 'auth_invalid',
+  403: 'admin_only',
+  502: 'navidrome_unavailable',
+};
 const API = '/api/v1/tma';
 
 function cover(id: string): string {
@@ -17,6 +21,15 @@ async function answer(route: Route, answers: Answers): Promise<void> {
       contentType: 'image/svg+xml',
       body: cover(url.searchParams.get('id') ?? ''),
     });
+    return;
+  }
+  if (path === '/events') {
+    // no stream here
+    await route.fulfill({ status: 204 });
+    return;
+  }
+  if (path === '/sign-in') {
+    await route.fulfill({ status: 401, json: { code: 'code_invalid', detail: '' } });
     return;
   }
   const body = answers[path];

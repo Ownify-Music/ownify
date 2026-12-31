@@ -54,6 +54,9 @@ CALLS: dict[str, Callable[[BackendClient], Awaitable[Any]]] = {
     ),
     "report_bot": lambda c: c.report_bot("ownify_bot"),
     "create_invitation": lambda c: c.create_invitation(1),
+    "create_device_code": lambda c: c.create_device_code(1),
+    "get_devices": lambda c: c.get_devices(1),
+    "end_device": lambda c: c.end_device("d1", 1),
     "revoke_invitation": lambda c: c.revoke_invitation(5, 1),
     "accept_invitation": lambda c: c.accept_invitation(
         "token", 1, name="Ann", username="ann"
@@ -84,7 +87,7 @@ async def _request_of(call: Callable[[BackendClient], Awaitable[Any]]) -> httpx.
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen.append(request)
-        return httpx.Response(200, json={"users": [], "admins": []})
+        return httpx.Response(200, json={"users": [], "admins": [], "items": []})
 
     client = BackendClient("http://backend:8000", "secret")
     client._client = httpx.AsyncClient(

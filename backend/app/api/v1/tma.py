@@ -203,7 +203,13 @@ async def tma_extensions(
         *(extensions.names if extensions else ()),
         *(remote.names if remote else ()),
     ]
-    return TmaExtensionsResponse(enabled=list(dict.fromkeys(names)))
+    return TmaExtensionsResponse(
+        enabled=list(dict.fromkeys(names)),
+        operations=[
+            f"{operation.method.upper()} {operation.path.removeprefix('/api/v1')}"
+            for operation in (extensions.client_operations if extensions else ())
+        ],
+    )
 
 
 @router.get(

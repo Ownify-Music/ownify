@@ -33,6 +33,15 @@ class Problem(StrEnum):
     ADMIN_ONLY = "admin_only"
     # a link for a new person: unknown, used, expired or revoked
     INVITATION_INVALID = "invitation_invalid"
+    # signing a device in: the code is wrong, used or too old; the person has
+    # too many; the cookie would travel in the open; only Telegram may ask
+    CODE_INVALID = "code_invalid"
+    TOO_MANY_DEVICES = "too_many_devices"
+    INSECURE_ADDRESS = "insecure_address"
+    TELEGRAM_ONLY = "telegram_only"
+    DEVICE_NOT_FOUND = "device_not_found"
+    # another site made the browser send this
+    FOREIGN_PAGE = "foreign_page"
     # a shared link leads to nothing
     NOTHING_SHARED = "nothing_shared"
     USER_NOT_FOUND = "user_not_found"

@@ -93,6 +93,8 @@ def test_the_core_contract_lists_the_core_notification_types() -> None:
         "library_scan_finished",
         "weekly_album",
         "disk_low",
+        "device_signed_in",
+        "device_codes_guessed",
         "llm_budget",
         "service_degraded",
         "service_recovered",

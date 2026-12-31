@@ -35,6 +35,7 @@ help-text =
     /coverage — how much of the library has lyrics
     /cost — what the language model costs
     /settings — your translation, language and theme settings
+    /devices — browsers and programs you are signed in with
 
     🎶 To add music, put it into the library folder, then /scan (or wait for the next scan).
 
@@ -440,3 +441,21 @@ silence-working = Trimming…
 silence-trimmed = Trimmed: { $length } of silence less
 silence-failed = Could not be trimmed: { $titles }
 silence-left = The silence stays. It will not be offered again.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Where you are signed in outside Telegram
+# Answer in a group
+devices-private = 🔐 Devices are shown only in a private chat with me.
+# Above the code
+device-code-title = Code for a new device
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Address: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 The code that was here no longer works. A new one: /devices
+device-signed-in = Signed in on a new device
+# Signs the new device out
+device-not-me-button = That was not me
+# To an administrator. $count is at least 100
+device-codes-guessed = Somebody tries sign-in codes: { $count } wrong ones within a few minutes. Guessing one is hopeless, but if this goes on, look at who asks your server.

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { tmaDelete, tmaGet, tmaPost } from '../../api/client';
 import type { InboxLeftFile, InboxStatus } from '../../api/types';
-import { openExternal } from '../../hooks/openExternal';
+import { openExternal } from '../../surroundings/openExternal';
 import { LIBRARY_KEYS, useInvalidate } from '../../hooks/useInvalidate';
 import { useErrorText } from '../../i18n/useErrorText';
 import { useToast } from '../../providers/ToastProvider';

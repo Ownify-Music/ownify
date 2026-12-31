@@ -1,5 +1,8 @@
 """Commands of the backend for the terminal of the server.
 
+``… -m app.cli device-code TELEGRAM_USER_ID`` prints a code that signs a
+browser or a program in, for a server whose bot cannot be reached.
+
 ``docker compose exec backend python -m app.cli import [FOLDER]`` imports a
 folder into the library. The work is done by the running backend: this is a
 client of its internal API, so the queue, the limits and the report are the
@@ -30,7 +33,8 @@ from rich.table import Table
 
 from app.config import get_settings
 
-_URL = "http://127.0.0.1:8000/api/v1/library/import"
+_API = "http://127.0.0.1:8000/api/v1"
+_IMPORT = "/library/import"
 _POLL_SECONDS = 0.5
 OK, FAILED, REFUSED, LEFT_OUT, INTERRUPTED = 0, 1, 2, 3, 130
 
@@ -61,18 +65,25 @@ class Backend:
         self._headers = {"X-Internal-Token": token}
 
     def status(self) -> dict[str, Any]:
-        return self._call("GET")
+        return self._call("GET", _IMPORT)
 
     def start(self, options: dict[str, Any]) -> dict[str, Any]:
-        return self._call("POST", options)
+        return self._call("POST", _IMPORT, options)
 
     def stop(self) -> dict[str, Any]:
-        return self._call("DELETE")
+        return self._call("DELETE", _IMPORT)
 
-    def _call(self, method: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+    def device_code(self, telegram_user_id: int) -> dict[str, Any]:
+        return self._call(
+            "POST", "/devices/codes", {"telegram_user_id": telegram_user_id}
+        )
+
+    def _call(
+        self, method: str, path: str, body: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
         try:
             response = self._client.request(
-                method, _URL, headers=self._headers, json=body
+                method, f"{_API}{path}", headers=self._headers, json=body
             )
             answer = response.json()
         except (httpx.HTTPError, ValueError) as error:
@@ -112,6 +123,10 @@ def _parser() -> argparse.ArgumentParser:
     one.add_argument("--translate", action="store_true", help="translate the lyrics")
     one.add_argument("--workers", type=int, default=4, help="files at a time (1-16)")
     one.add_argument("--format", choices=("text", "json"), default="text")
+    code = commands.add_parser(
+        "device-code", help="a code that signs a browser or a program in"
+    )
+    code.add_argument("telegram_user_id", type=int, help="for whom")
     return parser
 
 
@@ -271,11 +286,23 @@ def _exit_code(report: dict[str, Any]) -> int:
     return LEFT_OUT if report["left_total"] else OK
 
 
+def _device_code(backend: Backend, telegram_user_id: int, console: Console) -> int:
+    try:
+        code = backend.device_code(telegram_user_id)["code"]
+    except RefusedError as error:
+        Console(stderr=True).print(f"[red]{escape(str(error))}[/]")
+        return REFUSED
+    console.print(f"{code}  (works once, within ten minutes)")
+    return OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run a command; the exit code."""
     args = _parser().parse_args(argv)
     with httpx.Client(timeout=30.0) as client:
         backend = Backend(client, get_settings().backend_internal_token)
+        if args.command == "device-code":
+            return _device_code(backend, args.telegram_user_id, Console())
         return ImportCommand(backend, args, Console()).run()
 
 

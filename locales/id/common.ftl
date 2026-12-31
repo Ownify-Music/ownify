@@ -176,3 +176,32 @@ silence-at-start = Hening di awal: { $length }
 silence-at-end = Hening di akhir: { $length }
 silence-trim-button = Potong
 silence-leave-button = Biarkan
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = Perangkat
+# Under the title
+devices-hint = Tempat Anda masuk di luar Telegram
+# Instead of the list
+devices-none = Anda tidak masuk di mana pun di luar Telegram.
+# $date: "Jan 10, 2026"
+device-last-used = Terakhir dipakai: { $date }
+# Shows a code that is typed on the new device
+device-add-button = Tambah perangkat
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = Keluar
+# $name: "Firefox on Linux"
+device-end-question = Keluar dari perangkat ini: { $name }?
+# Under the code
+device-code-hint = Buka Ownify di perangkat baru dan ketik kode ini di sana. Kode berlaku sekali, selama 10 menit. Jangan berikan kepada siapa pun: kode ini membuka akun Anda.
+# Signing in on a device
+problem-code_invalid = Kode ini salah, sudah dipakai, atau kedaluwarsa. Minta yang baru.
+problem-too_many_devices = Jumlah perangkat sudah maksimal. Keluar dulu dari salah satunya.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = Di peramban, Anda hanya bisa masuk lewat HTTPS. Buka Ownify dengan alamat yang diawali https://
+problem-telegram_only = Ini hanya berfungsi di Telegram
+problem-device_not_found = Perangkat ini sudah keluar
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Ini tidak berasal dari halaman Ownify. Muat ulang halaman lalu coba lagi.
+# $name: "Firefox on Linux"
+device-ended = Sudah keluar: { $name }

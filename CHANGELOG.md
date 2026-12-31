@@ -8,6 +8,33 @@ All notable changes to Ownify are recorded in this file. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
+### Added
+
+- Signing in outside Telegram: `/devices` in the bot shows a code, typed in a browser or a program. The list of devices, there and in the settings of the Mini App, signs any of them out; every sign-in is told in the chat. Without Telegram: `python -m app.cli device-code <Telegram id>`.
+- The Mini App opens in an ordinary browser, with the same pages as in Telegram. It needs the HTTPS address of the server, or `localhost`.
+- An open Mini App shows at once what happened elsewhere: in the bot, on another device, on the server.
+- A swipe down closes a sheet of the Mini App; the side buttons of a mouse go back and forward.
+- `contracts/client-api.json`: the routes other programs may rely on. Within one major version it only grows. Modules add theirs with `add_client_operations`.
+- Programs learn from `GET /api/v1/tma/extensions` what a server can do: `operations` lists the routes its modules add for them.
+- A program that shows the Mini App in its own window signs in under its own name.
+- [ownify-ctl](https://github.com/Ownify-Music/ownify-ctl), a client for Linux with a repository and versions of its own, works with this version.
+
+### Changed
+
+- The Mini App uses `@tma.js/sdk`, the maintained successor of its Telegram SDK.
+
+### Fixed
+
+- Long names in the side navigation were cut off in Spanish, French, Italian, Polish and Portuguese.
+
+### Upgrading
+
+- `gateway/nginx.conf` has changed: after the update recreate the gateway with `docker compose up -d --force-recreate gateway`.
+- `DEVICE_IDLE_DAYS` (default `90`) is new in `backend/.env`: a browser or a program unused for so many days is signed out, `0` = never. Nothing has to be set.
+- The database gets two tables on the first start. An older version does not start with it: to go back, restore the backup made before the update.
+
 ## [1.0.0] - 2026-12-31
 
 Ownify is a self-hosted companion for your own music library: a Telegram bot and a Mini App on top of Navidrome. This is its first public release.
@@ -90,5 +117,6 @@ Optional parts, off until their name is in `ENABLED_EXTENSIONS`; see `SETUP.md`.
 - Metrics (`metrics`): Prometheus and Grafana with a ready dashboard.
 - Modules of your own: one folder in `extensions/` adds features, settings and pages to the backend, the bot, the Mini App and the wizard, or runs a container in any language that describes its settings and buttons and may use the language model, the lyrics and the files through the backend. `EXTENSIONS.md` tells how to write one.
 
-[Unreleased]: https://github.com/Ownify-Music/ownify/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ownify-Music/ownify/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Ownify-Music/ownify/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ownify-Music/ownify/releases/tag/v1.0.0

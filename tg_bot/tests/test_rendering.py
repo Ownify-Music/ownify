@@ -25,6 +25,7 @@ from app.core.texts import plain, t
 from app.features.artists import messages as artists
 from app.features.artists.keyboards import build_artist_keyboard
 from app.features.caches import messages as caches
+from app.features.devices import messages as devices
 from app.features.launch import messages as launch
 from app.features.launch.keyboards import build_launch_keyboard
 from app.features.library.messages import msg_scan_started, msg_stats
@@ -125,6 +126,11 @@ def _payloads() -> dict[str, list[dict[str, Any]]]:
             }
             for year in (1987, None)
         ],
+        "device_signed_in": [
+            {"device_id": ID, "name": "Firefox <b>", "address": address}
+            for address in ("192.0.2.1", None)
+        ],
+        "device_codes_guessed": [{"attempts": 100}],
         "extension_job_finished": [
             {"title": "A <b>", "state": state, "message": text, "error_code": code}
             for state, text, code in (
@@ -192,6 +198,11 @@ def test_the_payloads_cover_every_notification() -> None:
 def test_notifications(kind: str) -> None:
     for payload in _payloads()[kind]:
         check_html(notification_kinds()[kind].render(payload))
+
+
+_DEVICES = [
+    {"id": ID, "name": "A <b> " * 9, "last_seen_at": "2026-12-30T10:00:00+00:00"}
+]
 
 
 def _settings() -> list[dict[str, Any]]:
@@ -300,7 +311,13 @@ def test_answers_of_commands() -> None:
         "unknown_tracks": 2,
         "requested_by_others": True,
     }
-    assert all(len(text) <= 32 for text in labels(deletion.question_keyboard(ID)))
+    for keyboard in (
+        deletion.question_keyboard(ID),
+        devices.devices_keyboard(_DEVICES),
+        devices.end_keyboard(ID),
+        devices.signed_in_keyboard(ID, {"device_id": ID}),
+    ):
+        assert all(len(text) <= 32 for text in labels(keyboard))
     for text in (
         tracking.msg_history(items, "r&b <x>", 2, 1234),
         tracking.msg_history([], "r&b"),
@@ -318,6 +335,13 @@ def test_answers_of_commands() -> None:
         caches.msg_choose(),
         *(caches.msg_cleared(n) for n in COUNTS),
         msg_scan_started(),
+        devices.msg_devices([]),
+        devices.msg_devices(_DEVICES),
+        devices.msg_code("ABCD-EFGH", "https://m.example/app"),
+        devices.msg_end_question("A <b>"),
+        shared.t("device-ended", name="A <b>"),
+        shared.t("device-code-gone"),
+        shared.t("devices-private"),
         tracking.msg_status_usage(),
         tracking.msg_no_requests(),
         retranslate.msg_language_picker(),

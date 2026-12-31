@@ -169,7 +169,7 @@ async def test_the_mini_app_hears_of_a_container_like_of_any_module() -> None:
     ) as client:
         answer = await client.get("/api/v1/tma/extensions")
 
-    assert answer.json() == {"enabled": ["demo"]}
+    assert answer.json() == {"enabled": ["demo"], "operations": []}
 
 
 async def test_health_tells_whether_a_container_answers() -> None:

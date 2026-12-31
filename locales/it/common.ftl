@@ -182,3 +182,32 @@ silence-at-start = Silenzio all’inizio: { $length }
 silence-at-end = Silenzio alla fine: { $length }
 silence-trim-button = Taglia
 silence-leave-button = Lascia
+
+## Devices: browsers and programs signed in outside Telegram with a code
+
+devices-title = Dispositivi
+# Under the title
+devices-hint = Dove hai effettuato l’accesso fuori da Telegram
+# Instead of the list
+devices-none = Non hai effettuato l’accesso da nessuna parte fuori da Telegram.
+# $date: "Jan 10, 2026"
+device-last-used = Ultimo uso: { $date }
+# Shows a code that is typed on the new device
+device-add-button = Aggiungi dispositivo
+# Ends the session on a device; also on the page of the browser itself
+device-end-button = Disconnetti
+# $name: "Firefox on Linux"
+device-end-question = Disconnettere questo dispositivo: { $name }?
+# Under the code
+device-code-hint = Apri Ownify sul nuovo dispositivo e scrivi lì questo codice. Funziona una volta, entro 10 minuti. Non darlo a nessuno: apre il tuo account.
+# Signing in on a device
+problem-code_invalid = Questo codice è sbagliato, già usato o scaduto. Chiedine uno nuovo.
+problem-too_many_devices = Hai già il massimo dei dispositivi. Prima disconnettine uno.
+# HTTPS is the encrypted way to open a site
+problem-insecure_address = Nel browser si accede solo tramite HTTPS. Apri Ownify dal suo indirizzo che inizia con https://
+problem-telegram_only = Funziona solo in Telegram
+problem-device_not_found = Questo dispositivo è già disconnesso
+# The browser sent something that a page of Ownify did not ask for
+problem-foreign_page = Questo non arriva da una pagina di Ownify. Ricarica la pagina e riprova.
+# $name: "Firefox on Linux"
+device-ended = Dispositivo disconnesso: { $name }

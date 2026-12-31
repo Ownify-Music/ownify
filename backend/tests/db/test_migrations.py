@@ -21,12 +21,14 @@ from app.db.models import Base
 
 pytestmark = pytest.mark.sqlite
 
-_HEAD = "core_0019"
+_HEAD = "core_0020"
 CORE_TABLES = (
     "artist_biographies",
     "artist_names",
     "artist_releases",
     "artists",
+    "device_codes",
+    "devices",
     "extension_jobs",
     "glossary_terms",
     "held_notifications",

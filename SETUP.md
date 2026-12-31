@@ -219,6 +219,7 @@ Every album is measured with ffmpeg (EBU R128) and gets ReplayGain 2.0 tags writ
 | `SIMILAR_TRACKS_ALGORITHM` | `backend/.env` | see the template | The same for similar tracks. |
 | `WEEKLY_ALBUM_DAY` / `WEEKLY_ALBUM_HOUR` | `backend/.env` | `fri` / `18` | Day (`mon`…`sun`; `none` = off for everybody) and hour of the album of the week, in the time zone `TZ` of the root `.env` (`UTC` when unset). |
 | `TMA_DEV_MODE` | `backend/.env` | `false` | Accepts the mock initData of the browser development loop ([Development Mode](#101-development-mode)). **Never enable in production** — a WARNING is logged while it is on. |
+| `DEVICE_IDLE_DAYS` | `backend/.env` | `90` | A browser or a program unused for so many days is signed out ([`/devices`](#96-devices)); `0` = never. |
 | `TMA_INITDATA_MAX_AGE_SECONDS` | `backend/.env` | `86400` | Max age of the initData before the backend rejects it. |
 | `GATEWAY_PORT` | root `.env` | `8088` | The localhost-only host port of the gateway. |
 | `COMPOSE_PROFILES` | root `.env` | `ngrok` | `ngrok`, `caddy` or empty ([Public Access](#3-public-access)); also `postgres` ([PostgreSQL](#13-postgresql-optional)), `files` ([Files in the Browser](#72-files-in-the-browser-optional)) and `offsite` ([Copies Outside the House](#114-copies-outside-the-house-optional)), separated by commas. |
@@ -382,6 +383,7 @@ The bot's texts are quoted in English here and below; yours come in your interfa
 | `/coverage` | How much of the library has lyrics, and where they came from |
 | `/cost` | Tokens and cost of the language model; administrators see everybody |
 | `/doctor` | What works and what is not set up; only for administrators |
+| `/devices` | Browsers and programs you are signed in with; a code for a new one |
 | `/clearcache [lyrics\|translations]` | Empty what the server remembers; only for administrators, not in the menu |
 | `/queue` | What is under way for everybody on the server |
 | `/invite` | A one-time link for another person, valid for 7 days; only for administrators, not in the menu |
@@ -454,6 +456,16 @@ Lyrics somebody corrected are replaced only after a question.
 ### 9.5 `/scan`
 
 Starts a library scan at once ([Adding Music](#7-adding-music)); the report follows in the chat. While a scan runs, the bot replies "⚠️ A library scan is already running: its report is on the way".
+
+### 9.6 `/devices`
+
+The Mini App also opens in an ordinary browser, at the public address of your server. Send `/devices` to the bot in a private chat, tap **Add a device** and type the code on the page within ten minutes. A code works once. The bot tells you about every sign-in, with a button that ends it, and the list signs any device out.
+
+A browser needs the HTTPS address of the server (or `localhost`): over plain HTTP it does not sign in. When the server cannot reach Telegram, make a code there:
+
+```bash
+docker compose exec backend python -m app.cli device-code <Telegram id>
+```
 
 ## 10. Updating
 

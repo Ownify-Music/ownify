@@ -112,6 +112,18 @@ class ExtensionBoundaryTest(unittest.TestCase):
         self.assertEqual(checker.check_file(loader, "import x from './demo';\n"), [])
 
 
+class TelegramSdkTest(unittest.TestCase):
+    TEXT = "import { openLink } from '@tma.js/sdk';\n"
+
+    def test_only_the_surroundings_know_it(self) -> None:
+        for path in ("mini_app/src/hooks/useBack.ts", SETTINGS):
+            with self.subTest(path):
+                (problem,) = checker.check_file(path, self.TEXT)
+                self.assertIn("only surroundings/", problem.message)
+        own = "mini_app/src/surroundings/openExternal.ts"
+        self.assertEqual(checker.check_file(own, self.TEXT), [])
+
+
 class CheckTreeTest(unittest.TestCase):
     def test_the_tree_is_walked(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

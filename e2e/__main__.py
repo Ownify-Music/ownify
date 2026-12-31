@@ -3,19 +3,22 @@
 python -m e2e                      the core alone
 python -m e2e --edition NAME       with the module NAME
 python -m e2e -k scan --keep       some tests; the stack stays afterwards
+python -m e2e --serve              no tests: a server for a client in the works
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib
+import json
 import sys
 import time
 import unittest
 
-from e2e.case import StackCase
-from e2e.clients import Navidrome, Outside
-from e2e.stack import CORE, ROOT, Stack
+from e2e.case import TITLES, StackCase
+from e2e.clients import Backend, Navidrome, Outside
+from e2e.stack import CORE, FRIEND, OWNER, ROOT, TOKEN, Stack
 
 # The backend looks whether the lyrics sites answer; the refusal is what it gets.
 PROBED = {
@@ -58,6 +61,28 @@ def _suite(stack: Stack, pattern: str | None) -> unittest.TestSuite:
     )
 
 
+def _serve(stack: Stack) -> None:
+    """An Ownify to try a client on, with an album in it, until Ctrl+C."""
+    Outside(stack).album(
+        "music/Quiet Rivers/First Light", "Quiet Rivers", "First Light", TITLES
+    )
+    server = {
+        "url": f"http://127.0.0.1:{stack.port('gateway')}",
+        "navidrome": {"user": "e2e", "password": "e2e-password"},
+        # POST {"telegram_user_id": …} with the header answers a code to sign in
+        "codes": f"http://127.0.0.1:{stack.port('backend')}/api/v1/devices/codes",
+        "headers": {"X-Internal-Token": TOKEN},
+        "administrator": OWNER,
+        "somebody_else": FRIEND,
+    }
+    print(json.dumps(server), flush=True)
+    code = Backend(stack).call("POST", "/devices/codes", {"telegram_user_id": OWNER})
+    print(f"a code to sign in: {code['code']}; Ctrl+C ends the server", flush=True)
+    with contextlib.suppress(KeyboardInterrupt):
+        while True:
+            time.sleep(3600)
+
+
 def _report_failure(stack: Stack) -> None:
     for service in stack.services:
         if service in ("stand-in", "mini_app", "gateway", "navidrome"):
@@ -79,6 +104,7 @@ def main() -> int:
     parser.add_argument("--keep", action="store_true", help="leave the stack running")
     parser.add_argument("--no-build", action="store_true", help="use the last images")
     parser.add_argument("--attach", action="store_true", help="use the kept stack")
+    parser.add_argument("--serve", action="store_true", help="run until Ctrl+C")
     options = parser.parse_args()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
@@ -94,6 +120,9 @@ def main() -> int:
             stack.start()
             Navidrome(stack).create_admin()
         print(f"the stack is up after {time.monotonic() - started:.0f} s", flush=True)
+        if options.serve:
+            _serve(stack)
+            return 0
         runner = unittest.TextTestRunner(verbosity=2, resultclass=_Result)
         result = runner.run(_suite(stack, options.pattern))
         strangers = sorted(set(Outside(stack).strangers()) - PROBED)

@@ -16,9 +16,11 @@ from app.core.handlers.start import router as start_router
 from app.core.middlewares.auth import AuthMiddleware
 from app.core.middlewares.locale import LocaleCache, LocaleMiddleware
 from app.core.remote_extensions import RemoteContainers
+from app.core.shown_codes import ShownCodes
 from app.extensions import BotRegistry, load_extensions
 from app.features.artists.handlers import router as artists_router
 from app.features.caches.handlers import router as caches_router
+from app.features.devices.handlers import router as devices_router
 from app.features.invitations.handlers import router as invitations_router
 from app.features.launch.handlers import router as launch_router
 from app.features.library.handlers import router as library_router
@@ -101,6 +103,7 @@ def create_dispatcher(
     locales = LocaleCache()
     dispatcher["locales"] = locales
     dispatcher["remotes"] = RemoteContainers()
+    dispatcher["shown_codes"] = ShownCodes()
     access = AccessList(settings.telegram_allowed_user_ids)
     dispatcher["access"] = access
     dispatcher.update.middleware(AuthMiddleware(access))
@@ -108,6 +111,7 @@ def create_dispatcher(
     dispatcher.include_routers(
         launch_router,
         invitations_router,
+        devices_router,
         sharing_router,
         start_router,
         tracking_router,

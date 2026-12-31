@@ -46,6 +46,18 @@ from app.db.deletion_store import (  # noqa: F401 - re-exported API
     refresh_request_quality,
     set_server_state,
 )
+from app.db.devices_store import (  # noqa: F401 - re-exported API
+    count_devices,
+    delete_device,
+    delete_devices_of,
+    delete_idle_devices,
+    device_of_token,
+    list_devices,
+    owner_of_device_code,
+    replace_device_code,
+    touch_device,
+    trade_device_code,
+)
 from app.db.events_store import (  # noqa: F401 - re-exported API
     is_event_processed,
     mark_event_processed,

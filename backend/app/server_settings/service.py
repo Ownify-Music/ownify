@@ -73,6 +73,7 @@ class ServerSettings:
         self._defaults = {key: self._read(key) for key in self._group_of}
         self._changed: dict[str, Any] = {}
         self._lock = asyncio.Lock()
+        self.on_changed: Callable[[], None] | None = None
 
     async def load(self) -> None:
         """Apply the stored changes; one that is no longer valid is ignored."""
@@ -115,6 +116,8 @@ class ServerSettings:
         for group in {id(g): g for g in map(self._group_of.get, parsed) if g}.values():
             if group.changed is not None:
                 await group.changed()
+        if self.on_changed is not None:
+            self.on_changed()
         return self.view()
 
     async def _store(self, changes: Mapping[str, Any]) -> None:

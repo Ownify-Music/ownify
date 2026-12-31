@@ -202,3 +202,24 @@ async def test_a_player_that_hangs_does_not_hold_up_the_end(
     monkeypatch.setattr(navidrome, "start_scan", asyncio.Event().wait)
 
     await asyncio.wait_for(rescan.stop(), 1)
+
+
+async def test_the_end_of_a_scan_is_told(time_: _Time) -> None:
+    navidrome = _Navidrome()
+    navidrome.time = time_
+    rescan = LibraryRescan(navidrome, 10, clock=lambda: time_.now, sleep=time_.sleep)  # type: ignore[arg-type]
+    told: list[float] = []
+    rescan.on_scanned = lambda: told.append(time_.now - 100)
+    await rescan.now()
+    navidrome.scanning = True
+    await time_.pass_(9)
+    assert told == []
+    navidrome.scanning = False
+    await time_.pass_(5)
+    assert told == [12]
+
+    # a player that cannot be asked: the change is told at once
+    navidrome.down = True
+    await rescan.now()
+    assert told == [12, 14]
+    await rescan.stop()

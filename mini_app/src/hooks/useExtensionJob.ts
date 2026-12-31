@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { tmaGet, tmaPost } from '../api/client';
 import type { ExtensionJob, RemoteTarget } from '../api/types';
+import { usePollInterval } from './useLive';
 
 const POLL_MS = 2_000;
 // how long a page finds its job again without asking the server
@@ -22,7 +23,8 @@ const jobsPath = (extension: string) =>
 
 /**
  * An action of a module's container: `start` it, and `job` follows it to its
- * end, asked for every two seconds while the page is seen. A return to the page
+ * end, asked for every two seconds while the page is seen, or
+ * when the server tells of it. A return to the page
  * finds the job again.
  */
 export function useExtensionJob<D = unknown>(
@@ -31,6 +33,7 @@ export function useExtensionJob<D = unknown>(
   { target, jobId, latest = false, onEnd }: JobOptions<D> = {},
 ) {
   const queryClient = useQueryClient();
+  const interval = usePollInterval(POLL_MS);
   const about = jobId ?? (target ? `${target.kind}:${target.id}` : null);
   const key = ['extension-job', extension, action, about];
 
@@ -54,7 +57,7 @@ export function useExtensionJob<D = unknown>(
       current.state.data && current.state.data.state !== 'running' ? Infinity : 0,
     gcTime: REMEMBERED_MS,
     refetchInterval: (current) =>
-      current.state.data?.state === 'running' ? POLL_MS : false,
+      current.state.data?.state === 'running' ? interval : false,
   });
 
   const start = useMutation({

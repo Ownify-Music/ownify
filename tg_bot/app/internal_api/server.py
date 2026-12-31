@@ -21,6 +21,7 @@ from app.core.access import AccessList
 from app.core.backend_client import BackendClient
 from app.core.middlewares.locale import LocaleCache
 from app.core.remote_extensions import RemoteContainers
+from app.core.shown_codes import ShownCodes
 from app.extensions import BotRegistry
 from app.internal_api.delivery import (
     DELIVERY_DRAIN_SECONDS,
@@ -79,6 +80,7 @@ def create_internal_server(
     locales: LocaleCache | None = None,
     remotes: RemoteContainers | None = None,
     access: AccessList | None = None,
+    shown_codes: ShownCodes | None = None,
 ) -> FastAPI:
     """Build the internal FastAPI app sharing the polling `Bot` instance.
 
@@ -132,6 +134,8 @@ def create_internal_server(
         await _check_recipient(envelope, people)
         if locales is not None:
             locales.refresh(envelope.telegram_user_id, envelope.locale)
+        if shown_codes is not None and envelope.type == "device_signed_in":
+            shown_codes.used(envelope.telegram_user_id)
         kind = kinds.get(envelope.type)
         if kind is None:
             logger.warning(

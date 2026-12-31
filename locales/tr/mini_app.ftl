@@ -7,8 +7,6 @@ error-unreachable = Ownify yanıt vermiyor. Lütfen yeniden deneyin.
 error-session-expired = Oturumun süresi doldu. Uygulamayı Telegram’dan yeniden açın.
 error-unexpected = Bir şeyler ters gitti. Lütfen yeniden deneyin.
 
-error-open-in-telegram = Lütfen bu uygulamayı Telegram’dan açın
-
 ## Kapaklardaki etiketler
 
 cover-hi-res = Hi-Res
@@ -520,3 +518,32 @@ sing-position = Parçadaki konum
 sing-version = Şarkıcının sesi
 sing-without-voice = Vokalsiz
 sing-with-voice = Vokalli
+
+## Devices signed in outside Telegram, and signing in there
+
+# The device one is looking at; also the name of a row of the settings
+device-this-chip = Bu cihaz
+# What a device is; also its name when nothing else is known
+device-kind-browser = Tarayıcı
+device-kind-program = Program
+device-kind-android = Android uygulaması
+# In a browser: a new device is added only from Telegram
+device-add-in-telegram = Cihaz eklemek için Telegram’da Ownify botuna /devices gönderin.
+# $name: "Firefox on Linux"
+device-added = Oturum açıldı: { $name }
+# $time: "9:41"
+device-code-left = Kalan süre: { $time }
+device-code-expired = Bu kodun süresi doldu.
+device-code-new-button = Yeni kod
+device-code-copy-button = Kodu kopyala
+device-code-copied = Kod kopyalandı
+sign-in-title = Ownify’da oturum açın
+# Where the code comes from
+sign-in-hint = Telegram’da Ownify botuna /devices gönderin ve “Cihaz ekle”yi seçin: bot bir kod gösterir.
+# Above the field for the code
+sign-in-code = Kod
+# Above the field for the name
+sign-in-device = Bu cihazın adı
+# "Firefox on Linux"
+sign-in-device-name = { $browser }, { $system }
+sign-in-button = Oturum aç

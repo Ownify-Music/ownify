@@ -6,7 +6,9 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["clients/**", "design/**", "site/**"]
   pull_request:
+    paths-ignore: ["clients/**", "design/**", "site/**"]
 
 permissions:
   contents: read
@@ -254,5 +256,7 @@ jobs:
           python scripts/check_catalogs.py --extensions "$EXTENSIONS" ${STRICT:+"$STRICT"}
         env:
           STRICT: ${{ (github.ref == 'refs/heads/main' || github.base_ref == 'main') && '--strict' || '' }}
+      - name: What the last release promised to clients
+        run: python scripts/check_client_api.py
       - name: Links, settings, translations
         run: python scripts/check_docs.py

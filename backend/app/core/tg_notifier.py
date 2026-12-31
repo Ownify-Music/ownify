@@ -76,6 +76,8 @@ class TgNotifier:
         self.internal_token = internal_token
         self.locale_of = locale_of
         self.gate = gate
+        # ``(person, request id, payload)`` of every message, sent or not
+        self.on_message: Callable[[int, str, Mapping[str, Any]], None] | None = None
         self._http_client = http_client or httpx.AsyncClient()
         self._owns_http_client = http_client is None
 
@@ -122,6 +124,8 @@ class TgNotifier:
             ``False`` when the bot did not acknowledge with a 2xx response;
             ``True`` too for a message that is held or not wanted.
         """
+        if self.on_message is not None:
+            self.on_message(telegram_user_id, request_id, payload or {})
         silent = False
         if self.gate is not None:
             way = await self.gate.way(

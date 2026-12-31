@@ -133,3 +133,18 @@ def test_ctrl_c_stops_the_import() -> None:
 
     assert _run(interrupted, "--yes")[0] == cli.INTERRUPTED
     assert server.stopped
+
+
+def test_a_code_for_a_device(capsys: pytest.CaptureFixture[str]) -> None:
+    def server(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/api/v1/devices/codes"
+        if json.loads(request.content)["telegram_user_id"] != 7:
+            return httpx.Response(403, json={"detail": "User not allowed"})
+        return httpx.Response(201, json={"code": "ABCD-2345", "expires_at": "…"})
+
+    out = io.StringIO()
+    backend = Backend(httpx.Client(transport=httpx.MockTransport(server)), "token")
+    assert cli._device_code(backend, 7, Console(file=out)) == cli.OK
+    assert out.getvalue().startswith("ABCD-2345 ")
+    assert cli._device_code(backend, 8, Console(file=out)) == cli.REFUSED
+    assert "User not allowed" in capsys.readouterr().err

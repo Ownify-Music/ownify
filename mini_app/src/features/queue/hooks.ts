@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query';
 import { tmaGet, tmaPost } from '../../api/client';
 import type { HistoryList, RequestDetail, RetryResult } from '../../api/types';
 import { useInvalidate } from '../../hooks/useInvalidate';
+import { usePollInterval } from '../../hooks/useLive';
 import { QUEUE_KEY } from '../../hooks/useQueue';
 import { useErrorText } from '../../i18n/useErrorText';
 import { useT } from '../../i18n/useT';
@@ -57,12 +58,13 @@ export function useHistory(words: string, status: HistoryStatus | null) {
 }
 
 export function useRequest(requestId: string) {
+  const interval = usePollInterval(QUEUE_POLL_MS);
   return useQuery({
     queryKey: ['request', requestId],
     queryFn: () => tmaGet<RequestDetail>(`/requests/${encodeURIComponent(requestId)}`),
     // follow a request in progress (an answer given in the bot, a new run)
     refetchInterval: (query) =>
-      isFinal(query.state.data?.status ?? '') ? false : QUEUE_POLL_MS,
+      isFinal(query.state.data?.status ?? '') ? false : interval,
   });
 }
 

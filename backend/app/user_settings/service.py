@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -95,6 +95,7 @@ class UserSettingsService:
         self._extensions = tuple(extension_settings)
         self._owner_of = {key: item for item in self._extensions for key in item.keys}
         self._keys = SETTING_KEYS + tuple(self._owner_of)
+        self.on_changed: Callable[[int], None] | None = None
 
     @property
     def _default_locale(self) -> str:
@@ -137,6 +138,8 @@ class UserSettingsService:
                 extension_values,
                 recent_language=values.get(TARGET_LANGUAGE),
             )
+        if self.on_changed is not None:
+            self.on_changed(telegram_user_id)
         return self._resolve(row)
 
     async def locale_of(self, telegram_user_id: int) -> str:

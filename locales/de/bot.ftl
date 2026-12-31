@@ -30,6 +30,7 @@ help-text =
     /coverage – wie viel der Bibliothek Songtexte hat
     /cost – was das Sprachmodell kostet
     /settings – deine Einstellungen für Übersetzung, Sprache und Design
+    /devices – Browser und Programme, in denen du angemeldet bist
 
     🎶 So kommt Musik dazu: Leg sie in den Bibliotheksordner und sende /scan (oder warte auf den nächsten Scan).
 
@@ -388,3 +389,21 @@ silence-working = Wird gekürzt …
 silence-trimmed = Gekürzt: { $length } weniger Stille
 silence-failed = Ließ sich nicht kürzen: { $titles }
 silence-left = Die Stille bleibt. Danach wird nicht noch einmal gefragt.
+
+## Devices: /devices, the code for a new one, and what is told about a sign-in
+
+# Menu of commands
+devices-command = Wo du außerhalb von Telegram angemeldet bist
+# Answer in a group
+devices-private = 🔐 Geräte zeige ich nur im privaten Chat.
+# Above the code
+device-code-title = Code für ein neues Gerät
+# Of the server, or of the new device: "192.0.2.1"
+device-address = Adresse: { $address }
+# Replaces the message with the code
+device-code-gone = 🔑 Der Code, der hier stand, gilt nicht mehr. Ein neuer: /devices
+device-signed-in = Anmeldung auf einem neuen Gerät
+# Signs the new device out
+device-not-me-button = Das war ich nicht
+# To an administrator. $count is at least 100
+device-codes-guessed = Jemand probiert Anmeldecodes aus: { $count } falsche in wenigen Minuten. Erraten lässt sich so keiner, aber wenn es weitergeht, sieh nach, wer deinen Server anfragt.
