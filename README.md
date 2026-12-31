@@ -397,6 +397,54 @@ Ownify is a small core with extension points; a feature that not everybody needs
 
 The released images hold the modules of this repository — today [Radar](SETUP.md#12-radar), [Metrics](SETUP.md#14-metrics) and [Karaoke](SETUP.md#15-karaoke) — switched off. A module of your own that adds a part to the backend, the bot or the Mini App needs images built from source; a module that is only a container works with the released ones. How to write one: [`EXTENSIONS.md`](EXTENSIONS.md).
 
+## Support
+
+If Ownify is useful to you, you can support its development. It stays free either way, and a star or a good bug report helps just as much.
+
+<details>
+<summary><b>Wallets: ETH, BNB, USDT, USDC, TON, BTC, XMR</b></summary>
+<br>
+
+⚠️ **Check the network.** Choose the same network in your wallet as in the heading above the address, and send only the coins named there. A transfer over another network is lost and cannot be returned.
+
+**Ethereum (ERC-20)** — ETH, USDT, USDC<br>**BNB Smart Chain (BEP-20)** — BNB, USDC
+
+```text
+0xdE241B37781B86b6385917573b10108747E37b53
+```
+
+**TRON (TRC-20)** — USDT
+
+```text
+TL4rQqDFcs9xuW1k42xfaeSWyTdWAYYzLv
+```
+
+**TON** — TON, USDT
+
+```text
+UQBLRz9W49J20rtwqqVupo1cBuW4iudE_XQxTUkokp21eVnF
+```
+
+**Solana** — USDC
+
+```text
+2b7ZQHzPy48HM6rnqrA5ZawqHzjRSvRkD1GntRZzAaz2
+```
+
+**Bitcoin** — BTC
+
+```text
+bc1q44c3ehq0pv0fk6vrhe6xav70tr33y9gr4lzq3f
+```
+
+**Monero** — XMR
+
+```text
+4AbYDQj6oKtEaJvqgzSbtzPmuUUDiNQaMNJp5EeKbam7Vjjdo21GZ4YGehmPhQqRCG5dmxonjbEhM3NfzHuUi6fv4uU3bp7
+```
+
+</details>
+
 ## License
 
 Copyright (C) 2026 Jerael

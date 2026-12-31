@@ -258,6 +258,8 @@ docker compose up -d --wait
 #   docker compose build && docker compose up -d --wait
 ```
 
+The same images are on [Docker Hub](https://hub.docker.com/u/jerael). To take them from there, for example when `ghcr.io` cannot be reached, set `OWNIFY_REGISTRY=docker.io/jerael` in the root `.env` and run the two commands again.
+
 `--wait` returns once the backend and the bot report healthy. On the first start the backend creates the database schema by itself (the log names the action `fresh`); no manual migration commands, ever ([Automatic Schema Migrations](#102-automatic-schema-migrations)). The start also brings up `mini_app`, `gateway` and, by profile, `ngrok` or `caddy`. Then complete [Enable the Mini App](#11-enable-the-mini-app-optional-but-recommended).
 
 ### 6.1 Verify the Public Address
