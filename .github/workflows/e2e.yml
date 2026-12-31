@@ -1,0 +1,26 @@
+# The whole server in containers, with stand-ins for Telegram, the language
+# model and the lyrics sites: a scan becomes lyrics, loudness and an album in
+# Navidrome, and the Mini App shows it in a browser. Takes minutes, so it runs
+# at night, by hand and before the images of a release.
+name: End to end
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: the core
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - run: python -m e2e

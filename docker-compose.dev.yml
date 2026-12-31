@@ -1,0 +1,63 @@
+# ────────────────────────────────────────────────────────────────────────────
+# Ownify — development overlay (NOT for production)
+#
+# Mounts the backend and bot source (app/) read-only into their containers and
+# restarts the processes when a Python file changes:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+#
+# - backend: uvicorn --reload, watching /app/app;
+# - tg_bot:  watchfiles (shipped with uvicorn[standard]) restarts
+#            `python -m app.main` on change.
+# WATCHFILES_FORCE_POLLING: file events from a Windows / macOS host do not
+# reach Linux containers through bind mounts; polling works everywhere.
+# A changed text (locales/, a module's locales/) needs a restart of tg_bot;
+# dependency, Dockerfile or backend/alembic/ changes still need a rebuild.
+#
+# Mini App dev loop (`npm run dev` in mini_app/, Vite proxy /api ->
+# localhost:8000): the backend is published on 127.0.0.1:8000 only, with
+# TMA_DEV_MODE=true and the mock user id 0 added to its allowlist, so the
+# browser mock is accepted on direct calls. Through the gateway the mock is
+# still rejected (the gateway marks its requests).
+# The file is deliberately not named docker-compose.override.yml: compose
+# would load that one automatically, on the production server too.
+# ────────────────────────────────────────────────────────────────────────────
+
+services:
+  backend:
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./extensions:/app/extensions:ro
+    environment:
+      - WATCHFILES_FORCE_POLLING=true
+      - TMA_DEV_MODE=true
+      - TELEGRAM_ALLOWED_USER_IDS=${TELEGRAM_ALLOWED_USER_IDS:-},0
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+      - --reload-dir
+      - /app/app
+      - --reload-dir
+      - /app/extensions
+
+  tg_bot:
+    volumes:
+      - ./tg_bot/app:/app/app:ro
+      - ./extensions:/app/extensions:ro
+      - ./locales:/app/locales:ro
+    environment:
+      - WATCHFILES_FORCE_POLLING=true
+    command:
+      - watchfiles
+      - --filter
+      - python
+      - python -m app.main
+      - /app/app
+      - /app/extensions

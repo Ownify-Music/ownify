@@ -1,0 +1,34 @@
+# Ownify public entry point — HTTPS in front of the gateway.
+#
+# Used by the optional `caddy` service (compose profile "caddy"). Caddy
+# obtains and renews a Let's Encrypt certificate for PUBLIC_DOMAIN by itself;
+# the router must forward TCP 80 and the HTTPS port (and UDP for HTTP/3) to
+# this host. Caddy replaces any client-sent X-Forwarded-For with the real
+# client address, which the gateway uses for its rate limit.
+#
+# HTTP always ends on HTTPS:
+#   - http://PUBLIC_DOMAIN/... is redirected to the public HTTPS port
+#     (PUBLIC_HTTPS_PORT, 443 by default — set it when the provider blocks
+#     443 and the router forwards another public port);
+#   - a plain HTTP request sent to the HTTPS port itself
+#     (http://PUBLIC_DOMAIN:<port>/) is redirected to https:// on that port.
+# Let's Encrypt's HTTP challenge on port 80 keeps working: Caddy answers it
+# before the redirect. The plain-HTTP detection (http_redirect) wraps only the
+# HTTPS listener: on port 80 it would answer the challenge itself with a
+# redirect to https://PUBLIC_DOMAIN/ (port 443) before Caddy sees it.
+{
+	servers :443 {
+		listener_wrappers {
+			http_redirect
+			tls
+		}
+	}
+}
+
+{$PUBLIC_DOMAIN} {
+	reverse_proxy gateway:80
+}
+
+http://{$PUBLIC_DOMAIN} {
+	redir https://{host}:{$PUBLIC_HTTPS_PORT:443}{uri} permanent
+}

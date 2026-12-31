@@ -1,0 +1,155 @@
+{
+ "data": [
+  {
+   "id": 448265892,
+   "readable": true,
+   "title": "Звезда по имени Солнце",
+   "title_short": "Звезда по имени Солнце",
+   "title_version": "",
+   "isrc": "RUB421401323",
+   "link": "https://www.deezer.com/track/448265892",
+   "duration": 225,
+   "rank": 517556,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 2,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/f/5/f/0/f5f23ce166e3047351fbc6ee2310936e.mp3?hdnea=exp=1798140451~acl=/api/1/1/f/5/f/0/f5f23ce166e3047351fbc6ee2310936e.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 4505880,
+    "name": "Кино",
+    "link": "https://www.deezer.com/artist/4505880",
+    "type": "artist"
+   },
+   "album": {
+    "id": 54718352,
+    "title": "Звезда по имени Солнце",
+    "cover": "https://api.deezer.com/album/54718352/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/b4076a916063e924824664e18292fad2/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/b4076a916063e924824664e18292fad2/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 491201712,
+   "readable": true,
+   "title": "Звезда по имени Солнце",
+   "title_short": "Звезда по имени Солнце",
+   "title_version": "",
+   "isrc": "RUB421401336",
+   "link": "https://www.deezer.com/track/491201712",
+   "duration": 204,
+   "rank": 375344,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 2,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/9/f/a/0/9fa4fc88117009485527c7513bcc8317.mp3?hdnea=exp=1798140451~acl=/api/1/1/9/f/a/0/9fa4fc88117009485527c7513bcc8317.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 4505880,
+    "name": "Кино",
+    "link": "https://www.deezer.com/artist/4505880",
+    "type": "artist"
+   },
+   "album": {
+    "id": 62145332,
+    "title": "Легенда",
+    "cover": "https://api.deezer.com/album/62145332/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/72854c811a50236b48b8998221bd764e/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/72854c811a50236b48b8998221bd764e/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 410639672,
+   "readable": true,
+   "title": "Звезда по имени Солнце",
+   "title_short": "Звезда по имени Солнце",
+   "isrc": "TCADG1798076",
+   "link": "https://www.deezer.com/track/410639672",
+   "duration": 183,
+   "rank": 293608,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 0,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/5/f/8/0/5f893078a21e988d07b65c64f789e0d5.mp3?hdnea=exp=1798140451~acl=/api/1/1/5/f/8/0/5f893078a21e988d07b65c64f789e0d5.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 4549736,
+    "name": "Виктор Цой",
+    "link": "https://www.deezer.com/artist/4549736",
+    "type": "artist"
+   },
+   "album": {
+    "id": 48811912,
+    "title": "Виктор Цой и Группа Кино. Полная Дискография",
+    "cover": "https://api.deezer.com/album/48811912/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/2610d464edcb94565e75ad53cd03c8e0/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/2610d464edcb94565e75ad53cd03c8e0/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 375148571,
+   "readable": true,
+   "title": "Звезда по имени солнце",
+   "title_short": "Звезда по имени солнце",
+   "title_version": "",
+   "isrc": "RUA1D1708187",
+   "link": "https://www.deezer.com/track/375148571",
+   "duration": 206,
+   "rank": 101773,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 2,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/9/0/0/190fbdc1b92dbba3781ff3b2006fc0ad.mp3?hdnea=exp=1798140451~acl=/api/1/1/1/9/0/0/190fbdc1b92dbba3781ff3b2006fc0ad.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 11619465,
+    "name": "Воздухоплавательный парк",
+    "link": "https://www.deezer.com/artist/11619465",
+    "type": "artist"
+   },
+   "album": {
+    "id": 43404001,
+    "title": "Мы вышли из кино (Трибьют Кино)",
+    "cover": "https://api.deezer.com/album/43404001/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/bc2aabafe965e077556e08260969aa27/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/bc2aabafe965e077556e08260969aa27/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 375148561,
+   "readable": true,
+   "title": "Звезда по имени солнце (Серый лёд)",
+   "title_short": "Звезда по имени солнце (Серый лёд)",
+   "title_version": "",
+   "isrc": "RUA1D1708186",
+   "link": "https://www.deezer.com/track/375148561",
+   "duration": 209,
+   "rank": 72147,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 2,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/2/7/3/0/273a20f77d3d3b3a6aa0123999dbc1b0.mp3?hdnea=exp=1798140451~acl=/api/1/1/2/7/3/0/273a20f77d3d3b3a6aa0123999dbc1b0.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 9840538,
+    "name": "ГРОМЫКА",
+    "link": "https://www.deezer.com/artist/9840538",
+    "type": "artist"
+   },
+   "album": {
+    "id": 43404001,
+    "title": "Мы вышли из кино (Трибьют Кино)",
+    "cover": "https://api.deezer.com/album/43404001/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/bc2aabafe965e077556e08260969aa27/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/bc2aabafe965e077556e08260969aa27/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  }
+ ],
+ "total": 17,
+ "next": "https://api.deezer.com/search/track?q=%D0%9A%D0%B8%D0%BD%D0%BE%20%D0%97%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%20%D0%BF%D0%BE%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B5&limit=5&index=5"
+}

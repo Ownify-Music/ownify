@@ -1,0 +1,129 @@
+# The stack of the end-to-end tests: put over docker-compose.yml by
+# `python -m e2e`, never by hand. Ports only on 127.0.0.1, data in a volume of
+# its own, fixed values instead of the .env files, and one container, stand-in,
+# for everything outside: Telegram, the language model, the lyrics sites.
+
+x-outside: &outside
+  # whatever is asked beyond the stand-in's addresses goes to it as to a proxy:
+  # it refuses and writes the host down
+  HTTP_PROXY: http://stand-in:8001
+  HTTPS_PROXY: http://stand-in:8001
+  NO_PROXY: localhost,127.0.0.1,backend,tg_bot,navidrome,stand-in
+
+x-health: &health
+  interval: 1s
+  timeout: 5s
+  retries: 90
+  start_period: 0s
+
+services:
+  stand-in:
+    image: ownify-e2e-backend:${E2E_EDITION}
+    user: "1000:1000"
+    entrypoint: ["uvicorn", "stand_in.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: []
+    working_dir: /e2e
+    environment:
+      HOME: /tmp
+      PYTHONPATH: /e2e
+      PYTHONDONTWRITEBYTECODE: "1"
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+    ports:
+      - "127.0.0.1:${E2E_STAND_IN_PORT}:8000"
+    volumes:
+      - ./e2e/stand_in:/e2e/stand_in:ro
+      - data:/data
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/control/health"]
+    networks: [ownify-net, media-net]
+
+  backend:
+    image: ownify-e2e-backend:${E2E_EDITION}
+    build:
+      additional_contexts:
+        extensions: ${E2E_MODULES}
+    env_file: !reset []
+    restart: "no"
+    depends_on: !override
+      stand-in:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${E2E_BACKEND_PORT}:8000"
+    volumes: !override
+      - data:/data
+      - ./e2e/stand_in/packages:/e2e/packages:ro
+    environment:
+      <<: *outside
+      PYTHONPATH: /e2e/packages
+      STAND_IN_URL: http://stand-in:8000
+      NAVIDROME_USER: e2e
+      NAVIDROME_PASSWORD: e2e-password
+      NAVIDROME_SCAN_WINDOW_SECONDS: "1"
+      LLM_BASE_URL: http://stand-in:8000/llm/v1
+      LLM_API_KEY: e2e
+      LLM_MODEL: stand-in
+      LIBRARY_SCAN_SETTLE_SECONDS: "1"
+      LIBRARY_SCAN_INTERVAL_HOURS: "0"
+      RATE_LIMIT_ENABLED: "false"
+      ARTIST_INFO_ENABLED: "false"
+      BACKUP_ENABLED: "false"
+      HEALTH_CHECK_INTERVAL_MINUTES: "0"
+    healthcheck: *health
+
+  tg_bot:
+    image: ownify-e2e-tg_bot:${E2E_EDITION}
+    build:
+      additional_contexts:
+        extensions: ${E2E_MODULES}
+    env_file: !reset []
+    restart: "no"
+    environment:
+      TELEGRAM_API_URL: http://stand-in:8000/telegram
+      MINI_APP_URL: https://ownify.example
+      PROGRESS_EDIT_MIN_INTERVAL: "0"
+      PROGRESS_EDIT_MIN_DELTA: "1"
+    healthcheck: *health
+
+  mini_app:
+    image: ownify-e2e-mini_app:${E2E_EDITION}
+    build:
+      additional_contexts:
+        extensions: ${E2E_MODULES}
+    restart: "no"
+
+  gateway:
+    restart: "no"
+
+  navidrome:
+    restart: "no"
+    depends_on: !override
+      backend:
+        condition: service_healthy
+    ports: !override
+      - "127.0.0.1:${E2E_NAVIDROME_PORT}:4533"
+    volumes: !override
+      - type: volume
+        source: data
+        target: /music
+        read_only: true
+        volume: { subpath: music, nocopy: true }
+      - type: volume
+        source: data
+        target: /data
+        volume: { subpath: navidrome, nocopy: true }
+    environment:
+      ND_ENABLEINSIGHTSCOLLECTOR: "false"
+      ND_ENABLEEXTERNALSERVICES: "false"
+
+  browser:
+    image: ownify-e2e-browser
+    profiles: [browser]
+    build:
+      context: ./e2e/browser
+    networks: [ownify-net]
+    volumes:
+      - ./e2e/browser/specs:/work/specs:ro
+
+volumes:
+  data:

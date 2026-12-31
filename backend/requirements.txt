@@ -1,0 +1,24 @@
+# Runtime dependencies of the backend image, pinned to the versions the test
+# suite runs against. Upgrade deliberately: bump a pin, rebuild, run the tests.
+# Test and lint tools live in requirements-dev.txt.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+httpx==0.28.1
+sqlalchemy[asyncio]==2.1.9
+aiosqlite==0.22.1
+psycopg[binary]==3.3.11
+alembic==1.20.1
+python-dotenv==1.2.4
+syncedlyrics==1.0.1
+langdetect==1.0.9
+pypinyin==0.55.0
+cutlet==0.5.2
+fugashi==1.5.2
+unidic-lite==1.0.8
+koroman==1.0.16
+tinytag==2.3.2
+mutagen==1.48.1
+rich==15.0.0
+tzdata==2026.6

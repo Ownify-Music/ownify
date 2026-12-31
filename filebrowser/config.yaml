@@ -1,0 +1,46 @@
+# The file manager behind the gateway (compose profile "files").
+#
+# The gateway lets only administrators of Ownify through and names them in
+# X-Forwarded-User; an account is made at the first visit and has no rights
+# over the file manager itself. The library is mounted read-only as well:
+# music is deleted and replaced by Ownify, which knows what belongs to a file.
+http:
+  port: 8080
+  baseURL: "/files"
+  trustProxyHeaders: true
+  # only the gateway reaches it
+  trustedProxies: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+server:
+  cacheDir: /tmp/cache
+  disableUpdateCheck: true
+  sources:
+    - path: /srv/import
+      name: Import
+      config:
+        defaultEnabled: true
+        private: true
+        defaultPermissions:
+          view: true
+          download: true
+          modify: true
+          create: true
+          delete: true
+    - path: /srv/library
+      name: Library
+      config:
+        defaultEnabled: true
+        private: true
+        readOnly: true
+        defaultPermissions:
+          view: true
+          download: true
+          modify: false
+          create: false
+          delete: false
+auth:
+  methods:
+    password:
+      enabled: false
+    proxy:
+      enabled: true
+      header: "X-Forwarded-User"

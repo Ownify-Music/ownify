@@ -1,0 +1,79 @@
+{
+  "codes": {
+    "active_limit": [
+      "limit"
+    ],
+    "admin_only": [],
+    "album_busy": [],
+    "already_running": [
+      "what"
+    ],
+    "artist_not_found": [],
+    "auth_invalid": [],
+    "backup_missing": [],
+    "backup_unreadable": [],
+    "budget_without_prices": [],
+    "cleanup_running": [],
+    "daily_limit": [
+      "limit"
+    ],
+    "database_not_writable": [],
+    "disk_low": [],
+    "extension_failed": [],
+    "extension_not_permitted": [],
+    "extension_refused": [],
+    "extension_timeout": [],
+    "extension_unavailable": [],
+    "glossary_full": [],
+    "invalid_line": [],
+    "invalid_range": [],
+    "invalid_request": [],
+    "invalid_setting": [],
+    "invalid_term": [],
+    "invitation_invalid": [],
+    "library_item_not_found": [],
+    "llm_key_rejected": [],
+    "llm_limit_reached": [],
+    "llm_no_answer": [],
+    "llm_no_key": [],
+    "llm_unavailable": [],
+    "lyrics_busy": [],
+    "lyrics_changed": [],
+    "lyrics_edited": [],
+    "lyrics_no_answer": [],
+    "lyrics_not_found": [],
+    "lyrics_not_written": [],
+    "navidrome_login_rejected": [],
+    "navidrome_no_login": [],
+    "navidrome_unavailable": [],
+    "no_answer": [],
+    "no_tracks": [],
+    "not_owner": [],
+    "not_ready": [],
+    "not_registered": [],
+    "not_removable": [],
+    "not_retryable": [],
+    "nothing_shared": [],
+    "offsite_failed": [],
+    "offsite_no_answer": [],
+    "rate_limited": [
+      "seconds"
+    ],
+    "request_not_found": [],
+    "term_not_found": [],
+    "track_changed": [],
+    "track_not_found": [],
+    "translation_disabled": [],
+    "translation_limit": [],
+    "translation_paused": [],
+    "trim_failed": [],
+    "unexpected": [],
+    "up_to_date": [],
+    "user_not_allowed": [],
+    "user_not_found": [],
+    "weekly_album_disabled": [],
+    "wrong_state": [
+      "status"
+    ]
+  }
+}

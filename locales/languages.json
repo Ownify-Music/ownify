@@ -1,0 +1,19 @@
+[
+  { "locale": "en", "name": "English", "direction": "ltr", "tier": 1, "reviewed": true },
+  { "locale": "ru", "name": "Русский", "direction": "ltr", "tier": 1, "reviewed": true },
+  { "locale": "uk", "name": "Українська", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "es", "name": "Español", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "de", "name": "Deutsch", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "fr", "name": "Français", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "pt-BR", "name": "Português (Brasil)", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "it", "name": "Italiano", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "tr", "name": "Türkçe", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "pl", "name": "Polski", "direction": "ltr", "tier": 2, "reviewed": false },
+  { "locale": "ja", "name": "日本語", "direction": "ltr", "tier": 3, "reviewed": false },
+  { "locale": "zh-Hans", "name": "简体中文", "direction": "ltr", "tier": 3, "reviewed": false },
+  { "locale": "ko", "name": "한국어", "direction": "ltr", "tier": 3, "reviewed": false },
+  { "locale": "ar", "name": "العربية", "direction": "rtl", "tier": 3, "reviewed": false },
+  { "locale": "hi", "name": "हिन्दी", "direction": "ltr", "tier": 3, "reviewed": false },
+  { "locale": "id", "name": "Bahasa Indonesia", "direction": "ltr", "tier": 3, "reviewed": false },
+  { "locale": "vi", "name": "Tiếng Việt", "direction": "ltr", "tier": 3, "reviewed": false }
+]

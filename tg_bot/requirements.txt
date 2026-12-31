@@ -1,0 +1,18 @@
+# Runtime dependencies of the bot image, pinned to the versions the test
+# suite runs against. Upgrade deliberately: bump a pin, rebuild, run the tests.
+# Test and lint tools live in requirements-dev.txt.
+aiogram==3.34.0
+# SOCKS / HTTP proxy support for the Bot API session (TELEGRAM_PROXY)
+aiohttp-socks==0.12.0
+# texts from the Fluent catalogs; Babel also formats dates, sizes and names of
+# languages. scripts/check_catalogs.py runs with the same fluent.syntax
+Babel==2.19.0
+fluent-compiler==1.2
+fluent.syntax==0.19.0
+httpx==0.28.1
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+rich==15.0.0

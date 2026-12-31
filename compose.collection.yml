@@ -1,0 +1,16 @@
+# ────────────────────────────────────────────────────────────────────────────
+# Ownify — a music collection elsewhere on this computer
+#
+# `./ownify import FOLDER` adds this file to COMPOSE_FILE while it imports: the
+# backend then sees COLLECTION_DIR as /collection and can only read it.
+# ────────────────────────────────────────────────────────────────────────────
+
+services:
+  backend:
+    volumes:
+      - type: bind
+        source: ${COLLECTION_DIR:?set COLLECTION_DIR in the root .env}
+        target: /collection
+        read_only: true
+        bind:
+          create_host_path: false

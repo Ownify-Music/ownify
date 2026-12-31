@@ -1,0 +1,1330 @@
+{
+  "calls": [
+    {
+      "answers": {
+        "200": "Manifest"
+      },
+      "body": null,
+      "from": "core",
+      "method": "GET",
+      "path": "/manifest"
+    },
+    {
+      "answers": {
+        "200": "ActionAnswer",
+        "202": null,
+        "400": "Refusal",
+        "409": "Refusal"
+      },
+      "body": "ActionCall",
+      "from": "core",
+      "method": "POST",
+      "path": "/actions/{action}"
+    },
+    {
+      "answers": {
+        "200": null,
+        "202": null,
+        "204": null
+      },
+      "body": "Event",
+      "from": "core",
+      "method": "POST",
+      "path": "/events"
+    },
+    {
+      "answers": {
+        "204": null,
+        "404": null,
+        "409": null
+      },
+      "body": "JobReport",
+      "from": "container",
+      "method": "POST",
+      "path": "/api/v1/extension/jobs/{job_id}"
+    },
+    {
+      "answers": {
+        "200": "PreviousResults",
+        "404": null
+      },
+      "body": null,
+      "from": "container",
+      "method": "GET",
+      "path": "/api/v1/extension/jobs/{job_id}/previous"
+    },
+    {
+      "answers": {
+        "200": "LlmAnswer",
+        "403": null,
+        "429": null,
+        "502": null,
+        "503": null
+      },
+      "body": "LlmRequest",
+      "from": "container",
+      "method": "POST",
+      "path": "/api/v1/extension/llm"
+    },
+    {
+      "answers": {
+        "200": "PlayedTracks",
+        "403": null,
+        "502": null
+      },
+      "body": null,
+      "from": "container",
+      "method": "GET",
+      "path": "/api/v1/extension/library/played"
+    },
+    {
+      "answers": {
+        "200": "LibraryAlbum",
+        "403": null,
+        "404": null,
+        "502": null
+      },
+      "body": null,
+      "from": "container",
+      "method": "GET",
+      "path": "/api/v1/extension/library/albums/{album_id}"
+    },
+    {
+      "answers": {
+        "200": "LookupAnswer",
+        "403": null,
+        "502": null
+      },
+      "body": "LookupRequest",
+      "from": "container",
+      "method": "POST",
+      "path": "/api/v1/extension/library/lookup"
+    },
+    {
+      "answers": {
+        "200": "SungLyrics",
+        "403": null,
+        "404": null
+      },
+      "body": null,
+      "from": "container",
+      "method": "GET",
+      "path": "/api/v1/extension/lyrics"
+    },
+    {
+      "answers": {
+        "204": null,
+        "403": null,
+        "404": null,
+        "409": null
+      },
+      "body": "WordTimes",
+      "from": "container",
+      "method": "PUT",
+      "path": "/api/v1/extension/lyrics/words"
+    },
+    {
+      "answers": {
+        "200": null,
+        "403": null,
+        "404": null
+      },
+      "body": null,
+      "from": "container",
+      "method": "GET",
+      "path": "/api/v1/extension/files"
+    },
+    {
+      "answers": {
+        "204": null,
+        "403": null,
+        "404": null,
+        "422": null,
+        "500": null
+      },
+      "body": null,
+      "from": "container",
+      "method": "PUT",
+      "path": "/api/v1/extension/files/instrumental"
+    }
+  ],
+  "header": "X-Extension-Token",
+  "icons": [
+    "puzzle",
+    "radar",
+    "mic",
+    "sparkles",
+    "scissors",
+    "wand",
+    "headphones",
+    "chart",
+    "refresh",
+    "send"
+  ],
+  "limits": {
+    "button_length": 30,
+    "label_length": 60,
+    "result_bytes": 262144
+  },
+  "protocol": 1,
+  "schemas": {
+    "Action": {
+      "description": "Something the container does when a user asks for it.",
+      "properties": {
+        "files": {
+          "default": false,
+          "title": "Files",
+          "type": "boolean"
+        },
+        "icon": {
+          "default": "puzzle",
+          "title": "Icon",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Label",
+          "type": "object"
+        },
+        "notify": {
+          "default": false,
+          "title": "Notify",
+          "type": "boolean"
+        },
+        "targets": {
+          "items": {
+            "enum": [
+              "track",
+              "album",
+              "request"
+            ],
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "timeout_seconds": {
+          "default": 300,
+          "maximum": 86400,
+          "minimum": 5,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "ActionAnswer": {
+      "description": "Body of a ``200`` to an action: it is done already.",
+      "properties": {
+        "result": {
+          "$ref": "#/schemas/Result"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "ActionAnswer",
+      "type": "object"
+    },
+    "ActionCall": {
+      "description": "Body of ``POST /actions/{action}``.",
+      "properties": {
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        },
+        "locale": {
+          "title": "Locale",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "settings": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Settings",
+          "type": "object"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/schemas/Target"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "job_id",
+        "locale",
+        "settings"
+      ],
+      "title": "ActionCall",
+      "type": "object"
+    },
+    "BooleanField": {
+      "description": "A switch.",
+      "properties": {
+        "default": {
+          "title": "Default",
+          "type": "boolean"
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Label",
+          "type": "object"
+        },
+        "type": {
+          "const": "boolean",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "label",
+        "default"
+      ],
+      "title": "BooleanField",
+      "type": "object"
+    },
+    "Event": {
+      "description": "Body of ``POST /events``; may come twice, or never.",
+      "properties": {
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/schemas/EventData"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "track.imported",
+            "lyrics.written"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "created_at",
+        "data"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "EventData": {
+      "description": "The request an event is about, and its tracks.",
+      "properties": {
+        "album": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Album"
+        },
+        "artist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artist"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "tracks": {
+          "items": {
+            "$ref": "#/schemas/TargetTrack"
+          },
+          "title": "Tracks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "title": "EventData",
+      "type": "object"
+    },
+    "JobReport": {
+      "description": "Body of ``POST /api/v1/extension/jobs/{job_id}``: progress or the end.",
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/schemas/Refusal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Progress"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/schemas/Result"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "JobReport",
+      "type": "object"
+    },
+    "LibraryAlbum": {
+      "description": "Answer of ``GET /api/v1/extension/library/albums/{id}``.",
+      "properties": {
+        "artist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artist"
+        },
+        "genre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Genre"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "tracks": {
+          "items": {
+            "$ref": "#/schemas/TargetTrack"
+          },
+          "title": "Tracks",
+          "type": "array"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        }
+      },
+      "required": [
+        "tracks"
+      ],
+      "title": "LibraryAlbum",
+      "type": "object"
+    },
+    "LlmAnswer": {
+      "description": "What the model wrote.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "LlmAnswer",
+      "type": "object"
+    },
+    "LlmRequest": {
+      "description": "Body of ``POST /api/v1/extension/llm``.",
+      "properties": {
+        "max_tokens": {
+          "default": 2000,
+          "maximum": 4000,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "system": {
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "System",
+          "type": "string"
+        },
+        "temperature": {
+          "default": 0.3,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "user": {
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "User",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system",
+        "user"
+      ],
+      "title": "LlmRequest",
+      "type": "object"
+    },
+    "LookupAnswer": {
+      "description": "For every track the album of the library that has it, or ``null``.",
+      "properties": {
+        "found": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Found",
+          "type": "array"
+        }
+      },
+      "required": [
+        "found"
+      ],
+      "title": "LookupAnswer",
+      "type": "object"
+    },
+    "LookupRequest": {
+      "description": "Body of ``POST /api/v1/extension/library/lookup``.",
+      "properties": {
+        "tracks": {
+          "items": {
+            "$ref": "#/schemas/TrackName"
+          },
+          "maxItems": 50,
+          "title": "Tracks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tracks"
+      ],
+      "title": "LookupRequest",
+      "type": "object"
+    },
+    "Manifest": {
+      "description": "What a container is and can do.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/schemas/Action"
+          },
+          "maxItems": 10,
+          "title": "Actions",
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "enum": [
+              "track.imported",
+              "lyrics.written"
+            ],
+            "type": "string"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "needs": {
+          "items": {
+            "enum": [
+              "llm",
+              "library",
+              "lyrics",
+              "files"
+            ],
+            "type": "string"
+          },
+          "title": "Needs",
+          "type": "array"
+        },
+        "protocol": {
+          "const": 1,
+          "title": "Protocol",
+          "type": "integer"
+        },
+        "settings": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "boolean": "#/schemas/BooleanField",
+                "number": "#/schemas/NumberField",
+                "select": "#/schemas/SelectField"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/schemas/BooleanField"
+              },
+              {
+                "$ref": "#/schemas/SelectField"
+              },
+              {
+                "$ref": "#/schemas/NumberField"
+              }
+            ]
+          },
+          "maxItems": 10,
+          "title": "Settings",
+          "type": "array"
+        },
+        "title": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Title",
+          "type": "object"
+        },
+        "version": {
+          "default": "",
+          "maxLength": 32,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol",
+        "name",
+        "title"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "NumberField": {
+      "description": "A whole number within limits, changed step by step.",
+      "properties": {
+        "default": {
+          "title": "Default",
+          "type": "integer"
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Label",
+          "type": "object"
+        },
+        "max": {
+          "title": "Max",
+          "type": "integer"
+        },
+        "min": {
+          "title": "Min",
+          "type": "integer"
+        },
+        "step": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Step",
+          "type": "integer"
+        },
+        "type": {
+          "const": "number",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "label",
+        "default",
+        "min",
+        "max"
+      ],
+      "title": "NumberField",
+      "type": "object"
+    },
+    "OpenPage": {
+      "description": "A page of the module in the Mini App.",
+      "properties": {
+        "path": {
+          "maxLength": 300,
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "OpenPage",
+      "type": "object"
+    },
+    "Option": {
+      "description": "One choice of a ``select`` setting.",
+      "properties": {
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Label",
+          "type": "object"
+        },
+        "value": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "PlayedTrack": {
+      "description": "A track of the library that was played lately.",
+      "properties": {
+        "album": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Album"
+        },
+        "artist": {
+          "title": "Artist",
+          "type": "string"
+        },
+        "played": {
+          "title": "Played",
+          "type": "string"
+        },
+        "plays": {
+          "title": "Plays",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artist",
+        "title",
+        "plays",
+        "played"
+      ],
+      "title": "PlayedTrack",
+      "type": "object"
+    },
+    "PlayedTracks": {
+      "description": "Answer of ``GET /api/v1/extension/library/played``, most played first.",
+      "properties": {
+        "tracks": {
+          "items": {
+            "$ref": "#/schemas/PlayedTrack"
+          },
+          "title": "Tracks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tracks"
+      ],
+      "title": "PlayedTracks",
+      "type": "object"
+    },
+    "PreviousResults": {
+      "description": "Results of the same user's earlier jobs of the action, newest first.",
+      "properties": {
+        "results": {
+          "items": {
+            "$ref": "#/schemas/Result"
+          },
+          "title": "Results",
+          "type": "array"
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "title": "PreviousResults",
+      "type": "object"
+    },
+    "Refusal": {
+      "description": "Body of a ``4xx`` to an action, or of a failed job, for the user.",
+      "properties": {
+        "message": {
+          "default": "",
+          "maxLength": 3500,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "title": "Refusal",
+      "type": "object"
+    },
+    "Result": {
+      "description": "What an action has done.",
+      "properties": {
+        "data": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "maxLength": 3500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        },
+        "open": {
+          "anyOf": [
+            {
+              "$ref": "#/schemas/OpenPage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Result",
+      "type": "object"
+    },
+    "SelectField": {
+      "description": "One of a few named values.",
+      "properties": {
+        "default": {
+          "title": "Default",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Label",
+          "type": "object"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/schemas/Option"
+          },
+          "maxItems": 8,
+          "minItems": 2,
+          "title": "Options",
+          "type": "array"
+        },
+        "type": {
+          "const": "select",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "label",
+        "default",
+        "options"
+      ],
+      "title": "SelectField",
+      "type": "object"
+    },
+    "SungLyrics": {
+      "description": "What is sung in a track (``needs: lyrics``).",
+      "properties": {
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/schemas/SungLyricsLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "title": "SungLyrics",
+      "type": "object"
+    },
+    "SungLyricsLine": {
+      "description": "A line of the original; without a time in plain lyrics.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Ms"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "SungLyricsLine",
+      "type": "object"
+    },
+    "Target": {
+      "description": "What the action is done to.",
+      "properties": {
+        "album": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Album"
+        },
+        "artist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artist"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "isrc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isrc"
+        },
+        "kind": {
+          "enum": [
+            "track",
+            "album",
+            "request"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "tracks": {
+          "items": {
+            "$ref": "#/schemas/TargetTrack"
+          },
+          "title": "Tracks",
+          "type": "array"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "TargetTrack": {
+      "description": "A track of a target or an event.",
+      "properties": {
+        "artist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artist"
+        },
+        "disc_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disc Number"
+        },
+        "isrc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isrc"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "lyrics": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lyrics"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "track_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Track Number"
+        }
+      },
+      "title": "TargetTrack",
+      "type": "object"
+    },
+    "TrackName": {
+      "description": "A track by its names.",
+      "properties": {
+        "artist": {
+          "maxLength": 300,
+          "title": "Artist",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 300,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artist",
+        "title"
+      ],
+      "title": "TrackName",
+      "type": "object"
+    },
+    "WordTime": {
+      "description": "A piece of a line that is lit up at once, with the space after it.",
+      "properties": {
+        "end_ms": {
+          "minimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 500,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_ms",
+        "end_ms",
+        "text"
+      ],
+      "title": "WordTime",
+      "type": "object"
+    },
+    "WordTimes": {
+      "description": "When every word of a track is sung (``needs: lyrics``).",
+      "properties": {
+        "duration_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/schemas/WordTimesLine"
+          },
+          "maxItems": 2000,
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "duration_ms",
+        "lines"
+      ],
+      "title": "WordTimes",
+      "type": "object"
+    },
+    "WordTimesLine": {
+      "description": "The words of a line; their texts together are the line.",
+      "properties": {
+        "time_ms": {
+          "minimum": 0,
+          "title": "Time Ms",
+          "type": "integer"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/schemas/WordTime"
+          },
+          "maxItems": 500,
+          "title": "Words",
+          "type": "array"
+        }
+      },
+      "required": [
+        "time_ms",
+        "words"
+      ],
+      "title": "WordTimesLine",
+      "type": "object"
+    }
+  },
+  "title": "Ownify remote extension protocol"
+}

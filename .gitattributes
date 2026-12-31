@@ -1,0 +1,7 @@
+# Shell scripts run inside Linux containers: keep LF on every checkout.
+*.sh text eol=lf
+# Interface texts: the same line ends in every image and checkout.
+*.ftl text eol=lf
+
+ownify text eol=lf
+*.cmd text eol=crlf

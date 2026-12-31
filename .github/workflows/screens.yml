@@ -1,0 +1,65 @@
+# Screenshots of the Mini App with the core alone and with the public modules
+# (the same list as in ci.yml): every screen is opened in a
+# browser with made-up answers and checked for cut-off text, overlapping
+# controls and console errors. A push looks at four languages, both themes and
+# three widths; the weekly run and a run by hand look at every language.
+# In a private repository, where the minutes of a runner are counted, a push
+# starts nothing.
+name: Screens
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screens-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    # no matrix value in the name: a skipped job would show the expression itself,
+    # and GitHub adds the edition to a job that runs
+    name: mini_app screens
+    if: ${{ !github.event.repository.private || contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [core, modules]
+    env:
+      OWNIFY_EXTENSIONS_DIR: /tmp/extensions
+      PUBLIC_MODULES: discovery karaoke metrics
+    # the browser comes with the image: its version is the one of
+    # @playwright/test in mini_app/package.json
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    defaults:
+      run:
+        working-directory: mini_app
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: The modules of this edition
+        working-directory: .
+        run: |
+          mkdir -p "$OWNIFY_EXTENSIONS_DIR"
+          if [ "${{ matrix.edition }}" = modules ]; then
+            for name in $PUBLIC_MODULES; do cp -r "extensions/$name" "$OWNIFY_EXTENSIONS_DIR/"; done
+          fi
+      - run: npm ci
+      - name: Open every screen
+        run: npm run e2e
+        env:
+          E2E_LOCALES: ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && 'all' || 'en,de,ru,ar' }}
+          E2E_WIDTHS: ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && '375' || '375,820,1280' }}
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: screens-${{ matrix.edition }}
+          path: mini_app/e2e-results
+          retention-days: 7

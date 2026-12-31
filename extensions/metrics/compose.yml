@@ -1,0 +1,83 @@
+# ────────────────────────────────────────────────────────────────────────────
+# Ownify — the module "metrics": Prometheus and Grafana
+#
+# Used together with the core file; in the root .env:
+#   COMPOSE_PATH_SEPARATOR=:
+#   COMPOSE_FILE=docker-compose.yml:extensions/metrics/compose.yml
+#   ENABLED_EXTENSIONS=metrics
+#   METRICS_TOKEN=<random>
+#   GRAFANA_ADMIN_PASSWORD=<yours>
+# (template: extensions/metrics/compose.env.example).
+#
+# Prometheus asks the backend for its numbers twice a minute and shares
+# `metrics-net` with it and Grafana only. Grafana is published on this host
+# alone (127.0.0.1); for another computer use an SSH tunnel or your own
+# reverse proxy. Both keep their data in volumes, not in ./data: the daily
+# backup does not hold it.
+# ────────────────────────────────────────────────────────────────────────────
+
+services:
+  backend:
+    environment:
+      - METRICS_TOKEN=${METRICS_TOKEN:?set METRICS_TOKEN in the root .env}
+    networks:
+      - metrics-net
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    # the configuration reads the token from a file only
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        umask 077
+        printf '%s' "$$METRICS_TOKEN" > /tmp/metrics-token
+        exec /bin/prometheus \
+          --config.file=/etc/prometheus/prometheus.yml \
+          --storage.tsdb.path=/prometheus \
+          --storage.tsdb.retention.time="$$METRICS_RETENTION"
+    environment:
+      - METRICS_TOKEN=${METRICS_TOKEN:?set METRICS_TOKEN in the root .env}
+      - METRICS_RETENTION=${METRICS_RETENTION:-90d}
+    expose:
+      - "9090"
+    volumes:
+      - ./extensions/metrics/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - metrics-net
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      # counts when the volume is created; later change it in Grafana
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in the root .env}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_ANALYTICS_REPORTING_ENABLED=false
+      - GF_ANALYTICS_CHECK_FOR_UPDATES=false
+      - GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES=false
+      - GF_PLUGINS_PREINSTALL_DISABLED=true
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/dashboards/ownify.json
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./extensions/metrics/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./extensions/metrics/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks:
+      - metrics-net
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  metrics-net:
+    driver: bridge

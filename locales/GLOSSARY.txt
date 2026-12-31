@@ -1,0 +1,63 @@
+Glossary of the interface texts
+===============================
+
+English (locales/en) is the source of every text. A translation follows the
+terms below and the comments above each message (lines starting with "#").
+
+Never translated
+----------------
+Ownify, Navidrome, Telegram, Mini App, ReplayGain, FLAC and other format names,
+command names (/scan), values in <code>…</code> that are typed as they are
+("force", "lang:xx").
+
+Terms                    English meaning                             Russian
+-----                    ---------------                             -------
+library                  the user's own collection of music files    библиотека
+track                    one recording, a file of the library        трек
+album                    a release with its tracks                   альбом
+artist                   performer                                   исполнитель
+playlist                 a list of tracks                            плейлист
+lyrics                   the words of a song                         текст, тексты песен
+synced lyrics            lyrics with a time for every line           синхронизированный текст
+original                 lyrics in the language of the song          оригинал
+translation              lyrics in the user's language               перевод
+request                  one job Ownify does for the user            запрос
+queue                    requests that are not finished              очередь
+history                  requests that are finished                  история
+scan                     looking for new folders in the library      сканирование
+settings                 the user's own choices                      настройки
+
+Style
+-----
+Plain, friendly and short, as a well-made app of that country speaks: not
+word for word from English, no officialese. Sentence case, no full stop in
+buttons and titles. Use the quotation marks and the punctuation of the language.
+Numbers and names come in through placeholders: a sentence must work with any
+of them, so build it to need no gender or case of an inserted name.
+
+How the user is addressed:
+
+ru       "вы" in lower case, better no pronoun at all
+uk       "ви" in lower case, better no pronoun at all
+es       tú
+de       du
+fr       vous
+pt-BR    você
+it       tu
+tr       siz (-in / -iniz), better no pronoun at all
+pl       impersonal or ty, never Pan / Pani
+ja       です / ます, no pronoun; buttons are nouns or plain verbs
+zh-Hans  你, better no pronoun at all
+ko       해요체, no pronoun; buttons are nouns
+ar       Modern Standard Arabic, masculine singular as neutral, or verbal nouns
+hi       आप
+id       Anda, better no pronoun at all
+vi       bạn, better no pronoun at all
+
+Lengths
+-------
+scripts/check_catalogs.py holds the limits of buttons and commands. Besides:
+the five "nav-…" words stand under small icons, 72 px wide each, so take the
+shortest word people know (about 10 Latin letters); "…-chip-…",
+"request-status-…", "quality-…" and "cover-…" are small labels of one or two
+words.

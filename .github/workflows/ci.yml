@@ -1,0 +1,258 @@
+# Continuous integration: every check on every push and pull request, in two
+# editions — the core alone (an empty folder stands in for extensions/) and
+# the core with the public modules, which is what the released images hold.
+# No secrets, no running stack — the same commands work locally.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # the module folders builds and test runs see: empty for the core alone
+  EXTENSIONS: /tmp/extensions
+  # the modules of the released images (release.yml), separated by spaces
+  PUBLIC_MODULES: discovery karaoke metrics
+
+jobs:
+  backend:
+    name: backend tests (${{ matrix.edition }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [core, modules]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/setup-buildx-action@c47758b77c9736f4b2ef4073d4d51994fabfe349 # v3.7.1
+      - name: The modules of this edition
+        run: |
+          mkdir -p "$EXTENSIONS"
+          if [ "${{ matrix.edition }}" = modules ]; then
+            for name in $PUBLIC_MODULES; do cp -r "extensions/$name" "$EXTENSIONS/"; done
+          fi
+      - name: Build the test image
+        uses: docker/build-push-action@4f58ea79222b3b9dc2c8bbdd6debcef730109a75 # v6.9.0
+        with:
+          context: ./backend
+          build-contexts: extensions=${{ env.EXTENSIONS }}
+          target: test
+          tags: ownify-backend-test
+          load: true
+          cache-from: type=gha,scope=backend-${{ matrix.edition }}
+          cache-to: type=gha,mode=max,scope=backend-${{ matrix.edition }}
+      - name: Run the suite
+        run: >-
+          docker run --rm -e HOME=/tmp
+          -v "$PWD/backend/app:/app/app:ro"
+          -v "$PWD/backend/tests:/app/tests:ro"
+          -v "$EXTENSIONS:/app/extensions:ro"
+          -v "$PWD/backend/alembic:/app/alembic:ro"
+          -v "$PWD/contracts:/app/contracts:ro"
+          ownify-backend-test python -m pytest -q -p no:cacheprovider
+
+  postgres:
+    name: backend tests on PostgreSQL (core)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_USER: ownify
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U ownify"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/setup-buildx-action@c47758b77c9736f4b2ef4073d4d51994fabfe349 # v3.7.1
+      - name: No modules
+        run: mkdir -p "$EXTENSIONS"
+      - name: Build the test image
+        uses: docker/build-push-action@4f58ea79222b3b9dc2c8bbdd6debcef730109a75 # v6.9.0
+        with:
+          context: ./backend
+          build-contexts: extensions=${{ env.EXTENSIONS }}
+          target: test
+          tags: ownify-backend-test
+          load: true
+          cache-from: type=gha,scope=backend-core
+      - name: Run the suite with every database on the server
+        run: >-
+          docker run --rm --network host -e HOME=/tmp
+          -e TEST_DATABASE_URL=postgresql://ownify:test@127.0.0.1:5432/ownify
+          -v "$PWD/backend/app:/app/app:ro"
+          -v "$PWD/backend/tests:/app/tests:ro"
+          -v "$EXTENSIONS:/app/extensions:ro"
+          -v "$PWD/backend/alembic:/app/alembic:ro"
+          -v "$PWD/contracts:/app/contracts:ro"
+          ownify-backend-test
+          python -m pytest -q -p tests.postgres_databases -p no:cacheprovider
+
+  tg_bot:
+    name: tg_bot tests (${{ matrix.edition }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [core, modules]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/setup-buildx-action@c47758b77c9736f4b2ef4073d4d51994fabfe349 # v3.7.1
+      - name: The modules of this edition
+        run: |
+          mkdir -p "$EXTENSIONS"
+          if [ "${{ matrix.edition }}" = modules ]; then
+            for name in $PUBLIC_MODULES; do cp -r "extensions/$name" "$EXTENSIONS/"; done
+          fi
+      - name: Build the test image
+        uses: docker/build-push-action@4f58ea79222b3b9dc2c8bbdd6debcef730109a75 # v6.9.0
+        with:
+          context: ./tg_bot
+          build-contexts: |
+            extensions=${{ env.EXTENSIONS }}
+            locales=./locales
+          target: test
+          tags: ownify-tgbot-test
+          load: true
+          cache-from: type=gha,scope=tgbot-${{ matrix.edition }}
+          cache-to: type=gha,mode=max,scope=tgbot-${{ matrix.edition }}
+      - name: Run the suite
+        run: >-
+          docker run --rm -e HOME=/tmp
+          -v "$PWD/tg_bot/app:/app/app:ro"
+          -v "$PWD/tg_bot/tests:/app/tests:ro"
+          -v "$EXTENSIONS:/app/extensions:ro"
+          -v "$PWD/locales:/app/locales:ro"
+          -v "$PWD/contracts:/app/contracts:ro"
+          ownify-tgbot-test python -m pytest -q -p no:cacheprovider
+
+  containers:
+    name: tests of the container of ${{ matrix.module }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [discovery, karaoke]
+    env:
+      SERVICE: extensions/${{ matrix.module }}/services/${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/setup-buildx-action@c47758b77c9736f4b2ef4073d4d51994fabfe349 # v3.7.1
+      - name: Build the test image
+        uses: docker/build-push-action@4f58ea79222b3b9dc2c8bbdd6debcef730109a75 # v6.9.0
+        with:
+          context: ${{ env.SERVICE }}
+          target: test
+          tags: ownify-container-test
+          load: true
+          cache-from: type=gha,scope=container-${{ matrix.module }}
+          cache-to: type=gha,mode=max,scope=container-${{ matrix.module }}
+      - name: Run the suite
+        run: >-
+          docker run --rm -e HOME=/tmp
+          -v "$PWD/$SERVICE/app:/app/app:ro"
+          -v "$PWD/$SERVICE/tests:/app/tests:ro"
+          -v "$PWD/contracts:/app/contracts:ro"
+          ownify-container-test python -m pytest -q -p no:cacheprovider
+
+  lint:
+    name: ruff
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Install the pinned ruff
+        run: pip install "$(grep -E '^ruff==' backend/requirements-dev.txt)"
+      - name: ruff check
+        run: ruff check backend tg_bot extensions installer scripts e2e
+      - name: ruff format --check
+        run: ruff format --check backend tg_bot extensions installer scripts e2e
+
+  installer:
+    name: wizard tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # the oldest Python the wizard promises, and a new one
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the suite
+        run: python -m unittest discover -s installer/tests -t .
+      - name: The starter
+        run: ./ownify --help
+
+  mini_app:
+    name: mini_app build and tests (${{ matrix.edition }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [core, modules]
+    defaults:
+      run:
+        working-directory: mini_app
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mini_app/package-lock.json
+      - name: The modules of this edition
+        working-directory: .
+        run: |
+          mkdir -p "$EXTENSIONS"
+          if [ "${{ matrix.edition }}" = modules ]; then
+            for name in $PUBLIC_MODULES; do cp -r "extensions/$name" "$EXTENSIONS/"; done
+          fi
+      - run: npm ci
+      - name: collect the module parts, tsc -b && vite build
+        run: OWNIFY_EXTENSIONS_DIR="$EXTENSIONS" npm run build
+      - name: vitest
+        run: OWNIFY_EXTENSIONS_DIR="$EXTENSIONS" npm test
+      - name: Feature boundaries
+        working-directory: .
+        run: python3 scripts/check_feature_imports.py
+      - name: Colours and directions
+        working-directory: .
+        run: python3 scripts/check_logical_css.py
+
+  docs:
+    name: documentation checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Install the pinned Fluent parser
+        run: pip install "$(grep -E '^fluent.syntax==' tg_bot/requirements.txt)"
+      - name: Tests of the checks
+        run: python -m unittest discover -s scripts
+      # an untranslated text is a warning on a branch and an error on main
+      - name: Text catalogs, the core alone and with the public modules
+        run: |
+          mkdir -p "$EXTENSIONS"
+          python scripts/check_catalogs.py --extensions "$EXTENSIONS" ${STRICT:+"$STRICT"}
+          for name in $PUBLIC_MODULES; do cp -r "extensions/$name" "$EXTENSIONS/"; done
+          python scripts/check_catalogs.py --extensions "$EXTENSIONS" ${STRICT:+"$STRICT"}
+        env:
+          STRICT: ${{ (github.ref == 'refs/heads/main' || github.base_ref == 'main') && '--strict' || '' }}
+      - name: Links, settings, translations
+        run: python scripts/check_docs.py

@@ -1,0 +1,26 @@
+node_modules/
+
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+.vite/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# copies of the module folders' Mini App parts (scripts/collect-extensions.mjs)
+src/extensions/*/
+src/extensions/modules.css
+# copies of the text catalogs (the same script)
+src/locales/
+
+# the screenshot pass
+e2e-results/

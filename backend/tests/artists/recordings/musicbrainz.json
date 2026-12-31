@@ -1,0 +1,345 @@
+{
+ "_note": "MusicBrainz answers of 2026-12-24, trimmed to the fields that are read",
+ "artists": {
+  "Кино": [
+   {
+    "id": "064db6e8-fdfb-4acb-a327-fc2de75b37de",
+    "score": 100,
+    "name": "Кино",
+    "sort-name": "Kino",
+    "disambiguation": "Soviet rock band active in 1980s",
+    "country": "RU",
+    "aliases": [
+     {
+      "name": "Абсолютное кино"
+     },
+     {
+      "name": "Kino"
+     },
+     {
+      "name": "Кіно"
+     },
+     {
+      "name": "Кино"
+     },
+     {
+      "name": "Gruppa Kino"
+     },
+     {
+      "name": "Êèíî"
+     }
+    ]
+   },
+   {
+    "id": "e9c9406f-20dc-4c10-a4c7-e7bedc7fc28e",
+    "score": 54,
+    "name": "Симфоническое Кино",
+    "sort-name": "Simfonicheskoe Kino",
+    "country": "RU",
+    "aliases": [
+     {
+      "name": "Simfonicheskoe Kino"
+     }
+    ]
+   },
+   {
+    "id": "228ebc0c-5294-4c6f-ba73-531479ae10a0",
+    "score": 52,
+    "name": "Кино ФРГ",
+    "sort-name": "Кино ФРГ"
+   },
+   {
+    "id": "50552751-18f8-47d6-b1c4-15dd516d9ae4",
+    "score": 52,
+    "name": "Чёрное кино",
+    "sort-name": "Чёрное кино"
+   },
+   {
+    "id": "cc1c7695-4db1-44c5-b1e6-a04febb66c4d",
+    "score": 49,
+    "name": "Музыканты Группы \"Кино\"",
+    "sort-name": "Музыканты Группы \"Кино\"",
+    "country": "RU"
+   }
+  ],
+  "Molchat Doma": [
+   {
+    "id": "11bcbbf4-1252-496a-b747-06942f3d76db",
+    "score": 100,
+    "name": "Молчат Дома",
+    "sort-name": "Molchat Doma",
+    "country": "BY",
+    "aliases": [
+     {
+      "name": "房子是寂静的"
+     },
+     {
+      "name": "Молчат Дома"
+     },
+     {
+      "name": "Molchat Doma"
+     },
+     {
+      "name": "Molchat Doma"
+     }
+    ]
+   }
+  ]
+ },
+ "releases": {
+  "064db6e8-fdfb-4acb-a327-fc2de75b37de": {
+   "release-group-count": 15,
+   "release-groups": [
+    {
+     "id": "03deea60-202d-4c87-b6e2-99d49ecff4b6",
+     "title": "Полное собрание сочинений, mp3 коллекция в XI томах",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "2008"
+    },
+    {
+     "id": "059edf98-dd1e-4b32-a6f2-04b6b81fbf8e",
+     "title": "Концерт на II фестивале Ленинградского рок-клуба (20 мая 1984г.)",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Live"
+     ],
+     "first-release-date": "1984-05-20"
+    },
+    {
+     "id": "07e2c48e-2b2f-42ea-9617-b22b9f687add",
+     "title": "Live. 1988-1990",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Live"
+     ],
+     "first-release-date": "2003"
+    },
+    {
+     "id": "0b4be534-14e1-4380-bf96-02701e1b43c2",
+     "title": "Первые записи. «Гарин и гиперболоиды»",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Live"
+     ],
+     "first-release-date": "2002"
+    },
+    {
+     "id": "0ec8fe43-bc23-4b89-921d-e080ba9b2981",
+     "title": "Легенды русского рока",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "1996"
+    },
+    {
+     "id": "19e1af1c-1374-3c3d-93db-1a058a9f2efb",
+     "title": "История этого мира",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "2000"
+    },
+    {
+     "id": "1c7557a0-ce8d-4158-94b6-6cfd70620ed3",
+     "title": "The Best Of",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "1999"
+    },
+    {
+     "id": "22c6bc45-74bb-439f-b1d7-1d5423d1440d",
+     "title": "Энциклопедия российского рока. Диск 2",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "2005"
+    },
+    {
+     "id": "31447c4a-fcc2-3ede-8ab7-83e4d159d05f",
+     "title": "Grand Collection",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "2001"
+    },
+    {
+     "id": "3357c239-ca5c-34c0-82fd-98cd45b4bea2",
+     "title": "Концерт в рок-клубе",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Live"
+     ],
+     "first-release-date": "1996"
+    },
+    {
+     "id": "380716f7-e43f-326f-ae4e-f94795b1839a",
+     "title": "Легенды русского рока. Выпуск 2",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "1998"
+    },
+    {
+     "id": "434837dc-fd44-3d55-b8be-f886a7e20560",
+     "title": "Начальник Камчатки",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "1984"
+    },
+    {
+     "id": "47d38327-c1f9-37b0-9524-4890bb24a2a1",
+     "title": "Это не любовь...",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "1985"
+    },
+    {
+     "id": "4dac3862-4555-3956-bbcf-e06e74b34ffc",
+     "title": "Ночь",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "1986"
+    },
+    {
+     "id": "4dd11087-468c-4614-8a0b-6510abb402ae",
+     "title": "Лето (Песня для Цоя)",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Compilation"
+     ],
+     "first-release-date": "2018-06-07"
+    }
+   ]
+  },
+  "11bcbbf4-1252-496a-b747-06942f3d76db": {
+   "release-group-count": 15,
+   "release-groups": [
+    {
+     "id": "1dd71939-0f1f-4499-bd72-9859781e1b07",
+     "title": "С крыш наших домов",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "2017-09-01"
+    },
+    {
+     "id": "1e1a5a81-0a50-43cb-83d1-6e4928be14cf",
+     "title": "Belaya Polosa Remixes",
+     "primary-type": "Album",
+     "secondary-types": [
+      "Remix"
+     ],
+     "first-release-date": "2025-08-22"
+    },
+    {
+     "id": "39eeb2c8-5694-4b1f-8994-ab8226e4f471",
+     "title": "Звезды",
+     "primary-type": "Single",
+     "secondary-types": [],
+     "first-release-date": "2019-09-13"
+    },
+    {
+     "id": "40106f4f-d3a9-4dfc-aa35-811362ff5925",
+     "title": "По краю острова",
+     "primary-type": "Single",
+     "secondary-types": [],
+     "first-release-date": "2019-09-24"
+    },
+    {
+     "id": "4950e3aa-d5b0-47c1-90fc-83bbeca2511e",
+     "title": "Ты же не знаешь кто я / Ty zhe ne znaesh kto ya",
+     "primary-type": "Single",
+     "secondary-types": [],
+     "first-release-date": "2024-07-16"
+    },
+    {
+     "id": "5233eeb8-b78c-4ac0-af9e-af8ed714042d",
+     "title": "Live at Panorama Hotel",
+     "primary-type": "EP",
+     "secondary-types": [
+      "Live"
+     ],
+     "first-release-date": "2025-01-10"
+    },
+    {
+     "id": "5a5f8827-5fd0-4844-8305-38a18edd43b0",
+     "title": "Belaya Polosa (The Crystal Method x Future Funk Squad remix)",
+     "primary-type": "Single",
+     "secondary-types": [
+      "Remix"
+     ],
+     "first-release-date": "2025-05-21"
+    },
+    {
+     "id": "713a91f9-a1ff-4e64-b0cd-c93c8e31958c",
+     "title": "Monument",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "2020-11-13"
+    },
+    {
+     "id": "7c6f5e52-1bf4-41ca-a88e-a16c8f22bdb8",
+     "title": "Son (Juno Reactor remix)",
+     "primary-type": "Single",
+     "secondary-types": [
+      "Remix"
+     ],
+     "first-release-date": "2025-06-26"
+    },
+    {
+     "id": "7ca78bd4-73a3-4a3e-b9d4-798222cf187e",
+     "title": "Ty zhe ne znaesh (The Bug remix)",
+     "primary-type": "Single",
+     "secondary-types": [
+      "Remix"
+     ],
+     "first-release-date": "2025-07-30"
+    },
+    {
+     "id": "883d863b-4ac6-423d-9938-1eb325d48a31",
+     "title": "Kommersanty",
+     "primary-type": "Single",
+     "secondary-types": [],
+     "first-release-date": "2017-07-24"
+    },
+    {
+     "id": "91843e1b-bce3-47b1-a756-8dd9817bdabc",
+     "title": "Этажи",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "2018-09-07"
+    },
+    {
+     "id": "974530c5-49e0-41d5-aac9-2e4842e726cb",
+     "title": "Сон / Son",
+     "primary-type": "Single",
+     "secondary-types": [],
+     "first-release-date": "2024-06-11"
+    },
+    {
+     "id": "b1ed6c71-a478-4dc4-bd11-16c4722c059c",
+     "title": "Белая полоса / Belaya polosa",
+     "primary-type": "Single",
+     "secondary-types": [],
+     "first-release-date": "2024-08-07"
+    },
+    {
+     "id": "c1b265b4-e613-40cf-a6db-33912936b398",
+     "title": "Belaya Polosa",
+     "primary-type": "Album",
+     "secondary-types": [],
+     "first-release-date": "2024-09-06"
+    }
+   ]
+  }
+ }
+}

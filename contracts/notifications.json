@@ -1,0 +1,714 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ownify notification payloads (POST /internal/notify)",
+  "description": "One JSON Schema per notification type for the `payload` of the envelope {type, request_id, telegram_user_id, payload}; `locale` is the language of the recipient and `silent` sends without a sound. Written by hand: change it together with TgNotifier (backend) and the renderers (tg_bot). A module's fragment (`extensions/<name>/contracts/notifications.json`) adds its types and fields; the checks merge them. The backend validates every payload it sends; the bot rejects fixtures with fields the contract does not have.",
+  "notifications": {
+    "disk_low": {
+      "description": "Little space is left on the disk of the library: once to the owner of the server, again only after there was room. No request belongs to it: request_id is storage:disk.",
+      "type": "object",
+      "properties": {
+        "free_bytes": {
+          "type": "integer"
+        },
+        "total_bytes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "free_bytes",
+        "total_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "extension_job_finished": {
+      "description": "An action of a module's container ended: started in the bot, or one that always tells. `request_id` is `job:<id>`, not a request; `reply_to_message_id` is the card whose button started it. `message` is the container's text in the user's language.",
+      "type": "object",
+      "properties": {
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extension": {
+          "type": "string"
+        },
+        "message": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "open_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reply_to_message_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "done",
+            "failed"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error_code",
+        "extension",
+        "message",
+        "open_path",
+        "reply_to_message_id",
+        "state",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "inbox_import_completed": {
+      "description": "An import of the inbox is over: what is in the library now, how many files were left out and why it stopped, if it did. The files left are named by the Mini App. No request belongs to it: request_id is inbox:import.",
+      "type": "object",
+      "properties": {
+        "stopped": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "cancelled",
+            "disk_full",
+            "failed"
+          ]
+        },
+        "albums": {
+          "type": "integer"
+        },
+        "singles": {
+          "type": "integer"
+        },
+        "tracks": {
+          "type": "integer"
+        },
+        "present": {
+          "type": "integer"
+        },
+        "left": {
+          "type": "integer"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "artist_name": {
+                "type": "string"
+              },
+              "album_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "artist_name",
+              "album_name"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "stopped",
+        "albums",
+        "singles",
+        "tracks",
+        "present",
+        "left",
+        "names"
+      ],
+      "additionalProperties": false
+    },
+    "library_scan_completed": {
+      "description": "A library scan finished: how many folders became requests (and which, up to 10), how many are still being copied.",
+      "type": "object",
+      "properties": {
+        "albums": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "album_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "artist_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "album_name",
+              "artist_name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "registered": {
+          "type": "integer"
+        },
+        "settling": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "albums",
+        "registered",
+        "settling"
+      ],
+      "additionalProperties": false
+    },
+    "library_scan_finished": {
+      "description": "Every silent request of a library scan (more than five folders) is done: how many folders, how many of them failed.",
+      "type": "object",
+      "properties": {
+        "failed": {
+          "type": "integer"
+        },
+        "registered": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "failed",
+        "registered"
+      ],
+      "additionalProperties": false
+    },
+    "llm_budget": {
+      "description": "The language model cost most of the daily budget, or all of it: to every administrator, once a day for each `percent`. At 100 nothing is translated until the next day. No request belongs to it: request_id is llm:budget.",
+      "type": "object",
+      "properties": {
+        "percent": {
+          "type": "integer",
+          "enum": [
+            80,
+            100
+          ]
+        },
+        "spent_usd": {
+          "type": "number"
+        },
+        "budget_usd": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "percent",
+        "spent_usd",
+        "budget_usd"
+      ],
+      "additionalProperties": false
+    },
+    "lyrics_completed": {
+      "description": "The lyrics pipeline finished an album run.",
+      "type": "object",
+      "properties": {
+        "album_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artist_known": {
+          "type": "boolean",
+          "description": "There is something to tell about the artist: the summary offers the artist card."
+        },
+        "artist_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_quality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimate": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "What the translation of one of the untranslated tracks is likely to take (`cost_usd` is null without prices); null when nothing is left to translate.",
+          "properties": {
+            "calls": {
+              "type": "number"
+            },
+            "tokens": {
+              "type": "number"
+            },
+            "cost_usd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "calls",
+            "tokens",
+            "cost_usd"
+          ],
+          "additionalProperties": false
+        },
+        "failed_tracks": {
+          "type": "integer"
+        },
+        "instrumental_tracks": {
+          "type": "integer"
+        },
+        "lossy": {
+          "type": "boolean"
+        },
+        "low_quality_tracks": {
+          "type": "integer"
+        },
+        "missing_tracks": {
+          "type": "integer"
+        },
+        "not_found_tracks": {
+          "type": "integer"
+        },
+        "plain_tracks": {
+          "type": "integer"
+        },
+        "retranslate": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "synced_tracks": {
+          "type": "integer"
+        },
+        "telegram_chat_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "telegram_message_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "total_tracks": {
+          "type": "integer"
+        },
+        "track_title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title of the requested track for a track request (the card names it instead of the album); absent for album requests."
+        },
+        "translated_tracks": {
+          "type": "integer"
+        },
+        "translation_available": {
+          "type": "boolean"
+        },
+        "untranslated_tracks": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "album_name",
+        "artist_name",
+        "failed_tracks",
+        "instrumental_tracks",
+        "low_quality_tracks",
+        "missing_tracks",
+        "not_found_tracks",
+        "plain_tracks",
+        "retranslate",
+        "status",
+        "synced_tracks",
+        "telegram_chat_id",
+        "telegram_message_id",
+        "total_tracks",
+        "translated_tracks",
+        "translation_available",
+        "untranslated_tracks"
+      ],
+      "additionalProperties": false
+    },
+    "lyrics_started": {
+      "description": "The lyrics pipeline started for a request.",
+      "type": "object",
+      "properties": {
+        "album_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artist_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "telegram_chat_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "telegram_message_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "total_tracks": {
+          "type": "integer"
+        },
+        "track_title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title of the requested track for a track request (the card names it instead of the album); absent for album requests."
+        }
+      },
+      "required": [
+        "album_name",
+        "artist_name",
+        "telegram_chat_id",
+        "telegram_message_id",
+        "total_tracks"
+      ],
+      "additionalProperties": false
+    },
+    "lyrics_track_retried": {
+      "description": "The lyrics pipeline finished a run for one track.",
+      "type": "object",
+      "properties": {
+        "album_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artist_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lyrics_status": {
+          "type": "string"
+        },
+        "retranslate": {
+          "type": "boolean"
+        },
+        "telegram_chat_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "telegram_message_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "track_number": {
+          "type": "integer"
+        },
+        "track_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "album_name",
+        "artist_name",
+        "lyrics_status",
+        "retranslate",
+        "telegram_chat_id",
+        "telegram_message_id",
+        "track_number",
+        "track_title"
+      ],
+      "additionalProperties": false
+    },
+    "night_summary": {
+      "description": "What waited for the end of a person's quiet hours, the oldest first: the last message of each request, at most 20, and how many `more` there were. No request belongs to it: request_id is `night_summary`.",
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payload": {
+                "type": "object"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "payload",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "more": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "messages",
+        "more"
+      ],
+      "additionalProperties": false
+    },
+    "request_failed": {
+      "description": "A request failed at `stage`: `error` is English, `error_code` with `error_params` the problem code the bot shows a text for.",
+      "type": "object",
+      "properties": {
+        "album_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artist_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "can_retry": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": "string"
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error_params": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "stage": {
+          "type": "string"
+        },
+        "telegram_chat_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "telegram_message_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "track_title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Title of the requested track for a track request (the card names it instead of the album); absent for album requests."
+        }
+      },
+      "required": [
+        "album_name",
+        "artist_name",
+        "error",
+        "error_code",
+        "error_params",
+        "stage",
+        "telegram_chat_id",
+        "telegram_message_id"
+      ],
+      "additionalProperties": false
+    },
+    "service_degraded": {
+      "description": "A watched check failed twice in a row: to every administrator, once until it works again. The name shown is `label`, or the text of `check` (of the module `extension`); `code` with `params` is a problem code. No request belongs to it: request_id is check:<name>.",
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extension": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "check",
+        "label",
+        "extension",
+        "code",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "service_recovered": {
+      "description": "What `service_degraded` told of works again, after `minutes`.",
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extension": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minutes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "check",
+        "label",
+        "extension",
+        "minutes"
+      ],
+      "additionalProperties": false
+    },
+    "silence_found": {
+      "description": "Tracks of a request with long silence at an end, asked about once: trim it or leave it. `tracks` has the first ten of `count`.",
+      "type": "object",
+      "properties": {
+        "artist_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "album_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": "integer"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "leading_ms": {
+                "type": "integer"
+              },
+              "trailing_ms": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title",
+              "leading_ms",
+              "trailing_ms"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "artist_name",
+        "album_name",
+        "count",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    "weekly_album": {
+      "description": "The album of the week. No request belongs to it: request_id is weekly:<ISO week>, and there are no card coordinates.",
+      "type": "object",
+      "properties": {
+        "album_id": {
+          "type": "string"
+        },
+        "album_name": {
+          "type": "string"
+        },
+        "artist_name": {
+          "type": "string"
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "album_id",
+        "album_name",
+        "artist_name",
+        "year"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

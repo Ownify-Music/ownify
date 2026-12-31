@@ -1,0 +1,171 @@
+# Releases: on a tag vX.Y.Z, multi-arch images (amd64, arm64) of backend,
+# tg_bot, mini_app (all with the public modules inside, switched on by
+# ENABLED_EXTENSIONS) and of the modules' containers go to GHCR and Docker Hub
+# once the end-to-end tests pass,
+# and a GitHub Release gets the
+# version's section of CHANGELOG.md followed by CHANGELOG.ru.md. Nothing is
+# published unless the repository variable PUBLISH_RELEASES is "true": without
+# it (a fork, any other copy) the workflow only checks the notes and builds the
+# images. Docker Hub is used when the variable DOCKERHUB_USERNAME is set (its
+# token is the secret DOCKERHUB_TOKEN); GHCR needs only the built-in token.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PUBLISH: ${{ vars.PUBLISH_RELEASES == 'true' }}
+  # the modules inside the images, separated by spaces (the list of ci.yml)
+  PUBLIC_MODULES: discovery karaoke metrics
+
+jobs:
+  notes:
+    name: release notes
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # the tag before this one
+          fetch-depth: 0
+      - name: The tag has a dated section in both CHANGELOGs
+        run: python3 scripts/changelog_section.py "$GITHUB_REF_NAME"
+      - name: It tells how to upgrade, where that takes more than new images
+        run: |
+          before="$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_REF_NAME^" || true)"
+          if [ -n "$before" ]; then
+            git worktree add /tmp/before "$before"
+            python3 scripts/check_upgrade_notes.py /tmp/before "$GITHUB_REF_NAME"
+          fi
+
+  e2e:
+    needs: notes
+    uses: ./.github/workflows/e2e.yml
+
+  images:
+    name: ${{ matrix.service }} image
+    needs: [notes, e2e]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - service: backend
+            context: ./backend
+            description: Ownify backend - library registration, lyrics, translation, ReplayGain
+          - service: tg_bot
+            context: ./tg_bot
+            description: Ownify Telegram bot
+          - service: mini_app
+            context: ./mini_app
+            description: Ownify Telegram Mini App
+          - service: discovery
+            context: ./extensions/discovery/services/discovery
+            description: Ownify Radar - suggests tracks the library does not have
+          - service: karaoke
+            context: ./extensions/karaoke/services/karaoke
+            description: Ownify karaoke - times of words, and tracks without the voice
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: The public modules
+        run: |
+          mkdir -p /tmp/extensions
+          for name in $PUBLIC_MODULES; do cp -r "extensions/$name" /tmp/extensions/; done
+      - name: Image names
+        id: names
+        env:
+          OWNER: ${{ github.repository_owner }}
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          SERVICE: ${{ matrix.service }}
+        run: |
+          {
+            echo "images<<NAMES"
+            echo "ghcr.io/${OWNER,,}/ownify-$SERVICE"
+            if [ -n "$DOCKERHUB_USERNAME" ]; then
+              echo "docker.io/${DOCKERHUB_USERNAME,,}/ownify-$SERVICE"
+            fi
+            echo "NAMES"
+          } >> "$GITHUB_OUTPUT"
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@369eb591f429131d6889c46b94e711f089e6ca96 # v5.6.1
+        env:
+          DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
+        with:
+          images: ${{ steps.names.outputs.images }}
+          flavor: latest=false
+          # X.Y.Z, X.Y and latest; X only from 1.0.0 on
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}},enable=${{ !startsWith(github.ref_name, 'v0.') }}
+            type=raw,value=latest
+          labels: |
+            org.opencontainers.image.title=ownify-${{ matrix.service }}
+            org.opencontainers.image.description=${{ matrix.description }}
+            org.opencontainers.image.licenses=GPL-3.0-or-later
+          annotations: |
+            org.opencontainers.image.title=ownify-${{ matrix.service }}
+            org.opencontainers.image.description=${{ matrix.description }}
+            org.opencontainers.image.licenses=GPL-3.0-or-later
+      - uses: docker/setup-qemu-action@49b3bc8e6bdd4a60e6116a5414239cba5943d3cf # v3.2.0
+      - uses: docker/setup-buildx-action@c47758b77c9736f4b2ef4073d4d51994fabfe349 # v3.7.1
+      - name: Log in to GHCR
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@9780b0c442fbb1117ed29e0efdff1e18412f7567 # v3.3.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log in to Docker Hub
+        if: env.PUBLISH == 'true' && vars.DOCKERHUB_USERNAME != ''
+        uses: docker/login-action@9780b0c442fbb1117ed29e0efdff1e18412f7567 # v3.3.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build, and push when publishing
+        uses: docker/build-push-action@4f58ea79222b3b9dc2c8bbdd6debcef730109a75 # v6.9.0
+        with:
+          context: ${{ matrix.context }}
+          build-contexts: |
+            extensions=/tmp/extensions
+            locales=./locales
+          platforms: linux/amd64,linux/arm64
+          push: ${{ env.PUBLISH == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          cache-from: type=gha,scope=release-${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=release-${{ matrix.service }}
+
+  github-release:
+    name: GitHub Release
+    needs: images
+    if: vars.PUBLISH_RELEASES == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Release notes from both CHANGELOGs
+        run: python3 scripts/changelog_section.py "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          --verify-tag
+          --title "Ownify ${GITHUB_REF_NAME#v}"
+          --notes-file "$RUNNER_TEMP/notes.md"

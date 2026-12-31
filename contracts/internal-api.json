@@ -1,0 +1,5031 @@
+{
+  "components": {
+    "schemas": {
+      "AccessResponse": {
+        "description": "Who may use the server, for the bot.",
+        "properties": {
+          "admins": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Admins",
+            "type": "array"
+          },
+          "users": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Users",
+            "type": "array"
+          }
+        },
+        "required": [
+          "users",
+          "admins"
+        ],
+        "title": "AccessResponse",
+        "type": "object"
+      },
+      "ActingUser": {
+        "description": "Who asks for it.",
+        "properties": {
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "telegram_user_id"
+        ],
+        "title": "ActingUser",
+        "type": "object"
+      },
+      "ActionStart": {
+        "additionalProperties": false,
+        "description": "Body of the bot's start of an action.",
+        "properties": {
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActionTarget"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "telegram_user_id"
+        ],
+        "title": "ActionStart",
+        "type": "object"
+      },
+      "ActionTarget": {
+        "additionalProperties": false,
+        "description": "What an action is done to.",
+        "properties": {
+          "id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "track",
+              "album",
+              "request"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "ActionTarget",
+        "type": "object"
+      },
+      "ArtistBiographyResponse": {
+        "description": "The introduction of a Wikipedia article.",
+        "properties": {
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "license": {
+            "title": "License",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "language",
+          "url",
+          "license"
+        ],
+        "title": "ArtistBiographyResponse",
+        "type": "object"
+      },
+      "ArtistProfileResponse": {
+        "description": "What is known about an artist.\n\n``pending``: parts are still being read, ask again in two seconds.\n``unknown``: nobody certain, only the library fields are filled.\n``disabled``: ``ARTIST_INFO_ENABLED=false``.",
+        "properties": {
+          "albums_in_library": {
+            "default": 0,
+            "title": "Albums In Library",
+            "type": "integer"
+          },
+          "biography": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ArtistBiographyResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "genres": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Genres",
+            "type": "array"
+          },
+          "library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Id"
+          },
+          "mbid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mbid"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "similar": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SimilarArtistResponse"
+            },
+            "title": "Similar",
+            "type": "array"
+          },
+          "state": {
+            "enum": [
+              "ready",
+              "pending",
+              "unknown",
+              "disabled"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "name"
+        ],
+        "title": "ArtistProfileResponse",
+        "type": "object"
+      },
+      "BotReport": {
+        "description": "Body of ``PUT /api/v1/bot``.",
+        "properties": {
+          "username": {
+            "pattern": "^\\w{1,64}$",
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "title": "BotReport",
+        "type": "object"
+      },
+      "CacheClearedResponse": {
+        "description": "How many entries an emptied cache had.",
+        "properties": {
+          "removed": {
+            "title": "Removed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "removed"
+        ],
+        "title": "CacheClearedResponse",
+        "type": "object"
+      },
+      "CheckState": {
+        "enum": [
+          "ok",
+          "off",
+          "warning",
+          "failed"
+        ],
+        "title": "CheckState",
+        "type": "string"
+      },
+      "CheckView": {
+        "description": "One row; its name is ``label`` or the text of ``name``.",
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "extension": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extension"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CheckState"
+          }
+        },
+        "required": [
+          "name",
+          "label",
+          "extension",
+          "state",
+          "code",
+          "params"
+        ],
+        "title": "CheckView",
+        "type": "object"
+      },
+      "ChecksResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CheckView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "problems": {
+            "title": "Problems",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "problems",
+          "items"
+        ],
+        "title": "ChecksResponse",
+        "type": "object"
+      },
+      "DeletionItem": {
+        "description": "An album or a track that goes.",
+        "properties": {
+          "artist": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "album",
+              "track"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "tracks"
+        ],
+        "title": "DeletionItem",
+        "type": "object"
+      },
+      "DeletionPreview": {
+        "description": "What a deletion would do.",
+        "properties": {
+          "free_bytes": {
+            "title": "Free Bytes",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DeletionItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "requested_by_others": {
+            "default": false,
+            "title": "Requested By Others",
+            "type": "boolean"
+          },
+          "shared_bytes": {
+            "default": 0,
+            "title": "Shared Bytes",
+            "type": "integer"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          },
+          "unknown_tracks": {
+            "default": 0,
+            "title": "Unknown Tracks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "tracks",
+          "free_bytes"
+        ],
+        "title": "DeletionPreview",
+        "type": "object"
+      },
+      "DeletionResult": {
+        "description": "What a deletion did.",
+        "properties": {
+          "failed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failed",
+            "type": "array"
+          },
+          "free_bytes": {
+            "title": "Free Bytes",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DeletionItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "requested_by_others": {
+            "default": false,
+            "title": "Requested By Others",
+            "type": "boolean"
+          },
+          "shared_bytes": {
+            "default": 0,
+            "title": "Shared Bytes",
+            "type": "integer"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          },
+          "unknown_tracks": {
+            "default": 0,
+            "title": "Unknown Tracks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "tracks",
+          "free_bytes"
+        ],
+        "title": "DeletionResult",
+        "type": "object"
+      },
+      "EveryonesQueue": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EveryonesRequest"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "EveryonesQueue",
+        "type": "object"
+      },
+      "EveryonesRequest": {
+        "description": "A request that is under way, as everybody sees it.",
+        "properties": {
+          "album_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album Name"
+          },
+          "artist_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist Name"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "own": {
+            "title": "Own",
+            "type": "boolean"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Person"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "request_type": {
+            "title": "Request Type",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "track_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Title"
+          }
+        },
+        "required": [
+          "request_id",
+          "own",
+          "person",
+          "status",
+          "request_type",
+          "artist_name",
+          "album_name",
+          "track_title",
+          "percent",
+          "created_at"
+        ],
+        "title": "EveryonesRequest",
+        "type": "object"
+      },
+      "ExtensionJobResponse": {
+        "description": "An action that runs or has ended.",
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "extension": {
+            "title": "Extension",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "open_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Path"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "extension",
+          "action",
+          "state",
+          "created_at"
+        ],
+        "title": "ExtensionJobResponse",
+        "type": "object"
+      },
+      "GenreResponse": {
+        "description": "A genre of the files.",
+        "properties": {
+          "albums": {
+            "title": "Albums",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "albums",
+          "tracks"
+        ],
+        "title": "GenreResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InvitationAccept": {
+        "description": "Body of ``POST /api/v1/invitations/accept``.",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          },
+          "token": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Token",
+            "type": "string"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          }
+        },
+        "required": [
+          "token",
+          "telegram_user_id"
+        ],
+        "title": "InvitationAccept",
+        "type": "object"
+      },
+      "InvitationAccepted": {
+        "properties": {
+          "joined": {
+            "title": "Joined",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "joined"
+        ],
+        "title": "InvitationAccepted",
+        "type": "object"
+      },
+      "InvitationCreated": {
+        "description": "A new invitation; its token is not shown again.",
+        "properties": {
+          "expires_at": {
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "token",
+          "expires_at"
+        ],
+        "title": "InvitationCreated",
+        "type": "object"
+      },
+      "LibraryScanRequest": {
+        "description": "Body of ``POST /api/v1/library/scan``: who asked (owns the new requests).",
+        "properties": {
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "telegram_user_id"
+        ],
+        "title": "LibraryScanRequest",
+        "type": "object"
+      },
+      "LibraryScanResponse": {
+        "description": "A library scan started; its summary arrives as a notification.",
+        "properties": {
+          "started": {
+            "default": true,
+            "title": "Started",
+            "type": "boolean"
+          }
+        },
+        "title": "LibraryScanResponse",
+        "type": "object"
+      },
+      "LibraryStatsResponse": {
+        "description": "The library in numbers; ``null`` for what could not be read.",
+        "properties": {
+          "albums": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Albums"
+          },
+          "artists": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artists"
+          },
+          "genres": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/GenreResponse"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genres"
+          },
+          "lyrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LyricsCounts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          },
+          "tracks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tracks"
+          }
+        },
+        "title": "LibraryStatsResponse",
+        "type": "object"
+      },
+      "LocaleReport": {
+        "description": "Body of ``PUT /api/v1/users/{telegram_user_id}/locale``.",
+        "properties": {
+          "language_code": {
+            "anyOf": [
+              {
+                "maxLength": 35,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language Code"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          }
+        },
+        "title": "LocaleReport",
+        "type": "object"
+      },
+      "LocaleResponse": {
+        "description": "The interface language to answer the user in.",
+        "properties": {
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "locale"
+        ],
+        "title": "LocaleResponse",
+        "type": "object"
+      },
+      "LyricsCounts": {
+        "description": "How the lyrics of the library's files came out.",
+        "properties": {
+          "instrumental": {
+            "title": "Instrumental",
+            "type": "integer"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "integer"
+          },
+          "synced": {
+            "title": "Synced",
+            "type": "integer"
+          },
+          "translated": {
+            "title": "Translated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "translated",
+          "synced",
+          "plain",
+          "instrumental"
+        ],
+        "title": "LyricsCounts",
+        "type": "object"
+      },
+      "LyricsCoverageResponse": {
+        "description": "Tracks of the library; ``synced``, ``plain``, ``instrumental`` and\n``missing`` add up to ``tracks``.",
+        "properties": {
+          "instrumental": {
+            "title": "Instrumental",
+            "type": "integer"
+          },
+          "missing": {
+            "title": "Missing",
+            "type": "integer"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "integer"
+          },
+          "providers": {
+            "items": {
+              "$ref": "#/components/schemas/LyricsProviderShare"
+            },
+            "title": "Providers",
+            "type": "array"
+          },
+          "synced": {
+            "title": "Synced",
+            "type": "integer"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          },
+          "translated": {
+            "title": "Translated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tracks",
+          "synced",
+          "plain",
+          "instrumental",
+          "missing",
+          "translated",
+          "providers"
+        ],
+        "title": "LyricsCoverageResponse",
+        "type": "object"
+      },
+      "LyricsProviderShare": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "label",
+          "tracks"
+        ],
+        "title": "LyricsProviderShare",
+        "type": "object"
+      },
+      "NamedUse": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "use": {
+            "$ref": "#/components/schemas/UseView"
+          }
+        },
+        "required": [
+          "name",
+          "use"
+        ],
+        "title": "NamedUse",
+        "type": "object"
+      },
+      "OptionView": {
+        "description": "One choice of a setting.",
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "OptionView",
+        "type": "object"
+      },
+      "PersonUse": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          },
+          "use": {
+            "$ref": "#/components/schemas/UseView"
+          }
+        },
+        "required": [
+          "telegram_user_id",
+          "name",
+          "use"
+        ],
+        "title": "PersonUse",
+        "type": "object"
+      },
+      "RemoteActionView": {
+        "description": "Something the container offers to do.",
+        "properties": {
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "enum": [
+                "track",
+                "album",
+                "request"
+              ],
+              "type": "string"
+            },
+            "title": "Targets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "targets",
+          "icon"
+        ],
+        "title": "RemoteActionView",
+        "type": "object"
+      },
+      "RemoteExtensionView": {
+        "description": "A container that answers, in the user's language.",
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/RemoteActionView"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "settings": {
+            "items": {
+              "$ref": "#/components/schemas/RemoteSettingView"
+            },
+            "title": "Settings",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "title",
+          "settings",
+          "actions"
+        ],
+        "title": "RemoteExtensionView",
+        "type": "object"
+      },
+      "RemoteExtensionsResponse": {
+        "description": "The containers that answer now.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RemoteExtensionView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "RemoteExtensionsResponse",
+        "type": "object"
+      },
+      "RemoteSettingView": {
+        "description": "A setting of a container with the user's value.",
+        "properties": {
+          "default": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Default"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max"
+          },
+          "min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionView"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "type",
+          "label",
+          "value",
+          "default"
+        ],
+        "title": "RemoteSettingView",
+        "type": "object"
+      },
+      "RemoteSettingsPatch": {
+        "additionalProperties": false,
+        "description": "Body of the bot's change of a container's settings.",
+        "properties": {
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxProperties": 10,
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "values",
+          "telegram_user_id"
+        ],
+        "title": "RemoteSettingsPatch",
+        "type": "object"
+      },
+      "RequestDetailResponse": {
+        "additionalProperties": true,
+        "description": "Full request representation including its tracks (internal API).",
+        "properties": {
+          "album_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album Name"
+          },
+          "artist_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist Name"
+          },
+          "audio_quality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Quality"
+          },
+          "can_retry": {
+            "default": false,
+            "title": "Can Retry",
+            "type": "boolean"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "error_params": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Params"
+          },
+          "gapless_verified": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gapless Verified"
+          },
+          "lossy": {
+            "default": false,
+            "title": "Lossy",
+            "type": "boolean"
+          },
+          "parent_request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Request Id"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "request_type": {
+            "default": "album",
+            "title": "Request Type",
+            "type": "string"
+          },
+          "source_type": {
+            "title": "Source Type",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "track_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Title"
+          },
+          "tracks": {
+            "items": {
+              "$ref": "#/components/schemas/TrackResponse"
+            },
+            "title": "Tracks",
+            "type": "array"
+          },
+          "translation_available": {
+            "default": true,
+            "title": "Translation Available",
+            "type": "boolean"
+          },
+          "untranslated_tracks": {
+            "default": 0,
+            "title": "Untranslated Tracks",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "source_type",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RequestDetailResponse",
+        "type": "object"
+      },
+      "RequestListItem": {
+        "additionalProperties": true,
+        "description": "Compact request entry used in user history listings.\n\nExtensions add their fields through request views (extra fields).",
+        "properties": {
+          "album_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album Name"
+          },
+          "artist_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist Name"
+          },
+          "can_retry": {
+            "default": false,
+            "title": "Can Retry",
+            "type": "boolean"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "error_params": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Params"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "request_type": {
+            "default": "album",
+            "title": "Request Type",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "track_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Title"
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "created_at"
+        ],
+        "title": "RequestListItem",
+        "type": "object"
+      },
+      "RequestListResponse": {
+        "description": "Paginated collection of a user's requests.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RequestListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "default": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "title": "RequestListResponse",
+        "type": "object"
+      },
+      "RequestResponse": {
+        "description": "Acknowledgement returned immediately after a request is accepted.\n\nResolution runs in the background, so no artist / album is known yet —\nthe detail endpoint reports them once resolved.",
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "status"
+        ],
+        "title": "RequestResponse",
+        "type": "object"
+      },
+      "RequestTrimResult": {
+        "description": "What trimming the silence of a request's tracks did.",
+        "properties": {
+          "failed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failed",
+            "type": "array"
+          },
+          "removed_ms": {
+            "title": "Removed Ms",
+            "type": "integer"
+          },
+          "tracks": {
+            "title": "Tracks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tracks",
+          "removed_ms"
+        ],
+        "title": "RequestTrimResult",
+        "type": "object"
+      },
+      "RetranslateRequest": {
+        "description": "Body of the lyrics re-run endpoints.\n\nAccepted by ``POST /api/v1/requests/{id}/retranslate`` and by\n``POST /api/v1/requests/{id}/tracks/{track_number}/retry-lyrics`` with\nidentical semantics. ``telegram_user_id`` identifies the acting user and\nis checked against the request row's owner. The overrides are optional:\nomitted values fall back to the currently configured global settings and\nare never persisted to them.",
+        "properties": {
+          "force": {
+            "default": false,
+            "title": "Force",
+            "type": "boolean"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          },
+          "replace_edited": {
+            "default": false,
+            "title": "Replace Edited",
+            "type": "boolean"
+          },
+          "target_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Language"
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          },
+          "tracks": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 500,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tracks"
+          }
+        },
+        "required": [
+          "telegram_user_id"
+        ],
+        "title": "RetranslateRequest",
+        "type": "object"
+      },
+      "RetranslateResponse": {
+        "description": "Acknowledgement returned after a retranslate run is scheduled.",
+        "properties": {
+          "edited_tracks": {
+            "default": 0,
+            "title": "Edited Tracks",
+            "type": "integer"
+          },
+          "reprocessed_tracks": {
+            "title": "Reprocessed Tracks",
+            "type": "integer"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "skipped_tracks": {
+            "title": "Skipped Tracks",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "reprocessed_tracks",
+          "skipped_tracks"
+        ],
+        "title": "RetranslateResponse",
+        "type": "object"
+      },
+      "RetryLyricsResponse": {
+        "description": "Acknowledgement returned after a single-track retry is scheduled.",
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "track_id": {
+            "title": "Track Id",
+            "type": "integer"
+          },
+          "track_number": {
+            "title": "Track Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "track_id",
+          "track_number",
+          "status"
+        ],
+        "title": "RetryLyricsResponse",
+        "type": "object"
+      },
+      "RetryRequest": {
+        "description": "Body of ``POST /api/v1/requests/{id}/retry``.\n\nThe card coordinates name the bot message that shows the repeated\nrequest from now on.",
+        "properties": {
+          "telegram_chat_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telegram Chat Id"
+          },
+          "telegram_message_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telegram Message Id"
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "telegram_user_id"
+        ],
+        "title": "RetryRequest",
+        "type": "object"
+      },
+      "ServerSettingsPatch": {
+        "description": "The changes and who makes them.",
+        "properties": {
+          "changes": {
+            "additionalProperties": true,
+            "title": "Changes",
+            "type": "object"
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "changes",
+          "telegram_user_id"
+        ],
+        "title": "ServerSettingsPatch",
+        "type": "object"
+      },
+      "ServerSettingsResponse": {
+        "description": "The settings of the server; ``defaults`` are the values of ``.env``.",
+        "properties": {
+          "customized": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Customized",
+            "type": "array"
+          },
+          "defaults": {
+            "additionalProperties": true,
+            "title": "Defaults",
+            "type": "object"
+          },
+          "values": {
+            "additionalProperties": true,
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "values",
+          "defaults",
+          "customized"
+        ],
+        "title": "ServerSettingsResponse",
+        "type": "object"
+      },
+      "ServerUse": {
+        "description": "Everybody together; ``people``, ``extensions``, ``models``: this month.",
+        "properties": {
+          "budget_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Usd"
+          },
+          "extensions": {
+            "items": {
+              "$ref": "#/components/schemas/NamedUse"
+            },
+            "title": "Extensions",
+            "type": "array"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/NamedUse"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "month": {
+            "$ref": "#/components/schemas/UseView"
+          },
+          "paused": {
+            "title": "Paused",
+            "type": "boolean"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/PersonUse"
+            },
+            "title": "People",
+            "type": "array"
+          },
+          "spent_today_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent Today Usd"
+          },
+          "today": {
+            "$ref": "#/components/schemas/UseView"
+          },
+          "week": {
+            "$ref": "#/components/schemas/UseView"
+          }
+        },
+        "required": [
+          "today",
+          "week",
+          "month",
+          "budget_usd",
+          "spent_today_usd",
+          "paused",
+          "people",
+          "extensions",
+          "models"
+        ],
+        "title": "ServerUse",
+        "type": "object"
+      },
+      "SettingsPatch": {
+        "additionalProperties": true,
+        "description": "Body of ``PATCH /api/v1/settings``: the acting user plus the changes.",
+        "properties": {
+          "cjk_romanize": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cjk Romanize"
+          },
+          "interface_language": {
+            "anyOf": [
+              {
+                "maxLength": 35,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interface Language"
+          },
+          "lyrics_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "translated",
+                  "bilingual"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Mode"
+          },
+          "notify_lyrics": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notify Lyrics"
+          },
+          "notify_scans": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notify Scans"
+          },
+          "quiet_hours": {
+            "anyOf": [
+              {
+                "pattern": "^(off|([01]\\d|2[0-3])-([01]\\d|2[0-3]))$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours"
+          },
+          "target_language": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Language"
+          },
+          "telegram_user_id": {
+            "title": "Telegram User Id",
+            "type": "integer"
+          },
+          "theme": {
+            "anyOf": [
+              {
+                "enum": [
+                  "system",
+                  "light",
+                  "dark"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "manual"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          },
+          "weekly_album": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekly Album"
+          }
+        },
+        "required": [
+          "telegram_user_id"
+        ],
+        "title": "SettingsPatch",
+        "type": "object"
+      },
+      "SettingsResponse": {
+        "description": "A user's effective settings (``GET`` / ``PATCH`` settings).",
+        "properties": {
+          "customized": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Customized",
+            "type": "array"
+          },
+          "defaults": {
+            "additionalProperties": true,
+            "title": "Defaults",
+            "type": "object"
+          },
+          "locked": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Locked",
+            "type": "object"
+          },
+          "recent_languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Recent Languages",
+            "type": "array"
+          },
+          "values": {
+            "additionalProperties": true,
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "values",
+          "defaults",
+          "customized",
+          "locked"
+        ],
+        "title": "SettingsResponse",
+        "type": "object"
+      },
+      "SharedView": {
+        "description": "The release a shared link leads to.",
+        "properties": {
+          "album_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album Id"
+          },
+          "album_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album Name"
+          },
+          "artist_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist Name"
+          },
+          "can_request": {
+            "title": "Can Request",
+            "type": "boolean"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "track_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Title"
+          }
+        },
+        "required": [
+          "artist_name",
+          "album_name",
+          "track_title",
+          "quality",
+          "album_id",
+          "can_request"
+        ],
+        "title": "SharedView",
+        "type": "object"
+      },
+      "SimilarArtistResponse": {
+        "description": "An artist the same people listen to; ``library_id`` when it is there.",
+        "properties": {
+          "library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Id"
+          },
+          "mbid": {
+            "title": "Mbid",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "mbid"
+        ],
+        "title": "SimilarArtistResponse",
+        "type": "object"
+      },
+      "TelegramMessageUpdate": {
+        "description": "Body of ``PUT /api/v1/requests/{id}/telegram-message``.\n\nRe-registers the Living Status Card after the bot fell back to sending a\nnew message; both coordinates are required integers.",
+        "properties": {
+          "telegram_chat_id": {
+            "title": "Telegram Chat Id",
+            "type": "integer"
+          },
+          "telegram_message_id": {
+            "title": "Telegram Message Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "telegram_chat_id",
+          "telegram_message_id"
+        ],
+        "title": "TelegramMessageUpdate",
+        "type": "object"
+      },
+      "TelegramMessageUpdateResponse": {
+        "description": "Acknowledgement returned after card coordinates are updated.",
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "TelegramMessageUpdateResponse",
+        "type": "object"
+      },
+      "TrackLyricsPreviewResponse": {
+        "description": "Current lyrics content of one track (capped preview).\n\n``content`` holds at most ``LYRICS_PREVIEW_MAX_LINES`` non-empty lines of\nthe file at ``lyrics_file_path`` — whatever the pipeline wrote last\n(translation or original). ``content_truncated`` reports whether more\nnon-empty lines follow.",
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "content_truncated": {
+            "default": false,
+            "title": "Content Truncated",
+            "type": "boolean"
+          },
+          "lyrics_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics File Path"
+          },
+          "lyrics_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Kind"
+          },
+          "lyrics_status": {
+            "title": "Lyrics Status",
+            "type": "string"
+          },
+          "source_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Language"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "track_id": {
+            "title": "Track Id",
+            "type": "integer"
+          },
+          "track_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Number"
+          }
+        },
+        "required": [
+          "track_id",
+          "title",
+          "lyrics_status",
+          "content"
+        ],
+        "title": "TrackLyricsPreviewResponse",
+        "type": "object"
+      },
+      "TrackResponse": {
+        "description": "A single imported track attached to a request (internal API).\n\nAdds the on-disk paths the bot and operators use; the TMA schema\n(:class:`TmaTrackResponse`) never carries them.",
+        "properties": {
+          "audio_analyzed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Analyzed At"
+          },
+          "bit_depth": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bit Depth"
+          },
+          "bitrate_kbps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bitrate Kbps"
+          },
+          "codec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codec"
+          },
+          "disc_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disc Number"
+          },
+          "enc_delay": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enc Delay"
+          },
+          "enc_padding": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enc Padding"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Path"
+          },
+          "leading_silence_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leading Silence Ms"
+          },
+          "lossy": {
+            "default": false,
+            "title": "Lossy",
+            "type": "boolean"
+          },
+          "loudness_lufs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loudness Lufs"
+          },
+          "lyrics_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics File Path"
+          },
+          "lyrics_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Kind"
+          },
+          "lyrics_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Source"
+          },
+          "lyrics_status": {
+            "title": "Lyrics Status",
+            "type": "string"
+          },
+          "rg_album_gain": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rg Album Gain"
+          },
+          "rg_album_peak": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rg Album Peak"
+          },
+          "rg_track_gain": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rg Track Gain"
+          },
+          "rg_track_peak": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rg Track Peak"
+          },
+          "sample_rate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Rate"
+          },
+          "source_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Language"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "track_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Number"
+          },
+          "trailing_silence_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trailing Silence Ms"
+          },
+          "wanted": {
+            "default": true,
+            "title": "Wanted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "lyrics_status"
+        ],
+        "title": "TrackResponse",
+        "type": "object"
+      },
+      "UsageResponse": {
+        "properties": {
+          "own": {
+            "$ref": "#/components/schemas/UseByPeriod"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServerUse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "own"
+        ],
+        "title": "UsageResponse",
+        "type": "object"
+      },
+      "UseByPeriod": {
+        "description": "Calendar day, week from Monday and month, in the server's time zone.",
+        "properties": {
+          "month": {
+            "$ref": "#/components/schemas/UseView"
+          },
+          "today": {
+            "$ref": "#/components/schemas/UseView"
+          },
+          "week": {
+            "$ref": "#/components/schemas/UseView"
+          }
+        },
+        "required": [
+          "today",
+          "week",
+          "month"
+        ],
+        "title": "UseByPeriod",
+        "type": "object"
+      },
+      "UseView": {
+        "description": "``cost_usd`` is ``null`` when the prices were not set.",
+        "properties": {
+          "calls": {
+            "title": "Calls",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "tokens": {
+            "title": "Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "calls",
+          "tokens",
+          "cost_usd"
+        ],
+        "title": "UseView",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Ownify internal API (bot contract)",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/access": {
+      "get": {
+        "description": "Everybody who may use the server (the bot asks again and again).",
+        "operationId": "read_access_api_v1_access_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Access",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/artists": {
+      "get": {
+        "description": "The artist of a name, a MusicBrainz id or one of the user's requests.",
+        "operationId": "artist_profile_api_v1_artists_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 300,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Name"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mbid",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mbid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "request_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Request Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistProfileResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Artist Profile",
+        "tags": [
+          "artists"
+        ]
+      }
+    },
+    "/api/v1/bot": {
+      "put": {
+        "description": "Keep the bot's user name: the Mini App makes links with it.",
+        "operationId": "report_bot_api_v1_bot_put",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BotReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report Bot",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/caches/{name}": {
+      "delete": {
+        "description": "Forget what was found or translated (bot ``/clearcache``).\n\nThe caches are shared by all users, so only an administrator may empty them.",
+        "operationId": "clear_cache_api_v1_caches__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "enum": [
+                "lyrics",
+                "translations"
+              ],
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheClearedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Clear Cache",
+        "tags": [
+          "caches"
+        ]
+      }
+    },
+    "/api/v1/checks": {
+      "post": {
+        "description": "Look now (bot ``/doctor``).",
+        "operationId": "run_checks_api_v1_checks_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecksResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Checks",
+        "tags": [
+          "checks"
+        ]
+      }
+    },
+    "/api/v1/invitations": {
+      "post": {
+        "description": "A new link for one person (bot ``/invite``).",
+        "operationId": "create_invitation_api_v1_invitations_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActingUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationCreated"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Invitation",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/invitations/accept": {
+      "post": {
+        "description": "Give a stranger access for the token of their link.",
+        "operationId": "accept_invitation_api_v1_invitations_accept_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationAccept"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept Invitation",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/invitations/{invitation_id}": {
+      "delete": {
+        "description": "Make a link worthless (bot).",
+        "operationId": "revoke_invitation_api_v1_invitations__invitation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invitation_id",
+            "required": true,
+            "schema": {
+              "title": "Invitation Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revoke Invitation",
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/library/scan": {
+      "post": {
+        "description": "Start a library scan for the acting user (bot ``/scan``).",
+        "operationId": "scan_library_api_v1_library_scan_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LibraryScanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryScanResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Scan Library",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/queue": {
+      "get": {
+        "description": "What is under way for everybody, newest first.",
+        "operationId": "read_queue_api_v1_queue_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 15,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EveryonesQueue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Queue",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/remote-extensions": {
+      "get": {
+        "description": "The containers that answer: settings and actions for the bot.",
+        "operationId": "list_remote_extensions_api_v1_remote_extensions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoteExtensionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Remote Extensions",
+        "tags": [
+          "remote-extensions"
+        ]
+      }
+    },
+    "/api/v1/remote-extensions/{name}/actions/{action}": {
+      "post": {
+        "description": "Start an action from the bot; its end comes as a notification.",
+        "operationId": "start_action_api_v1_remote_extensions__name__actions__action__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "title": "Action",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtensionJobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Action",
+        "tags": [
+          "remote-extensions"
+        ]
+      }
+    },
+    "/api/v1/remote-extensions/{name}/settings": {
+      "patch": {
+        "description": "Change the acting user's settings of a container.",
+        "operationId": "patch_remote_settings_api_v1_remote_extensions__name__settings_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoteSettingsPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoteExtensionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Patch Remote Settings",
+        "tags": [
+          "remote-extensions"
+        ]
+      }
+    },
+    "/api/v1/reports/lyrics-coverage": {
+      "get": {
+        "description": "Lyrics of the whole library (bot ``/coverage``).",
+        "operationId": "lyrics_coverage_api_v1_reports_lyrics_coverage_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LyricsCoverageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lyrics Coverage",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/requests": {
+      "get": {
+        "description": "A newest-first page of a user's requests, found by ``q`` and ``status``.",
+        "operationId": "list_requests_api_v1_requests_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "active",
+                    "completed",
+                    "completed_partial",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Requests",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}": {
+      "get": {
+        "description": "Return one request with its tracks to its owner.\n\n``404`` when the request does not exist, ``403`` when ``telegram_user_id``\n(the acting user) does not own it.",
+        "operationId": "get_request_api_v1_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Request",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/deletion": {
+      "get": {
+        "description": "What deleting the files of a request would do (bot).",
+        "operationId": "preview_request_deletion_api_v1_requests__request_id__deletion_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Request Deletion",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/files": {
+      "delete": {
+        "description": "Delete the files of a request; the request stays in the history (bot).",
+        "operationId": "delete_request_files_api_v1_requests__request_id__files_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Request Files",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/retranslate": {
+      "post": {
+        "description": "Reset tracks and schedule a re-run of the lyrics pipeline.\n\nOnly the request's owner may re-run it (``403`` otherwise). ``409`` while\na run is under way, before the request has ended, and when it has no\nimported track. A playlist parent re-runs its children.",
+        "operationId": "retranslate_request_api_v1_requests__request_id__retranslate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetranslateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetranslateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retranslate Request",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/retry": {
+      "post": {
+        "description": "Repeat a failed request; the card given shows the new one.",
+        "operationId": "retry_request_api_v1_requests__request_id__retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retry Request",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/silence": {
+      "delete": {
+        "description": "Leave the silence of a request's tracks (bot).",
+        "operationId": "keep_request_silence_api_v1_requests__request_id__silence_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Keep Request Silence",
+        "tags": [
+          "requests"
+        ]
+      },
+      "post": {
+        "description": "Cut the long silence off the tracks of a request (bot).",
+        "operationId": "trim_request_silence_api_v1_requests__request_id__silence_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestTrimResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trim Request Silence",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/telegram-message": {
+      "put": {
+        "description": "Re-register the Living Status Card coordinates for a request.\n\nCalled by the bot after an edit fallback sent a fresh card message; all\nsubsequent notifications then edit the new card. Allowed from any state.",
+        "operationId": "update_telegram_message_api_v1_requests__request_id__telegram_message_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelegramMessageUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelegramMessageUpdateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Telegram Message",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/tracks/{track_number}/lyrics": {
+      "get": {
+        "description": "Return the current lyrics content of one track as a capped preview.\n\nThe track is addressed by its human-facing ``track_number`` — the very\nidentifier the retry endpoint takes — so a consumer needs no prior\nalbum-detail fetch and never resolves an internal ``track_id``. The\ncontent is whatever the pipeline wrote last (translation or original),\ntruncated to ``LYRICS_PREVIEW_MAX_LINES`` non-empty lines. Nothing is\ncached and no state changes. Only the request's owner may read it\n(``403`` otherwise).",
+        "operationId": "get_track_lyrics_api_v1_requests__request_id__tracks__track_number__lyrics_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "track_number",
+            "required": true,
+            "schema": {
+              "title": "Track Number",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackLyricsPreviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Track Lyrics",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/requests/{request_id}/tracks/{track_number}/retry-lyrics": {
+      "post": {
+        "description": "Re-run the lyrics pipeline for ONE track and leave the rest untouched.",
+        "operationId": "retry_track_lyrics_api_v1_requests__request_id__tracks__track_number__retry_lyrics_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "track_number",
+            "required": true,
+            "schema": {
+              "title": "Track Number",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetranslateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryLyricsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retry Track Lyrics",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
+    "/api/v1/server-settings": {
+      "get": {
+        "operationId": "read_server_settings_api_v1_server_settings_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Server Settings",
+        "tags": [
+          "settings"
+        ]
+      },
+      "patch": {
+        "operationId": "change_server_settings_api_v1_server_settings_patch",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServerSettingsPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Server Settings",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "description": "The acting user's effective settings (bot ``/settings``).",
+        "operationId": "get_settings_internal_api_v1_settings_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Settings Internal",
+        "tags": [
+          "settings"
+        ]
+      },
+      "patch": {
+        "description": "Change the acting user's settings; ``null`` restores a default.",
+        "operationId": "patch_settings_internal_api_v1_settings_patch",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Patch Settings Internal",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/v1/shared/{payload}": {
+      "get": {
+        "description": "The release a shared link leads to.",
+        "operationId": "read_shared_api_v1_shared__payload__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payload",
+            "required": true,
+            "schema": {
+              "title": "Payload",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Shared",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/shared/{payload}/request": {
+      "post": {
+        "description": "Ask for a shared release whose files are gone, as a request of one's own.",
+        "operationId": "request_shared_api_v1_shared__payload__request_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payload",
+            "required": true,
+            "schema": {
+              "title": "Payload",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Shared",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/stats": {
+      "get": {
+        "description": "The library in numbers (bot ``/stats``).",
+        "operationId": "library_stats_api_v1_stats_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryStatsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Library Stats",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "description": "A person's use; an administrator sees the server's too (bot ``/cost``).",
+        "operationId": "read_usage_api_v1_usage_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Usage",
+        "tags": [
+          "usage"
+        ]
+      }
+    },
+    "/api/v1/users/{telegram_user_id}/locale": {
+      "put": {
+        "description": "Record language and name Telegram reports; answer the one to write in.\n\nNothing is recorded of a stranger, who may only open an invitation.",
+        "operationId": "report_locale_api_v1_users__telegram_user_id__locale_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "telegram_user_id",
+            "required": true,
+            "schema": {
+              "title": "Telegram User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocaleReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report Locale",
+        "tags": [
+          "settings"
+        ]
+      }
+    }
+  }
+}

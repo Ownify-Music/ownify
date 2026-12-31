@@ -1,0 +1,19 @@
+# Local environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# IDE / OS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Data
+data/

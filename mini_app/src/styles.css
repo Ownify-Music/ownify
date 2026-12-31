@@ -1,0 +1,315 @@
+@import 'tailwindcss';
+/* names the copies of the modules' parts: git ignores them, so Tailwind would
+   too (written by scripts/collect-extensions.mjs) */
+@import './extensions/modules.css';
+
+/* The colours of both themes. `providers/theme.ts` puts `data-theme` on
+   <html>; nothing is painted before it does, so a dark theme never flashes
+   light. The contrast of the text colours is checked by styles.test.ts. */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --surface-2: #efeeeb;
+  --surface-3: #e6e5e1;
+  --ink: #18191b;
+  --muted: #64676d;
+  --faint: #6d7076;
+  --line: #e2e1dc;
+
+  --accent: #2d776e;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ee;
+
+  --ok: #2d794d;
+  --ok-soft: #e2f2e8;
+  --warn: #a15c07;
+  --warn-soft: #fbefdc;
+  --bad: #b3261e;
+  --bad-ink: #ffffff;
+  --bad-soft: #fbe5e3;
+  --info: #2f5fa8;
+  --info-soft: #e4ecf8;
+  --idle: #666970;
+  --idle-soft: #ecebe8;
+
+  --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 4px 14px -6px rgba(20, 20, 20, 0.08);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #111214;
+  --surface: #18191c;
+  --surface-2: #202226;
+  --surface-3: #2a2c31;
+  --ink: #ececee;
+  --muted: #a0a3aa;
+  --faint: #7f8289;
+  --line: #2a2c30;
+
+  --accent: #6fc3b6;
+  --accent-ink: #0f1112;
+  --accent-soft: rgba(111, 195, 182, 0.13);
+
+  --ok: #6cc792;
+  --ok-soft: rgba(108, 199, 146, 0.13);
+  --warn: #f0b35a;
+  --warn-soft: rgba(240, 179, 90, 0.13);
+  --bad: #f28b82;
+  --bad-ink: #0f1112;
+  --bad-soft: rgba(242, 139, 130, 0.13);
+  --info: #8ab4f8;
+  --info-soft: rgba(138, 180, 248, 0.13);
+  --idle: #a0a3aa;
+  --idle-soft: rgba(160, 163, 170, 0.12);
+
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
+}
+
+/* The same in both themes. */
+:root {
+  /* the parts of the screen Telegram or the device covers */
+  --inset-top: calc(
+    var(--tg-viewport-safe-area-inset-top, env(safe-area-inset-top, 0px)) +
+      var(--tg-viewport-content-safe-area-inset-top, 0px)
+  );
+  --inset-bottom: var(--tg-viewport-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  /* the band of a development build: the same in both themes */
+  --dev: #e8a400;
+  --dev-stripe: #d99800;
+  --dev-ink: #1a1300;
+}
+
+/* The tokens as utilities: `bg-surface`, `text-muted`, `rounded-card`,
+   `text-title`… Tailwind's own palette is dropped: a colour that is not a
+   token has no utility. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-idle: var(--idle);
+  --color-idle-soft: var(--idle-soft);
+  --color-scrim: rgba(0, 0, 0, 0.38);
+  --color-dev: var(--dev);
+  --color-dev-ink: var(--dev-ink);
+  --background-image-dev: repeating-linear-gradient(
+    45deg,
+    var(--dev) 0 10px,
+    var(--dev-stripe) 10px 20px
+  );
+  /* tags on covers: the same on every cover and in both themes */
+  --color-tag: rgba(15, 15, 15, 0.62);
+  --color-tag-ink: #ffffff;
+
+  /* widths of the app itself, not of the screen (the shell is the container) */
+  --container-medium: 600px;
+  --container-split: 900px;
+  --container-expanded: 1024px;
+
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --radius-card: 14px;
+  --radius-control: 12px;
+  --radius-small: 10px;
+  --radius-thumb: 9px;
+  --radius-sheet: 20px;
+
+  --shadow-raised: var(--shadow);
+  --shadow-floating: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-cover: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+  --background-image-card: var(--card-gradient);
+
+  --font-sans:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display:
+    'Inter Tight Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  --text-title: 26px;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 650;
+  --text-section: 17px;
+  --text-section--line-height: 1.3;
+  --text-section--letter-spacing: -0.01em;
+  --text-section--font-weight: 620;
+  --text-card-title: 15px;
+  --text-card-title--line-height: 1.3;
+  --text-card-title--letter-spacing: -0.01em;
+  --text-card-title--font-weight: 600;
+  --text-stat: 28px;
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.02em;
+  --text-stat--font-weight: 650;
+  --text-body: 15px;
+  --text-body--line-height: 1.45;
+  --text-small: 13px;
+  --text-small--line-height: 1.4;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.35;
+  --text-micro: 11px;
+  --text-micro--line-height: 1.2;
+}
+
+@layer base {
+  /* a name in another direction starts where the names around it do */
+  bdi {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
+
+  /* a line cut at its left end would hide where a Latin name begins: the name
+     is cut on its own, at its end, and leaves room for what follows it */
+  :root[dir='rtl'] .truncate > bdi {
+    display: inline-block;
+    max-width: 75%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+  }
+
+  :root[data-theme] {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* sheets and toasts enter with a short movement; closing is immediate */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 200ms var(--ease-enter);
+}
+
+@utility animate-slide-up {
+  animation: slide-up 200ms var(--ease-enter);
+}
+
+@utility animate-settle {
+  animation: settle 200ms var(--ease-enter);
+}
+
+@utility skeleton {
+  background: linear-gradient(
+      90deg,
+      transparent 25%,
+      var(--surface-3) 50%,
+      transparent 75%
+    )
+    var(--surface-2);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+/* covers in as many columns as fit */
+@utility album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px 14px;
+  @variant @medium {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  @variant @expanded {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 22px 18px;
+  }
+}
+
+/* the head of an album page, coloured by its cover (`--tint`) */
+@utility tinted {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--tint, var(--bg)) 24%, var(--bg)),
+    var(--bg)
+  );
+}
+
+/* a long press chooses: without the browser's preview of the link */
+@utility touch-callout-none {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

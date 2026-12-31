@@ -1,0 +1,43 @@
+# ────────────────────────────────────────────────────────────────────────────
+# Ownify — the container of the module Radar (discovery)
+#
+# Used together with the core file; in the root .env:
+#   COMPOSE_PATH_SEPARATOR=:
+#   COMPOSE_FILE=docker-compose.yml:extensions/discovery/compose.yml
+#   ENABLED_EXTENSIONS=discovery
+#   EXTENSION_DISCOVERY_TOKEN=<random>
+# (template: extensions/discovery/compose.env.example).
+#
+# The container shares `discovery-net` with the backend only: it reaches the
+# backend and two public music catalogs on the Internet, and nothing but the
+# backend reaches it. It has no files and no keys of other services.
+# ────────────────────────────────────────────────────────────────────────────
+
+services:
+  backend:
+    environment:
+      - EXTENSION_DISCOVERY_URL=http://discovery:8100
+      - EXTENSION_DISCOVERY_TOKEN=${EXTENSION_DISCOVERY_TOKEN:-}
+    networks:
+      - discovery-net
+
+  discovery:
+    image: ${OWNIFY_REGISTRY:-ghcr.io/ownify-music}/ownify-discovery:${OWNIFY_TAG:-latest}
+    build:
+      context: ./extensions/discovery/services/discovery
+      network: host
+    expose:
+      - "8100"
+    environment:
+      - EXTENSION_DISCOVERY_TOKEN=${EXTENSION_DISCOVERY_TOKEN:-}
+      - DISCOVERY_LOG_LEVEL=${DISCOVERY_LOG_LEVEL:-INFO}
+      - DISCOVERY_CORE_URL=${DISCOVERY_CORE_URL:-http://backend:8000}
+    networks:
+      - discovery-net
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+networks:
+  discovery-net:
+    driver: bridge

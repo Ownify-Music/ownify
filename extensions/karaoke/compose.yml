@@ -1,0 +1,51 @@
+# ────────────────────────────────────────────────────────────────────────────
+# Ownify — the container of the module Karaoke
+#
+# Used together with the core file; in the root .env:
+#   COMPOSE_PATH_SEPARATOR=:
+#   COMPOSE_FILE=docker-compose.yml:extensions/karaoke/compose.yml
+#   ENABLED_EXTENSIONS=karaoke
+#   EXTENSION_KARAOKE_TOKEN=<random>
+# (template: extensions/karaoke/compose.env.example).
+#
+# The container shares `karaoke-net` with the backend only, which gives it one
+# track at a time and takes back what was made: it sees no music folder. Its
+# two models (about 700 MB) are fetched into the volume `karaoke-models` when
+# they are needed first; a job takes up to 2 GB of memory.
+# ────────────────────────────────────────────────────────────────────────────
+
+services:
+  backend:
+    environment:
+      - EXTENSION_KARAOKE_URL=http://karaoke:8100
+      - EXTENSION_KARAOKE_TOKEN=${EXTENSION_KARAOKE_TOKEN:-}
+    networks:
+      - karaoke-net
+
+  karaoke:
+    image: ${OWNIFY_REGISTRY:-ghcr.io/ownify-music}/ownify-karaoke:${OWNIFY_TAG:-latest}
+    build:
+      context: ./extensions/karaoke/services/karaoke
+      network: host
+    expose:
+      - "8100"
+    environment:
+      - EXTENSION_KARAOKE_TOKEN=${EXTENSION_KARAOKE_TOKEN:-}
+      - KARAOKE_THREADS=${KARAOKE_THREADS:-}
+      - KARAOKE_MODELS_URL=${KARAOKE_MODELS_URL:-}
+      - KARAOKE_LOG_LEVEL=${KARAOKE_LOG_LEVEL:-INFO}
+      - KARAOKE_CORE_URL=${KARAOKE_CORE_URL:-http://backend:8000}
+    volumes:
+      - karaoke-models:/models
+    networks:
+      - karaoke-net
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+networks:
+  karaoke-net:
+    driver: bridge
+
+volumes:
+  karaoke-models:

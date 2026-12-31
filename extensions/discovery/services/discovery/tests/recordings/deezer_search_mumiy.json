@@ -1,0 +1,156 @@
+{
+ "data": [
+  {
+   "id": 2036010147,
+   "readable": true,
+   "title": "Время утекай",
+   "title_short": "Время утекай",
+   "title_version": "",
+   "isrc": "RUA012100685",
+   "link": "https://www.deezer.com/track/2036010147",
+   "duration": 145,
+   "rank": 180810,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 0,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/5/5/c/0/55cbac878f21b79218a34862d7d1d4d8.mp3?hdnea=exp=1798140452~acl=/api/1/1/5/5/c/0/55cbac878f21b79218a34862d7d1d4d8.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 57581742,
+    "name": "Kara Kross",
+    "link": "https://www.deezer.com/artist/57581742",
+    "type": "artist"
+   },
+   "album": {
+    "id": 380192997,
+    "title": "Время утекай",
+    "cover": "https://api.deezer.com/album/380192997/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/7d17b765154762f65a48ac8f64cba42a/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/7d17b765154762f65a48ac8f64cba42a/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 1056549032,
+   "readable": true,
+   "title": "Utekaj",
+   "title_short": "Utekaj",
+   "title_version": "",
+   "isrc": "US3KM1104003",
+   "link": "https://www.deezer.com/track/1056549032",
+   "duration": 141,
+   "rank": 77102,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 0,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/a/6/0/8a6e369afdcec8409240a17b86af5150.mp3?hdnea=exp=1798140452~acl=/api/1/1/8/a/6/0/8a6e369afdcec8409240a17b86af5150.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 296604,
+    "name": "Mumiy Troll",
+    "link": "https://www.deezer.com/artist/296604",
+    "type": "artist"
+   },
+   "album": {
+    "id": 168402232,
+    "title": "Best 20-20",
+    "cover": "https://api.deezer.com/album/168402232/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/75dce194b8e25bedde3fcf23513b9230/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/75dce194b8e25bedde3fcf23513b9230/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 16100296,
+   "readable": true,
+   "title": "Утекай",
+   "title_short": "Утекай",
+   "title_version": "",
+   "isrc": "US3KM1104003",
+   "link": "https://www.deezer.com/track/16100296",
+   "duration": 141,
+   "rank": 237806,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 0,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/0/2/2/0/022fd83dda99392a4db81c19ee42bfe7.mp3?hdnea=exp=1798140452~acl=/api/1/1/0/2/2/0/022fd83dda99392a4db81c19ee42bfe7.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 296604,
+    "name": "Mumiy Troll",
+    "link": "https://www.deezer.com/artist/296604",
+    "type": "artist"
+   },
+   "album": {
+    "id": 1496058,
+    "title": "Морская",
+    "cover": "https://api.deezer.com/album/1496058/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/98fc6e3c4179875b2f9d9231df23bf12/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/98fc6e3c4179875b2f9d9231df23bf12/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 118155478,
+   "readable": true,
+   "title": "Утекай",
+   "title_short": "Утекай",
+   "title_version": "",
+   "isrc": "US3DF1413505",
+   "link": "https://www.deezer.com/track/118155478",
+   "duration": 141,
+   "rank": 184081,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 0,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/2/a/0/82aabd8a9381443d73b437a401e5a5c6.mp3?hdnea=exp=1798140452~acl=/api/1/1/8/2/a/0/82aabd8a9381443d73b437a401e5a5c6.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 296604,
+    "name": "Mumiy Troll",
+    "link": "https://www.deezer.com/artist/296604",
+    "type": "artist"
+   },
+   "album": {
+    "id": 12274962,
+    "title": "Mumiy Troll - The Best",
+    "cover": "https://api.deezer.com/album/12274962/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/db6aa58fa372ae4c721b1aaa3d5a5efb/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/db6aa58fa372ae4c721b1aaa3d5a5efb/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  },
+  {
+   "id": 1628805682,
+   "readable": true,
+   "title": "Утекай (тел/факс микс)",
+   "title_short": "Утекай (тел/факс микс)",
+   "title_version": "",
+   "isrc": "US3DF1414101",
+   "link": "https://www.deezer.com/track/1628805682",
+   "duration": 294,
+   "rank": 10542,
+   "explicit_lyrics": false,
+   "explicit_content_lyrics": 0,
+   "explicit_content_cover": 2,
+   "preview": "https://cdnt-preview.dzcdn.net/api/1/1/f/4/4/0/f446a2d902ead4dbf0a705ce66d19549.mp3?hdnea=exp=1798140452~acl=/api/1/1/f/4/4/0/f446a2d902ead4dbf0a705ce66d19549.mp3*~data=user_id=0,application_id=42~hmac=0",
+   "artist": {
+    "id": 296604,
+    "name": "Mumiy Troll",
+    "link": "https://www.deezer.com/artist/296604",
+    "type": "artist"
+   },
+   "album": {
+    "id": 289313522,
+    "title": "С Новым Годом, Крошка! (макси-сингл)",
+    "cover": "https://api.deezer.com/album/289313522/image",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/ba47135792721949147dd3cbabb82c65/250x250-000000-80-0-0.jpg",
+    "cover_big": "https://cdn-images.dzcdn.net/images/cover/ba47135792721949147dd3cbabb82c65/500x500-000000-80-0-0.jpg",
+    "type": "album"
+   },
+   "type": "track"
+  }
+ ],
+ "total": 11,
+ "next": "https://api.deezer.com/search/track?q=%D0%9C%D1%83%D0%BC%D0%B8%D0%B9%20%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C%20%D0%A3%D1%82%D0%B5%D0%BA%D0%B0%D0%B9&limit=5&index=5"
+}
