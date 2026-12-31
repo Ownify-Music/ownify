@@ -46,10 +46,10 @@
 ## Ваша библиотека в Telegram
 
 <p align="center">
-  <picture>
+  <a href="assets/readme/screens-light-ru.webp"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens-dark-ru.webp">
     <img src="assets/readme/screens-light-ru.webp" alt="Mini App на телефоне, планшете и компьютере: альбом, библиотека и очередь рядом с выбранным запросом" width="100%">
-  </picture>
+  </picture></a>
 </p>
 
 - **Одно сообщение на альбом.** Бот обновляет одну карточку и не засоряет чат.
@@ -86,10 +86,10 @@ git clone https://github.com/Ownify-Music/ownify.git && cd ownify
 ## Как это устроено
 
 <p align="center">
-  <picture>
+  <a href="assets/readme/architecture-light-ru.webp"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/architecture-dark-ru.webp">
     <img src="assets/readme/architecture-light-ru.webp" alt="Бот и Mini App в Telegram общаются с ядром Ownify; оно обращается к сервисам текстов и LLM, пишет тексты и теги в папку с музыкой; Navidrome читает папку и раздаёт музыку любому плееру; к ядру подключаются необязательные модули" width="100%">
-  </picture>
+  </picture></a>
 </p>
 
 Ownify — небольшое ядро, которое работает рядом с Navidrome. Оно сохраняет тексты и теги громкости прямо в папку с музыкой, а затем просит Navidrome пересканировать библиотеку. К ядру подключаются модули, но только те, которые вы включили.

@@ -46,10 +46,10 @@ Put your albums into one folder. Ownify finds synced lyrics for every track, tra
 ## Your Library in Telegram
 
 <p align="center">
-  <picture>
+  <a href="assets/readme/screens-light-en.webp"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens-dark-en.webp">
     <img src="assets/readme/screens-light-en.webp" alt="The Mini App on a phone, a tablet and a desktop: an album, the library, and the queue beside the chosen request" width="100%">
-  </picture>
+  </picture></a>
 </p>
 
 - **One living message.** The bot edits a single card per album instead of flooding the chat.
@@ -86,10 +86,10 @@ The wizard asks for what it needs, writes the settings and starts everything. On
 ## How It Works
 
 <p align="center">
-  <picture>
+  <a href="assets/readme/architecture-light-en.webp"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/architecture-dark-en.webp">
     <img src="assets/readme/architecture-light-en.webp" alt="Telegram bot and Mini App talk to the Ownify core; it asks lyrics providers and an LLM, writes lyrics and tags into your music folder; Navidrome reads the folder and streams to any player; optional modules plug into the core" width="100%">
-  </picture>
+  </picture></a>
 </p>
 
 Ownify is a small core beside your Navidrome server. It writes lyrics files and loudness tags next to your music and asks Navidrome to rescan; modules plug into the core and run only when you switch them on.

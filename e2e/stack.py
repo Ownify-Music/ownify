@@ -72,6 +72,8 @@ class Stack:
         return {
             **base,
             "COMPOSE_PROFILES": "",
+            # Compose 2.38 does not let bake use the network of the host
+            "COMPOSE_BAKE": "false",
             "E2E_EDITION": self.edition,
             "E2E_MODULES": str(modules),
             "E2E_BACKEND_PORT": str(self.port("backend")),

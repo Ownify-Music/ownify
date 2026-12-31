@@ -118,4 +118,6 @@ class Compose:
 
 def _environment() -> dict[str, str]:
     ours = ("COMPOSE_FILE", "COMPOSE_PROFILES", "COMPOSE_PATH_SEPARATOR")
-    return {name: value for name, value in os.environ.items() if name not in ours}
+    kept = {name: value for name, value in os.environ.items() if name not in ours}
+    # Compose 2.38 refuses to build with the network of the host through bake
+    return {"COMPOSE_BAKE": "false", **kept}
